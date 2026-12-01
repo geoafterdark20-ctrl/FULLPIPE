@@ -1,0 +1,39 @@
+name: Daily GeoShorts Autopilot
+
+on:
+  schedule:
+    - cron: "30 3 * * *" # 03:30 UTC = 09:00 AM IST daily
+  workflow_dispatch:
+
+jobs:
+  produce-short:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt json-repair edge-tts playwright
+          playwright install chromium
+
+      - name: Run daily GeoShorts episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
+          INWORLD_VOICE_ID: ${{ secrets.INWORLD_VOICE_ID }}
+        run: |
+          python geoshorts_autopilot.py daily --format mp4 --skip-upload
+
+      - name: Upload rendered video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: geoshorts-daily-video
+          path: "**/*.mp4"
+          if-no-files-found: warn
