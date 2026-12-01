@@ -280,7 +280,7 @@ def _synthesize_inworld_tts(
     """Synthesizes narration audio via Inworld AI TTS REST API."""
     auth_header = api_key if api_key.lower().startswith("basic ") else f"Basic {api_key}"
     resp = requests.post(
-        "[https://api.inworld.ai/tts/v1/voice](https://api.inworld.ai/tts/v1/voice)",
+        "https://api.inworld.ai/tts/v1/voice",
         headers={
             "Authorization": auth_header,
             "Content-Type": "application/json",
