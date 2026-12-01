@@ -28,8 +28,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
           INWORLD_VOICE_ID: ${{ secrets.INWORLD_VOICE_ID }}
+          YOUTUBE_TOKEN_B64: ${{ secrets.YOUTUBE_TOKEN_B64 }}
         run: |
-          python geoshorts_autopilot.py daily --format mp4 --skip-upload
+          if [ -n "$YOUTUBE_TOKEN_B64" ]; then
+            echo "$YOUTUBE_TOKEN_B64" | base64 -d > youtube_token.json
+            cp youtube_token.json token.json
+          fi
+          python geoshorts_autopilot.py daily --format mp4
 
       - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
