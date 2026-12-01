@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoShorts Studio — Automated Map Shorts Production Engine</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    html.headless-mode, html.headless-mode body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 1080px !important;
+      height: 1920px !important;
+      overflow: hidden !important;
+      background: #0b1120 !important;
+    }
+    html.headless-mode header,
+    html.headless-mode .non-exported-hud,
+    html.headless-mode section:not(:first-child),
+    html.headless-mode #export-status,
+    html.headless-mode #playback-controls-bar {
+      display: none !important;
+    }
+    html.headless-mode main {
+      display: block !important;
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    html.headless-mode #viewport-frame {
+      width: 1080px !important;
+      height: 1920px !important;
+      max-width: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Custom subtle scrollbars for JSON editor */
+    textarea::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    textarea::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    textarea::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    textarea::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- Top Header -->
+  <header class="w-full border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-amber-400 flex items-center justify-center shadow-lg shadow-blue-500/20">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-none flex items-center gap-2">
+            GeoShorts <span class="text-amber-400">Studio v2</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Production Engine</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 mt-0.5">Multi-Scene JSON Engine • Canvas Recorder • Voice &amp; SFX • Automation API</p>
+        </div>
+      </div>
+
+      <!-- Right Header Controls: Basemap + Export Video -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+          <button id="btn-style-satellite" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow">
+            Satellite
+          </button>
+          <button id="btn-style-dark" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+            Dark
+          </button>
+        </div>
+
+        <button id="btn-export" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-bold text-xs shadow-lg shadow-rose-600/20 active:scale-95 transition">
+          <span id="export-dot" class="w-2 h-2 rounded-full bg-white"></span>
+          <span id="btn-export-label">Export Video (.webm)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT COLUMN: 9:16 YouTube Shorts Render Viewport -->
+    <section class="lg:col-span-5 flex flex-col items-center justify-center">
+      <!-- Phone / Shorts Frame -->
+      <div id="viewport-frame" class="relative w-full max-w-[360px] aspect-[9/16] rounded-[28px] overflow-hidden bg-slate-900 border-2 border-slate-800 shadow-[0_24px_80px_-15px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
+
+        <!-- Full-Composited 9:16 Render Canvas (Everything drawn here exports to Video!) -->
+        <canvas id="map-canvas" class="w-full h-full block"></canvas>
+
+        <!-- Non-exported UI HUD: Live Status & Clock -->
+        <div class="non-exported-hud pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/10">
+            <span id="live-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="scene-hud-label" class="text-[10px] font-bold tracking-wider uppercase text-slate-100">Scene 1/8</span>
+          </div>
+          <div id="time-readout" class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/10 text-[11px] font-mono-code text-slate-200">
+            0.0s / 54.0s
+          </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="map-loader" class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center z-30 transition-opacity duration-300">
+          <div class="w-9 h-9 border-2 border-slate-700 border-t-amber-400 rounded-full animate-spin mb-3"></div>
+          <p class="text-xs font-semibold text-slate-300 tracking-wide">Loading GeoShorts Engine...</p>
+        </div>
+
+        <!-- Bottom Interactive Timeline Scrubber -->
+        <div class="non-exported-hud absolute bottom-0 inset-x-0 px-3.5 pb-3 pt-6 bg-gradient-to-t from-black/85 to-transparent z-20">
+          <div id="progress-track" class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden cursor-pointer relative">
+            <div id="progress-fill" class="h-full w-0 bg-gradient-to-r from-blue-400 via-indigo-400 to-amber-400 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback & Audio Controls Bar -->
+      <div id="playback-controls-bar" class="mt-3.5 w-full max-w-[360px] flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-2 shadow-lg">
+        <div class="flex items-center gap-1.5">
+          <button id="btn-play" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-slate-950 hover:bg-slate-200 active:scale-95 transition font-bold text-xs shadow">
+            <svg id="icon-play" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span id="btn-play-label">Play</span>
+          </button>
+
+          <button id="btn-replay" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 active:scale-95 transition font-semibold text-xs border border-slate-700" title="Restart from 0.0s">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btn-sound" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 active:scale-95 transition font-semibold text-xs border border-slate-700" title="Toggle Synthesized SFX">
+            <span id="btn-sound-label">SFX: On</span>
+          </button>
+
+          <button id="btn-voice" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 active:scale-95 transition font-semibold text-xs border border-slate-700" title="Toggle Browser Narrator">
+            <span id="btn-voice-label">Voice: Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Export Status Banner -->
+      <div id="export-status" class="hidden mt-3 w-full max-w-[360px] px-3.5 py-2.5 rounded-xl text-xs font-medium bg-slate-900 border border-slate-800 text-slate-200"></div>
+    </section>
+
+    <!-- RIGHT COLUMN: Automated Topic Production Panel + Scene Deck + Multi-Scene JSON -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+
+      <!-- Structured Topic & Batch Production Panel -->
+      <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Automated Topic &amp; Batch Production
+            </h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              Switch topics dynamically or trigger the local Python Production API (<code class="text-slate-300">py geoshorts_autopilot.py serve</code>).
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-demo-france" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30 hover:bg-blue-600/30 transition">
+              Demo 1: France
+            </button>
+            <button id="btn-demo-lesotho" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600/30 transition">
+              Demo 2: Lesotho
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input
+            id="topic-input"
+            type="text"
+            placeholder="Enter documentary topic (e.g., Why Chile Is So Ridiculously Long)..."
+            class="sm:col-span-6 rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500"
+          />
+          <select
+            id="format-select"
+            class="sm:col-span-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none px-2.5 py-2 text-xs text-slate-200"
+          >
+            <option value="webm">WebM</option>
+            <option value="mp4">MP4</option>
+          </select>
+          <input
+            id="api-endpoint"
+            type="text"
+            value="http://127.0.0.1:8765"
+            title="Local GeoShorts Production API URL"
+            class="sm:col-span-4 rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none px-3 py-2 text-xs font-mono-code text-slate-300"
+          />
+        </div>
+
+        <div class="mt-2.5 flex flex-wrap items-center gap-2">
+          <button id="btn-produce-api" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition active:scale-95">
+            Produce Episode via API
+          </button>
+          <button id="btn-toggle-batch" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition">
+            Batch Mode
+          </button>
+          <span id="api-status-text" class="text-[11px] text-slate-400"></span>
+        </div>
+
+        <!-- Collapsible Batch Mode Drawer -->
+        <div id="batch-drawer" class="hidden mt-3 pt-3 border-t border-slate-800">
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1.5">
+            Batch Topics (one topic per line — processed sequentially by Production API):
+          </label>
+          <textarea
+            id="batch-topics-input"
+            rows="3"
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none p-2.5 text-xs text-slate-200 font-mono-code"
+            placeholder="Why Lesotho Is Trapped Inside South Africa&#10;Why Russia Sold Alaska To The US"
+          >Why Lesotho Is Trapped Inside South Africa
+Why Russia Sold Alaska To The US</textarea>
+          <div class="mt-2 flex items-center gap-2">
+            <button id="btn-run-batch-api" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition">
+              Queue Sequential Batch Job
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Scene Jump Deck -->
+      <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Scene Storyboard (Click to Jump)</h2>
+          <span id="total-dur-badge" class="text-[11px] text-slate-500 font-mono-code">54.0s Total</span>
+        </div>
+        <div id="scene-jump-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Multi-Scene JSON Editor -->
+      <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Full Multi-Scene JSON (Agent Blueprint)
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Every camera move, country flag, ship animation, stamp, icon, and caption is driven by this JSON.
+            </p>
+          </div>
+          <button id="btn-reset-json" class="text-xs font-medium text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 transition">
+            Reset
+          </button>
+        </div>
+
+        <textarea
+          id="json-editor"
+          spellcheck="false"
+          rows="16"
+          class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none p-3.5 text-xs leading-relaxed text-emerald-300 font-mono-code resize-y"
+        ></textarea>
+
+        <!-- JSON Validation Message Box -->
+        <div id="json-status" class="hidden mt-3 px-3 py-2 rounded-xl text-xs font-medium"></div>
+
+        <!-- Apply Bar -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-apply" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-blue-600/25 active:scale-95 transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Apply JSON &amp; Replay
+          </button>
+
+          <div class="text-[11px] text-slate-400">
+            Canvas Compositor • <span class="text-slate-200 font-semibold">1080×1920 Headless Ready</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /*************************************************************************
+     * 1. DEFAULT 54-SECOND MULTI-SCENE SCRIPT + 2ND BUILT-IN DEMO TOPIC
+     *************************************************************************/
+    const DEFAULT_PROJECT = {
+      title: "Why France Is In South America",
+      duration: 54.0,
+      scenes: [
+        {
+          id: "intro",
+          label: "1. This is France",
+          start: 0.0,
+          end: 4.5,
+          cameraStart: { center: [2.5, 48.5], zoom: 2.8, bearing: 0 },
+          cameraEnd: { center: [2.2, 46.5], zoom: 4.4, bearing: -4 },
+          vintage: false,
+          highlights: [
+            { country: "france", style: "flag", flag: "FR", glow: "#38bdf8", at: 0.8, badge: "FRANCE", badgeAt: 1.0 }
+          ],
+          sfx: [{ at: 0.8, type: "pop" }],
+          captions: [
+            { start: 0.0, end: 2.2, text: "This is France.", highlight: "France." },
+            { start: 2.2, end: 4.5, text: "It shares land borders with...", highlight: "land borders" }
+          ]
+        },
+        {
+          id: "neighbors",
+          label: "2. Neighbors",
+          start: 4.5,
+          end: 12.0,
+          cameraStart: { center: [2.2, 46.5], zoom: 4.4, bearing: -4 },
+          cameraEnd: { center: [4.5, 45.2], zoom: 3.9, bearing: 0 },
+          vintage: false,
+          highlights: [
+            { country: "france", style: "flag", flag: "FR", glow: "#38bdf8", at: 4.5, badge: "France", badgeAt: 4.5 },
+            { country: "spain", style: "flag", flag: "ES", glow: "#facc15", at: 5.0, badge: "Spain", badgeAt: 5.0 },
+            { country: "belgium", style: "flag", flag: "BE", glow: "#fb923c", at: 6.0, badge: "Belgium", badgeAt: 6.0 },
+            { country: "germany", style: "flag", flag: "DE", glow: "#f87171", at: 7.0, badge: "Germany", badgeAt: 7.0 },
+            { country: "switzerland", style: "flag", flag: "CH", glow: "#ef4444", at: 8.0, badge: "Switzerland", badgeAt: 8.0 },
+            { country: "italy", style: "flag", flag: "IT", glow: "#4ade80", at: 9.0, badge: "Italy", badgeAt: 9.0 }
+          ],
+          sfx: [
+            { at: 5.0, type: "pop" },
+            { at: 6.0, type: "pop" },
+            { at: 7.0, type: "pop" },
+            { at: 8.0, type: "pop" },
+            { at: 9.0, type: "pop" }
+          ],
+          captions: [
+            { start: 4.5, end: 7.2, text: "Spain, Belgium, Germany...", highlight: "Germany..." },
+            { start: 7.2, end: 9.8, text: "Switzerland, and Italy.", highlight: "Italy." },
+            { start: 9.8, end: 12.0, text: "Oh... and Suriname and Brazil.", highlight: "Brazil." }
+          ]
+        },
+        {
+          id: "brazil_reveal",
+          label: "3. Brazil?!",
+          start: 12.0,
+          end: 18.0,
+          cameraStart: { center: [4.5, 45.2], zoom: 3.9, bearing: 0 },
+          cameraEnd: { center: [-54.0, -8.5], zoom: 2.7, bearing: 3 },
+          parabolicDip: 1.4,
+          vintage: false,
+          highlights: [
+            { country: "brazil", style: "flag", flag: "BR", glow: "#22c55e", at: 14.3, badge: "BRAZIL", badgeAt: 14.5 },
+            { country: "suriname", style: "flag", flag: "SR", glow: "#f43f5e", at: 15.6, badge: "Suriname", badgeAt: 15.8 }
+          ],
+          sfx: [
+            { at: 12.1, type: "whoosh" },
+            { at: 14.3, type: "pop" },
+            { at: 15.6, type: "pop" }
+          ],
+          captions: [
+            { start: 12.0, end: 14.8, text: "Wait... THAT Brazil?!", highlight: "THAT Brazil?!" },
+            { start: 14.8, end: 18.0, text: "Yep! Right next to Suriname.", highlight: "Suriname." }
+          ]
+        },
+        {
+          id: "french_guiana_arc",
+          label: "4. 6,800 km Arc",
+          start: 18.0,
+          end: 25.0,
+          cameraStart: { center: [-53.2, 4.0], zoom: 4.8, bearing: 4 },
+          cameraEnd: { center: [-26.0, 26.0], zoom: 2.0, bearing: 0 },
+          vintage: false,
+          highlights: [
+            { country: "french_guiana", style: "flag", flag: "FR", glow: "#fbbf24", at: 18.2, badge: "FRENCH GUIANA", badgeAt: 18.4 },
+            { country: "france", style: "flag", flag: "FR", glow: "#38bdf8", at: 21.0, badge: "FRANCE", badgeAt: 21.2 }
+          ],
+          arcs: [
+            { from: [-53.12, 3.93], to: [2.21, 46.22], start: 20.5, end: 23.0, color: "#fbbf24", curve: 9.0 }
+          ],
+          pill: { start: 21.8, end: 25.0, text: "4,225 mi / 6,800 km" },
+          sfx: [
+            { at: 18.2, type: "pop" },
+            { at: 20.5, type: "whoosh" }
+          ],
+          captions: [
+            { start: 18.0, end: 21.2, text: "Meet French Guiana.", highlight: "French Guiana." },
+            { start: 21.2, end: 25.0, text: "How did France end up 4,225 miles away?", highlight: "4,225 miles" }
+          ]
+        },
+        {
+          id: "colonialism_stamp",
+          label: "5. Stamp & 1493",
+          start: 25.0,
+          end: 30.5,
+          cameraStart: { center: [-26.0, 26.0], zoom: 2.0, bearing: 0 },
+          cameraEnd: { center: [-30.0, 22.0], zoom: 2.15, bearing: -2 },
+          vintage: true,
+          vintageBlendStart: 27.6,
+          highlights: [
+            { country: "french_guiana", style: "flag", flag: "FR", glow: "#fbbf24", at: 25.0 },
+            { country: "france", style: "flag", flag: "FR", glow: "#38bdf8", at: 25.0 }
+          ],
+          stamp: { at: 25.8, end: 28.5, text: "COLONIALISM" },
+          yearBanner: { start: 28.4, end: 30.5, text: "1493" },
+          sfx: [
+            { at: 25.8, type: "slam" }
+          ],
+          captions: [
+            { start: 25.0, end: 28.0, text: "The answer, as usual: COLONIALISM.", highlight: "COLONIALISM." },
+            { start: 28.0, end: 30.5, text: "In 1493, Europe rushed for the New World.", highlight: "1493," }
+          ]
+        },
+        {
+          id: "treaty_split",
+          label: "6. Spain & Portugal",
+          start: 30.5,
+          end: 39.0,
+          cameraStart: { center: [-30.0, 22.0], zoom: 2.15, bearing: -2 },
+          cameraEnd: { center: [-58.0, -14.0], zoom: 2.55, bearing: 0 },
+          vintage: true,
+          highlights: [
+            { country: "spain", style: "solid", color: "#b45309", glow: "#f59e0b", at: 30.6 },
+            { country: "portugal", style: "solid", color: "#15803d", glow: "#4ade80", at: 30.6 },
+            { country: "spanish_america", style: "solid", color: "#b45309", glow: "#f59e0b", at: 33.8, badge: "SPAIN (RESERVED)", badgeAt: 34.5 },
+            { country: "brazil", style: "solid", color: "#15803d", glow: "#4ade80", at: 34.4, badge: "PORTUGAL (RESERVED)", badgeAt: 35.0 }
+          ],
+          sprites: [
+            { emoji: "⛵", from: [-9.0, 38.5], to: [-44.0, -6.0], start: 30.8, end: 34.4, size: 32, curve: 5 },
+            { emoji: "⛵", from: [-6.0, 36.5], to: [-70.0, 6.0], start: 31.0, end: 34.0, size: 32, curve: 8 }
+          ],
+          sfx: [
+            { at: 31.0, type: "whoosh" },
+            { at: 33.8, type: "pop" },
+            { at: 34.4, type: "pop" }
+          ],
+          captions: [
+            { start: 30.5, end: 34.5, text: "Spain and Portugal sailed in first...", highlight: "Spain and Portugal" },
+            { start: 34.5, end: 39.0, text: "And split almost the ENTIRE continent!", highlight: "ENTIRE continent!" }
+          ]
+        },
+        {
+          id: "battle_guianas",
+          label: "7. The 3 Guianas",
+          start: 39.0,
+          end: 46.5,
+          cameraStart: { center: [-58.0, -14.0], zoom: 2.55, bearing: 0 },
+          cameraEnd: { center: [-56.0, 4.8], zoom: 4.5, bearing: 2 },
+          vintage: true,
+          highlights: [
+            { country: "guyana", style: "solid", color: "#dc2626", glow: "#f87171", at: 41.5, badge: "British", badgeAt: 41.7 },
+            { country: "suriname", style: "solid", color: "#eab308", glow: "#fde047", at: 42.6, badge: "Dutch", badgeAt: 42.8 },
+            { country: "french_guiana", style: "solid", color: "#2563eb", glow: "#60a5fa", at: 43.7, badge: "French", badgeAt: 43.9 }
+          ],
+          icons: [
+            { emoji: "⚔️", lngLat: [-56.0, 5.5], start: 40.2, end: 42.0, label: "CLASH!" }
+          ],
+          sfx: [
+            { at: 40.2, type: "slam" },
+            { at: 41.5, type: "pop" },
+            { at: 42.6, type: "pop" },
+            { at: 43.7, type: "pop" }
+          ],
+          captions: [
+            { start: 39.0, end: 42.0, text: "Latecomers fought over the leftover jungle coast.", highlight: "leftover jungle" },
+            { start: 42.0, end: 46.5, text: "Splitting it into British, Dutch, and French Guiana.", highlight: "French Guiana." }
+          ]
+        },
+        {
+          id: "modern_france",
+          label: "8. Still France!",
+          start: 46.5,
+          end: 54.0,
+          cameraStart: { center: [-56.0, 4.8], zoom: 4.5, bearing: 2 },
+          cameraEnd: { center: [-53.1, 4.1], zoom: 5.1, bearing: -3 },
+          vintage: false,
+          highlights: [
+            { country: "french_guiana", style: "flag", flag: "FR", glow: "#38bdf8", at: 46.8, badge: "REGION OF FRANCE", badgeAt: 47.2 }
+          ],
+          icons: [
+            { emoji: "🛂", lngLat: [-55.8, 6.2], start: 48.2, end: 54.0, label: "EU Passport" },
+            { emoji: "💶", lngLat: [-50.4, 5.8], start: 49.6, end: 54.0, label: "Euro Currency" },
+            { emoji: "🥖", lngLat: [-53.1, 1.5], start: 51.0, end: 54.0, label: "French Law" }
+          ],
+          sfx: [
+            { at: 46.8, type: "whoosh" },
+            { at: 48.2, type: "pop" },
+            { at: 49.6, type: "pop" },
+            { at: 51.0, type: "pop" }
+          ],
+          captions: [
+            { start: 46.5, end: 49.5, text: "Instead of independence, it became part of France.", highlight: "part of France." },
+            { start: 49.5, end: 54.0, text: "Same passport, Euro, and French law! 🤯", highlight: "Euro, and French law!" }
+          ]
+        }
+      ]
+    };
+
+    const DEMO_LESOTHO_PROJECT = {
+      title: "Why Lesotho Is Trapped Inside South Africa",
+      duration: 28.0,
+      scenes: [
+        {
+          id: "sa_hook",
+          label: "1. Country Inside a Country",
+          start: 0.0,
+          end: 7.0,
+          cameraStart: { center: [19.5, -27.2], zoom: 2.3, bearing: -4 },
+          cameraEnd: { center: [26.6, -29.3], zoom: 4.5, bearing: 3 },
+          vintage: false,
+          highlights: [
+            { country: "south_africa", style: "solid", color: "#15803d", glow: "#4ade80", at: 0.2, badge: "SOUTH AFRICA", badgeAt: 0.35 },
+            { country: "lesotho", style: "solid", color: "#2563eb", glow: "#38bdf8", at: 1.35, badge: "LESOTHO", badgeAt: 1.5 }
+          ],
+          sfx: [{ at: 0.05, type: "whoosh" }, { at: 0.2, type: "pop" }, { at: 1.35, type: "pop" }],
+          captions: [
+            { start: 0.0, end: 3.2, text: "Look closely at South Africa.", highlight: "South Africa." },
+            { start: 3.2, end: 7.0, text: "There is a whole country trapped right inside it.", highlight: "trapped right inside" }
+          ]
+        },
+        {
+          id: "mountain_fortress",
+          label: "2. Kingdom in the Sky",
+          start: 7.0,
+          end: 14.0,
+          cameraStart: { center: [27.0, -29.0], zoom: 4.5, bearing: -3 },
+          cameraEnd: { center: [28.3, -29.5], zoom: 5.6, bearing: 3 },
+          vintage: true,
+          highlights: [
+            { country: "lesotho", style: "solid", color: "#1d4ed8", glow: "#60a5fa", at: 7.2, badge: "MALOTI REFUGE", badgeAt: 7.4 }
+          ],
+          yearBanner: { start: 8.2, end: 11.2, text: "1822" },
+          icons: [{ emoji: "⛰️", lngLat: [26.4, -28.5], start: 8.0, end: 14.0, label: "Highland Shield" }],
+          sfx: [{ at: 7.05, type: "paper" }, { at: 7.2, type: "pop" }, { at: 8.0, type: "pop" }],
+          captions: [
+            { start: 7.0, end: 10.5, text: "In 1822, King Moshoeshoe united clans in the mountains.", highlight: "King Moshoeshoe" },
+            { start: 10.5, end: 14.0, text: "Only independent state completely above 1,000 meters.", highlight: "above 1,000 meters." }
+          ]
+        },
+        {
+          id: "protectorate_stamp",
+          label: "3. British Shield",
+          start: 14.0,
+          end: 21.0,
+          cameraStart: { center: [25.4, -28.8], zoom: 3.7, bearing: 4 },
+          cameraEnd: { center: [27.4, -29.4], zoom: 4.8, bearing: -2 },
+          vintage: true,
+          highlights: [
+            { country: "south_africa", style: "hatched", color: "#b45309", glow: "#f59e0b", at: 14.2 },
+            { country: "lesotho", style: "solid", color: "#2563eb", glow: "#fbbf24", at: 14.3, badge: "BASUTOLAND", badgeAt: 14.5 }
+          ],
+          stamp: { at: 15.6, end: 16.85, text: "PROTECTED" },
+          sfx: [{ at: 14.05, type: "whoosh" }, { at: 15.6, type: "slam" }],
+          captions: [
+            { start: 14.0, end: 17.5, text: "Facing conquest, it became Basutoland in 1868.", highlight: "Basutoland in 1868." },
+            { start: 17.5, end: 21.0, text: "In 1910, Britain kept Basutoland separate.", highlight: "kept Basutoland separate." }
+          ]
+        },
+        {
+          id: "modern_enclave",
+          label: "4. Modern Enclave",
+          start: 21.0,
+          end: 28.0,
+          cameraStart: { center: [24.0, -28.5], zoom: 3.2, bearing: 2 },
+          cameraEnd: { center: [28.23, -29.61], zoom: 5.7, bearing: -2 },
+          vintage: false,
+          highlights: [
+            { country: "south_africa", style: "solid", color: "#15803d", glow: "#4ade80", at: 21.1 },
+            { country: "lesotho", style: "flag", flag: "LS", glow: "#38bdf8", at: 21.3, badge: "LESOTHO (1966)", badgeAt: 21.5 }
+          ],
+          pill: { start: 22.0, end: 27.8, text: "1 of Only 3 Enclaves on Earth" },
+          sfx: [{ at: 21.3, type: "whoosh" }, { at: 22.0, type: "pop" }],
+          captions: [
+            { start: 21.0, end: 24.5, text: "Independence in 1966 left one of three enclaves.", highlight: "three enclaves." },
+            { start: 24.5, end: 28.0, text: "Completely surrounded by a single country! 🤯", highlight: "single country!" }
+          ]
+        }
+      ]
+    };
+
+    let project = JSON.parse(JSON.stringify(DEFAULT_PROJECT));
+
+    /*************************************************************************
+     * 2. EMBEDDED COUNTRY POLYGON LIBRARY (Fast, Offline, Crisp Borders)
+     *************************************************************************/
+    const COUNTRY_SHAPES = {
+      france: {
+        center: [2.21, 46.22],
+        polygons: [
+          [
+            [-4.79, 48.41], [-4.03, 48.72], [-2.02, 48.65], [-1.93, 49.72],
+            [-1.18, 49.36], [0.11, 49.49], [1.60, 50.87], [2.55, 51.09],
+            [3.13, 50.78], [4.23, 50.02], [4.86, 50.15], [5.89, 49.55],
+            [6.36, 49.47], [7.59, 49.05], [8.23, 48.97], [7.59, 47.59],
+            [6.95, 47.45], [6.03, 46.23], [6.85, 45.92], [7.09, 45.25],
+            [6.74, 44.86], [7.55, 44.12], [7.49, 43.78], [6.65, 43.22],
+            [5.37, 43.29], [4.84, 43.35], [3.50, 43.28], [3.16, 42.44],
+            [1.72, 42.50], [0.70, 42.79], [-0.45, 42.85], [-1.79, 43.37],
+            [-1.25, 44.65], [-1.15, 45.58], [-1.15, 46.16], [-2.16, 47.27],
+            [-3.45, 47.74], [-4.79, 48.41]
+          ],
+          [[9.40, 43.00], [9.56, 42.15], [9.25, 41.38], [8.75, 41.58], [8.57, 42.36], [9.40, 43.00]]
+        ]
+      },
+      spain: {
+        center: [-3.7, 40.3],
+        polygons: [[
+          [-9.3, 42.8], [-8.5, 43.5], [-5.8, 43.6], [-1.8, 43.4], [0.7, 42.8],
+          [3.2, 42.4], [2.1, 41.3], [0.5, 40.5], [-0.4, 38.3], [-2.1, 36.7],
+          [-5.4, 36.0], [-7.4, 37.2], [-7.0, 39.0], [-6.8, 41.8], [-8.8, 42.0], [-9.3, 42.8]
+        ]]
+      },
+      portugal: {
+        center: [-8.1, 39.6],
+        polygons: [[
+          [-8.8, 42.0], [-6.8, 41.8], [-7.0, 39.0], [-7.4, 37.2],
+          [-8.9, 37.0], [-9.5, 38.8], [-8.9, 40.8], [-8.8, 42.0]
+        ]]
+      },
+      belgium: {
+        center: [4.5, 50.6],
+        polygons: [[
+          [2.55, 51.09], [4.3, 51.4], [5.8, 51.1], [6.4, 50.3],
+          [5.89, 49.55], [4.86, 50.15], [4.23, 50.02], [3.13, 50.78], [2.55, 51.09]
+        ]]
+      },
+      germany: {
+        center: [10.3, 51.1],
+        polygons: [[
+          [6.0, 51.8], [7.2, 53.5], [9.0, 54.8], [11.5, 54.3], [14.2, 53.8],
+          [14.9, 51.1], [12.3, 50.1], [13.8, 48.6], [12.9, 47.5], [9.6, 47.5],
+          [7.59, 47.59], [8.23, 48.97], [6.36, 49.47], [6.0, 51.8]
+        ]]
+      },
+      switzerland: {
+        center: [8.2, 46.8],
+        polygons: [[
+          [6.03, 46.23], [6.95, 47.45], [8.5, 47.7], [9.6, 47.5],
+          [10.4, 46.6], [9.0, 45.9], [7.5, 45.9], [6.03, 46.23]
+        ]]
+      },
+      italy: {
+        center: [12.5, 42.8],
+        polygons: [
+          [
+            [6.85, 45.92], [9.0, 45.9], [12.2, 46.7], [13.7, 46.5], [13.6, 45.6],
+            [12.3, 44.5], [14.2, 42.5], [16.0, 41.8], [18.4, 40.1], [16.5, 39.8],
+            [15.6, 38.0], [15.9, 39.5], [13.8, 41.2], [11.2, 42.8], [8.9, 44.4],
+            [7.49, 43.78], [7.55, 44.12], [6.74, 44.86], [6.85, 45.92]
+          ],
+          [[12.5, 38.0], [15.6, 38.2], [15.1, 36.7], [12.5, 37.6], [12.5, 38.0]],
+          [[8.3, 41.1], [9.7, 40.9], [9.6, 39.1], [8.3, 39.0], [8.3, 41.1]]
+        ]
+      },
+      brazil: {
+        center: [-52.0, -11.5],
+        polygons: [[
+          [-60.0, 5.2], [-54.5, 2.3], [-51.6, 4.2], [-49.5, 0.0], [-44.0, -2.5],
+          [-35.0, -5.8], [-34.8, -8.5], [-38.5, -13.0], [-40.0, -21.0], [-48.5, -26.0],
+          [-53.4, -33.7], [-57.6, -30.2], [-54.6, -25.5], [-58.0, -20.0], [-60.5, -15.5],
+          [-66.5, -10.5], [-73.5, -7.5], [-69.5, -4.0], [-67.0, 1.5], [-60.0, 5.2]
+        ]]
+      },
+      spanish_america: {
+        center: [-68.0, -14.0],
+        polygons: [[
+          [-78.0, 9.0], [-71.0, 11.8], [-62.0, 10.5], [-60.0, 5.2], [-67.0, 1.5],
+          [-69.5, -4.0], [-73.5, -7.5], [-66.5, -10.5], [-60.5, -15.5], [-58.0, -20.0],
+          [-54.6, -25.5], [-57.6, -30.2], [-58.5, -38.5], [-66.0, -47.0], [-69.0, -55.0],
+          [-74.5, -52.0], [-73.0, -40.0], [-71.5, -28.0], [-70.5, -18.5], [-81.3, -4.8],
+          [-79.8, 1.5], [-78.0, 9.0]
+        ]]
+      },
+      guyana: {
+        center: [-58.9, 4.9],
+        polygons: [[
+          [-60.0, 8.2], [-57.2, 6.0], [-57.6, 3.2], [-58.2, 1.5],
+          [-59.8, 1.8], [-61.2, 5.2], [-60.0, 8.2]
+        ]]
+      },
+      suriname: {
+        center: [-55.8, 4.1],
+        polygons: [[
+          [-57.2, 6.0], [-54.0, 5.8], [-54.4, 4.5], [-54.3, 3.1],
+          [-54.6, 2.2], [-56.0, 1.8], [-57.8, 2.3], [-57.2, 6.0]
+        ]]
+      },
+      french_guiana: {
+        center: [-53.12, 3.93],
+        polygons: [[
+          [-53.95, 5.75], [-53.30, 5.55], [-52.68, 5.20], [-52.28, 4.93],
+          [-51.65, 4.30], [-51.65, 4.05], [-51.85, 3.80], [-52.25, 3.35],
+          [-52.60, 2.55], [-52.95, 2.15], [-53.65, 2.25], [-54.15, 2.12],
+          [-54.55, 2.35], [-54.40, 3.15], [-54.22, 3.85], [-54.45, 4.55],
+          [-54.15, 5.25], [-53.95, 5.75]
+        ]]
+      },
+      south_africa: {
+        center: [24.5, -29.0],
+        polygons: [[
+          [16.5, -28.6], [20.0, -24.8], [26.5, -24.6], [29.4, -22.2], [31.5, -22.4],
+          [32.9, -26.8], [31.0, -29.8], [27.9, -33.0], [22.5, -34.0], [18.4, -34.3],
+          [17.9, -31.8], [16.5, -28.6]
+        ]]
+      },
+      lesotho: {
+        center: [28.23, -29.61],
+        polygons: [[
+          [28.1, -28.6], [29.0, -28.9], [29.4, -29.6], [28.9, -30.2],
+          [27.9, -30.6], [27.1, -30.2], [27.4, -29.3], [28.1, -28.6]
+        ]]
+      }
+    };
+
+    /*************************************************************************
+     * 3. WEB AUDIO SYNTHESIZER + RECORDABLE AUDIO BUS (Pop, Whoosh, Slam)
+     *************************************************************************/
+    let audioCtx = null;
+    let recordDest = null;
+    let soundEnabled = true;
+    let voiceEnabled = false;
+    let isRecording = false;
+
+    function ensureAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+          recordDest = audioCtx.createMediaStreamDestination();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function connectToOutputs(node) {
+      if (!audioCtx) return;
+      if (soundEnabled) node.connect(audioCtx.destination);
+      if (recordDest) node.connect(recordDest);
+    }
+
+    function playSFX(type) {
+      if (IS_HEADLESS && !isRecording) return;
+      if (!soundEnabled && !isRecording) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'pop') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(290, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        connectToOutputs(gain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else if (type === 'whoosh') {
+        const dur = 1.25;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(1.8, now);
+        filter.frequency.setValueAtTime(200, now);
+        filter.frequency.exponentialRampToValueAtTime(1400, now + dur * 0.45);
+        filter.frequency.exponentialRampToValueAtTime(240, now + dur);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + dur * 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        noise.connect(filter);
+        filter.connect(gain);
+        connectToOutputs(gain);
+        noise.start(now);
+        noise.stop(now + dur);
+      } else if (type === 'slam') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(gain);
+        connectToOutputs(gain);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      }
+    }
+
+    let lastSpokenCaption = "";
+    function speakCaption(text) {
+      if (IS_HEADLESS || !voiceEnabled || !('speechSynthesis' in window)) return;
+      if (text === lastSpokenCaption) return;
+      lastSpokenCaption = text;
+      try {
+        window.speechSynthesis.cancel();
+        const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, '');
+        const utt = new SpeechSynthesisUtterance(cleanText);
+        utt.rate = 1.08;
+        utt.pitch = 1.0;
+        window.speechSynthesis.speak(utt);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      lastSpokenCaption = "";
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    /*************************************************************************
+     * 4. MATH, EASING & SPRING HELPERS
+     *************************************************************************/
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOutBack = (x) => {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+
+    function safeText(val) {
+      if (val === null || val === undefined) return '';
+      if (typeof val === 'object') {
+        return safeText(val.text || val.label || val.title || val.value || val.year || '');
+      }
+      let s = String(val);
+      if (/['"](?:text|label|color|atOffset)['"]\s*:/.test(s)) {
+        const m = s.match(/['"](?:text|label|title|value)['"]\s*:\s*['"]([^'"]+)['"]/);
+        s = m ? m[1] : '';
+      }
+      return s.replace(/```[\s\S]*?```/g, '').replace(/[`{}\[\]]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function buildArcCoordinates(start, end, curveHeight = 8.0, steps = 70) {
+      const coords = [];
+      for (let i = 0; i <= steps; i++) {
+        const f = i / steps;
+        const lng = lerp(start[0], end[0], f);
+        const lat = lerp(start[1], end[1], f) + Math.sin(Math.PI * f) * curveHeight;
+        coords.push([lng, lat]);
+      }
+      return coords;
+    }
+
+    /*************************************************************************
+     * 5. HIGH-DPI CANVAS 2D WEB MERCATOR & COMPOSITING ENGINE
+     *************************************************************************/
+    const canvas = document.getElementById('map-canvas');
+    const ctx = canvas.getContext('2d');
+    const tileCache = new Map();
+
+    let activeBasemap = 'satellite';
+    let mapReady = false;
+    const W = 540;
+    const H = 960;
+    const urlParams = new URLSearchParams(window.location.search);
+    const IS_HD_EXPORT = urlParams.get('hd') === '1';
+    const IS_HEADLESS = urlParams.get('headless') === '1';
+    let pendingTiles = 0;
+
+    const camera = { center: [2.5, 48.5], zoom: 2.8, bearing: 0 };
+
+    function setupCanvasResolution() {
+      const scale = IS_HD_EXPORT ? 2 : 1; // 1080x1920 when ?hd=1
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    }
+
+    function lngLatToWorld(lng, lat, zoom) {
+      const clampedLat = Math.max(-85.05112878, Math.min(85.05112878, lat));
+      const sinLat = Math.sin((clampedLat * Math.PI) / 180);
+      const scale = 256 * Math.pow(2, zoom);
+      const x = ((lng + 180) / 360) * scale;
+      const y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
+      return [x, y];
+    }
+
+    function projectPoint(lng, lat, cam = camera) {
+      const [wx, wy] = lngLatToWorld(lng, lat, cam.zoom);
+      const [cx, cy] = lngLatToWorld(cam.center[0], cam.center[1], cam.zoom);
+      let dx = wx - cx;
+      let dy = wy - cy;
+      if (cam.bearing) {
+        const rad = (-cam.bearing * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+        const rx = dx * cos - dy * sin;
+        const ry = dx * sin + dy * cos;
+        dx = rx;
+        dy = ry;
+      }
+      return [W / 2 + dx, H / 2 + dy];
+    }
+
+    function getTileUrl(mode, z, x, y) {
+      if (mode === 'dark') {
+        const sub = ['a', 'b', 'c', 'd'][(x + y) & 3];
+        return `https://${sub}.basemaps.cartocdn.com/dark_nolabels/${z}/${x}/${y}.png`;
+      }
+      return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+    }
+
+    function requestTile(mode, z, x, y) {
+      const maxTile = Math.pow(2, z);
+      const wrappedX = ((x % maxTile) + maxTile) % maxTile;
+      if (y < 0 || y >= maxTile) return null;
+
+      const key = `${mode}:${z}:${wrappedX}:${y}`;
+      let entry = tileCache.get(key);
+      if (!entry) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        entry = { img, loaded: false };
+        pendingTiles++;
+        img.onload = () => {
+          entry.loaded = true;
+          pendingTiles = Math.max(0, pendingTiles - 1);
+          if (mapReady && !isPlaying && !IS_HEADLESS) renderFrame(currentTime);
+        };
+        img.onerror = () => {
+          pendingTiles = Math.max(0, pendingTiles - 1);
+        };
+        img.src = getTileUrl(mode, z, wrappedX, y);
+        tileCache.set(key, entry);
+      }
+      return entry;
+    }
+
+    function drawTileLayer(mode, tileZ) {
+      const z = Math.max(1, Math.min(8, Math.round(tileZ)));
+      const scaleFactor = Math.pow(2, camera.zoom - z);
+      const tileSize = 256 * scaleFactor;
+      const [cx, cy] = lngLatToWorld(camera.center[0], camera.center[1], z);
+
+      const halfDiag = Math.hypot(W, H) * 0.65 / scaleFactor;
+      const minTX = Math.floor((cx - halfDiag) / 256);
+      const maxTX = Math.floor((cx + halfDiag) / 256);
+      const minTY = Math.floor((cy - halfDiag) / 256);
+      const maxTY = Math.floor((cy + halfDiag) / 256);
+
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      if (camera.bearing) {
+        ctx.rotate((-camera.bearing * Math.PI) / 180);
+      }
+
+      for (let ty = minTY; ty <= maxTY; ty++) {
+        for (let tx = minTX; tx <= maxTX; tx++) {
+          const entry = requestTile(mode, z, tx, ty);
+          if (!entry || !entry.loaded) continue;
+          const dx = (tx * 256 - cx) * scaleFactor;
+          const dy = (ty * 256 - cy) * scaleFactor;
+          ctx.drawImage(entry.img, dx - 0.5, dy - 0.5, tileSize + 1, tileSize + 1);
+        }
+      }
+      ctx.restore();
+    }
+
+    /*************************************************************************
+     * 6. COUNTRY FLAGS, BORDERS, ARCS, STAMPS, SPRITES & KINETIC CAPTIONS
+     *************************************************************************/
+    function drawFlagInBounds(flagCode, minX, minY, w, h) {
+      const f = (flagCode || '').toUpperCase();
+      if (f === 'FR') {
+        ctx.fillStyle = '#0055A4'; ctx.fillRect(minX, minY, w / 3 + 1, h);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(minX + w / 3, minY, w / 3 + 1, h);
+        ctx.fillStyle = '#EF4135'; ctx.fillRect(minX + (2 * w) / 3, minY, w / 3 + 1, h);
+      } else if (f === 'ES') {
+        ctx.fillStyle = '#AA151B'; ctx.fillRect(minX, minY, w, h * 0.26);
+        ctx.fillStyle = '#F1BF00'; ctx.fillRect(minX, minY + h * 0.25, w, h * 0.5);
+        ctx.fillStyle = '#AA151B'; ctx.fillRect(minX, minY + h * 0.74, w, h * 0.26);
+      } else if (f === 'BE') {
+        ctx.fillStyle = '#111827'; ctx.fillRect(minX, minY, w / 3 + 1, h);
+        ctx.fillStyle = '#FDDA24'; ctx.fillRect(minX + w / 3, minY, w / 3 + 1, h);
+        ctx.fillStyle = '#EF3340'; ctx.fillRect(minX + (2 * w) / 3, minY, w / 3 + 1, h);
+      } else if (f === 'DE') {
+        ctx.fillStyle = '#111827'; ctx.fillRect(minX, minY, w, h / 3 + 1);
+        ctx.fillStyle = '#DD0000'; ctx.fillRect(minX, minY + h / 3, w, h / 3 + 1);
+        ctx.fillStyle = '#FFCE00'; ctx.fillRect(minX, minY + (2 * h) / 3, w, h / 3 + 1);
+      } else if (f === 'CH') {
+        ctx.fillStyle = '#D52B1E'; ctx.fillRect(minX, minY, w, h);
+        ctx.fillStyle = '#FFFFFF';
+        const cx = minX + w / 2;
+        const cy = minY + h / 2;
+        const s = Math.min(w, h) * 0.48;
+        ctx.fillRect(cx - s * 0.16, cy - s * 0.5, s * 0.32, s);
+        ctx.fillRect(cx - s * 0.5, cy - s * 0.16, s, s * 0.32);
+      } else if (f === 'IT') {
+        ctx.fillStyle = '#009246'; ctx.fillRect(minX, minY, w / 3 + 1, h);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(minX + w / 3, minY, w / 3 + 1, h);
+        ctx.fillStyle = '#CE2B37'; ctx.fillRect(minX + (2 * w) / 3, minY, w / 3 + 1, h);
+      } else if (f === 'BR') {
+        ctx.fillStyle = '#009B3A'; ctx.fillRect(minX, minY, w, h);
+        const cx = minX + w / 2;
+        const cy = minY + h / 2;
+        ctx.fillStyle = '#FEDF00';
+        ctx.beginPath();
+        ctx.moveTo(cx, minY + h * 0.18);
+        ctx.lineTo(minX + w * 0.82, cy);
+        ctx.lineTo(cx, minY + h * 0.82);
+        ctx.lineTo(minX + w * 0.18, cy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#002776';
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.min(w, h) * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (f === 'SR') {
+        ctx.fillStyle = '#377E3F'; ctx.fillRect(minX, minY, w, h);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(minX, minY + h * 0.2, w, h * 0.6);
+        ctx.fillStyle = '#B40A2D'; ctx.fillRect(minX, minY + h * 0.3, w, h * 0.4);
+      } else {
+        const ext = getExternalFlagImage(f);
+        if (ext && ext.loaded) {
+          ctx.drawImage(ext.img, minX, minY, w, h);
+        } else {
+          ctx.fillStyle = '#2563eb';
+          ctx.fillRect(minX, minY, w, h);
+        }
+      }
+    }
+
+    const flagImageCache = new Map();
+    function getExternalFlagImage(iso2) {
+      const code = (iso2 || '').toLowerCase();
+      if (!code || code.length !== 2) return null;
+      if (flagImageCache.has(code)) return flagImageCache.get(code);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      const entry = { img, loaded: false };
+      img.onload = () => { entry.loaded = true; };
+      img.src = `https://flagcdn.com/w320/${code}.png`;
+      flagImageCache.set(code, entry);
+      return entry;
+    }
+
+    function drawHatchedOverlay(minX, minY, w, h, color) {
+      ctx.save();
+      ctx.fillStyle = color || '#2563eb';
+      ctx.globalAlpha *= 0.45;
+      ctx.fillRect(minX - 2, minY - 2, w + 4, h + 4);
+      ctx.globalAlpha = 0.85;
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+      ctx.lineWidth = 3;
+      const step = 14;
+      for (let d = -h; d < w + h; d += step) {
+        ctx.beginPath();
+        ctx.moveTo(minX + d, minY);
+        ctx.lineTo(minX + d - h, minY + h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAnimatedPath(pathObj, t) {
+      if (!pathObj || !pathObj.points || pathObj.points.length < 2 || t < (pathObj.start ?? 0)) return;
+      const frac = clamp01((t - (pathObj.start ?? 0)) / Math.max(0.15, (pathObj.end ?? 999) - (pathObj.start ?? 0)));
+      const eased = easeInOutCubic(frac);
+      const pts = pathObj.points.map(([lng, lat]) => projectPoint(lng, lat));
+      const count = Math.max(2, Math.ceil(eased * pts.length));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < count; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.shadowColor = pathObj.color || '#38bdf8';
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = pathObj.color || '#38bdf8';
+      ctx.lineWidth = pathObj.width || 4.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (pathObj.dashed) ctx.setLineDash([10, 7]);
+      ctx.stroke();
+
+      const pathLabel = safeText(pathObj.label);
+      if (pathLabel && eased > 0.65) {
+        const mid = pts[Math.floor(count / 2)];
+        ctx.setLineDash([]);
+        ctx.font = '800 13px Inter, sans-serif';
+        const tw = ctx.measureText(pathLabel).width;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        drawRoundedRect(mid[0] - tw / 2 - 8, mid[1] - 26, tw + 16, 22, 6);
+        ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pathLabel, mid[0], mid[1] - 15);
+      }
+      ctx.restore();
+    }
+
+    function drawPointerCallout(co, t) {
+      const coText = safeText(co && co.text);
+      if (!co || !coText || t < (co.start ?? 0) || t > (co.end ?? 999)) return;
+      const pop = easeOutBack(clamp01((t - (co.start ?? 0)) / 0.28));
+      const [tx, ty] = projectPoint(co.lngLat[0], co.lngLat[1]);
+      const ox = tx > W * 0.5 ? -75 : 75;
+      const oy = ty < H * 0.35 ? 65 : -65;
+
+      ctx.save();
+      ctx.globalAlpha = clamp01((t - (co.start ?? 0)) / 0.15);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.quadraticCurveTo(tx + ox * 0.4, ty + oy, tx + ox, ty + oy);
+      ctx.strokeStyle = co.color || '#facc15';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = co.color || '#facc15';
+      ctx.beginPath();
+      ctx.arc(tx, ty, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.translate(tx + ox, ty + oy);
+      ctx.scale(pop, pop);
+      ctx.font = '900 15px Inter, sans-serif';
+      const tw = ctx.measureText(coText).width;
+      const bw = tw + 22;
+      const bh = 30;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+      drawRoundedRect(-bw / 2, -bh / 2, bw, bh, 8);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = co.color || '#facc15';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(coText, 0, 1);
+      ctx.restore();
+    }
+
+    function drawNumericCounter(cnt, t) {
+      if (!cnt || t < (cnt.start ?? 0) || t > (cnt.end ?? 999)) return;
+      const age = t - (cnt.start ?? 0);
+      const pop = easeOutBack(clamp01(age / 0.28));
+      const prog = easeInOutCubic(clamp01(age / 0.85));
+      const val = Math.round(lerp(cnt.from ?? 0, cnt.to ?? 100, prog));
+      const display = `${safeText(cnt.prefix)}${val.toLocaleString()}${safeText(cnt.suffix)}`;
+
+      ctx.save();
+      ctx.translate(W / 2, 235);
+      ctx.scale(pop, pop);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 16;
+      drawRoundedRect(-155, -42, 310, 84, 16);
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.font = '700 13px Inter, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'center';
+      ctx.fillText(safeText(cnt.label).toUpperCase(), 0, -18);
+
+      ctx.font = '900 32px Inter, sans-serif';
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(display, 0, 18);
+      ctx.restore();
+    }
+
+    function drawTitleWipe(scene, t) {
+      const wipeText = safeText(scene && scene.titleWipe);
+      if (!wipeText) return;
+      const age = t - scene.start;
+      if (age < 0 || age > 0.65) return;
+      const frac = age / 0.65;
+      const scale = lerp(0.55, 1.85, easeInOutCubic(frac));
+      const alpha = frac < 0.75 ? 0.92 : (1.0 - (frac - 0.75) / 0.25) * 0.92;
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = clamp01(alpha);
+      ctx.font = '900 72px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 10;
+      ctx.strokeText(wipeText, 0, 0);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(wipeText, 0, 0);
+      ctx.restore();
+    }
+
+    function drawRoundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    function drawCountryHighlight(hl, t) {
+      const shape = COUNTRY_SHAPES[hl.country];
+      if (!shape || t < (hl.at ?? 0)) return;
+
+      const age = t - (hl.at ?? 0);
+      const pop = clamp01(age / 0.42);
+      const alpha = easeInOutCubic(pop);
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      const projectedRings = shape.polygons.map((ring) =>
+        ring.map(([lng, lat]) => {
+          const pt = projectPoint(lng, lat);
+          if (pt[0] < minX) minX = pt[0];
+          if (pt[1] < minY) minY = pt[1];
+          if (pt[0] > maxX) maxX = pt[0];
+          if (pt[1] > maxY) maxY = pt[1];
+          return pt;
+        })
+      );
+
+      if (maxX < -100 || minX > W + 100 || maxY < -100 || minY > H + 100) return;
+
+      const buildPath = () => {
+        ctx.beginPath();
+        for (const ring of projectedRings) {
+          if (!ring.length) continue;
+          ctx.moveTo(ring[0][0], ring[0][1]);
+          for (let i = 1; i < ring.length; i++) ctx.lineTo(ring[i][0], ring[i][1]);
+          ctx.closePath();
+        }
+      };
+
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.92;
+      buildPath();
+      ctx.clip();
+      if (hl.style === 'flag' && hl.flag) {
+        drawFlagInBounds(hl.flag, minX, minY, Math.max(1, maxX - minX), Math.max(1, maxY - minY));
+      } else if (hl.style === 'hatched') {
+        drawHatchedOverlay(minX, minY, Math.max(1, maxX - minX), Math.max(1, maxY - minY), hl.color || '#dc2626');
+      } else {
+        ctx.fillStyle = hl.color || '#2563eb';
+        ctx.fillRect(minX - 2, minY - 2, maxX - minX + 4, maxY - minY + 4);
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      buildPath();
+      ctx.shadowColor = hl.glow || '#38bdf8';
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.restore();
+
+      const badgeText = safeText(hl.badge);
+      const badgeStart = hl.badgeAt ?? ((hl.at ?? 0) + 0.15);
+      if (badgeText && t >= badgeStart) {
+        const bAge = clamp01((t - badgeStart) / 0.35);
+        const scale = easeOutBack(bAge);
+        const [bx, by] = projectPoint(shape.center[0], shape.center[1]);
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.scale(scale, scale);
+        ctx.font = '800 15px Inter, sans-serif';
+        const textW = ctx.measureText(badgeText).width;
+        const padX = 12;
+        const boxW = textW + padX * 2;
+        const boxH = 28;
+
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        drawRoundedRect(-boxW / 2, -boxH / 2, boxW, boxH, 9);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = hl.glow || '#38bdf8';
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeText, 0, 1);
+        ctx.restore();
+      }
+    }
+
+    function drawArc(arc, t) {
+      if (t < arc.start) return;
+      const frac = clamp01((t - arc.start) / Math.max(0.1, arc.end - arc.start));
+      const eased = easeInOutCubic(frac);
+      const coords = buildArcCoordinates(arc.from, arc.to, arc.curve ?? 8.0, 72);
+      const visibleCount = Math.max(2, Math.floor(eased * coords.length));
+      const pts = coords.slice(0, visibleCount).map(([lng, lat]) => projectPoint(lng, lat));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+
+      ctx.shadowColor = arc.color || '#fbbf24';
+      ctx.shadowBlur = 18;
+      ctx.strokeStyle = arc.color || '#fbbf24';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.setLineDash([10, 7]);
+      ctx.stroke();
+
+      const head = pts[pts.length - 1];
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(head[0], head[1], 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSprite(sp, t) {
+      if (t < sp.start || t > sp.end) return;
+      const f = easeInOutCubic(clamp01((t - sp.start) / Math.max(0.1, sp.end - sp.start)));
+      const lng = lerp(sp.from[0], sp.to[0], f);
+      const lat = lerp(sp.from[1], sp.to[1], f) + Math.sin(Math.PI * f) * (sp.curve ?? 5);
+      const [x, y] = projectPoint(lng, lat);
+      const bob = Math.sin(t * 9) * 3;
+
+      ctx.save();
+      ctx.font = `${sp.size || 32}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 10;
+      ctx.fillText(sp.emoji || '⛵', x, y + bob);
+      ctx.restore();
+    }
+
+    function drawMapIcon(ic, t) {
+      if (t < ic.start || t > ic.end) return;
+      const pop = easeOutBack(clamp01((t - ic.start) / 0.35));
+      const [x, y] = projectPoint(ic.lngLat[0], ic.lngLat[1]);
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(pop, pop);
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(0, 0, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.font = '30px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ic.emoji || '📍', 0, 2);
+
+      const icLabel = safeText(ic.label);
+      if (icLabel) {
+        ctx.font = '800 13px Inter, sans-serif';
+        const tw = ctx.measureText(icLabel).width;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        drawRoundedRect(-tw / 2 - 10, 32, tw + 20, 24, 7);
+        ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.fillText(icLabel, 0, 44);
+      }
+      ctx.restore();
+    }
+
+    function drawStatPill(pill, t) {
+      const text = safeText(pill && pill.text);
+      if (!pill || !text || t < pill.start || t > pill.end) return;
+      const pop = easeOutBack(clamp01((t - pill.start) / 0.35));
+
+      ctx.save();
+      ctx.translate(W / 2, 165);
+      ctx.scale(pop, pop);
+
+      let fontSize = 22;
+      ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+      let tw = ctx.measureText(text).width;
+      const maxPillW = W - 48;
+      while (tw + 40 > maxPillW && fontSize > 13) {
+        fontSize -= 1;
+        ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+        tw = ctx.measureText(text).width;
+      }
+
+      const bw = Math.min(maxPillW, tw + 40);
+      const bh = 50;
+
+      ctx.shadowColor = 'rgba(251, 191, 36, 0.45)';
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+      drawRoundedRect(-bw / 2, -bh / 2, bw, bh, 999);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#fbbf24';
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde047';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 0, 1);
+      ctx.restore();
+    }
+
+    function drawStamp(stamp, t) {
+      const stampText = safeText(stamp && stamp.text);
+      const stampEnd = Math.min(stamp ? stamp.end : 0, (stamp ? stamp.at : 0) + 1.25);
+      if (!stamp || !stampText || t < stamp.at || t > stampEnd) return;
+      const age = t - stamp.at;
+      const slamT = clamp01(age / 0.14);
+      const fadeOut = age > 0.9 ? clamp01(1.0 - (age - 0.9) / 0.35) : 1.0;
+      const scale = lerp(2.2, 1.0, easeInOutCubic(slamT));
+
+      ctx.save();
+      ctx.globalAlpha = fadeOut;
+      ctx.translate(W / 2, H * 0.28);
+      ctx.rotate(-0.08);
+      ctx.scale(scale, scale);
+
+      ctx.font = '900 32px Inter, sans-serif';
+      const tw = ctx.measureText(stampText).width;
+      const bw = tw + 34;
+      const bh = 54;
+
+      ctx.fillStyle = 'rgba(153, 27, 27, 0.25)';
+      drawRoundedRect(-bw / 2, -bh / 2, bw, bh, 12);
+      ctx.fill();
+
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#ef4444';
+      ctx.stroke();
+
+      ctx.fillStyle = '#ef4444';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(stampText, 0, 2);
+      ctx.restore();
+    }
+
+    function drawYearBanner(banner, t) {
+      const bannerText = safeText(banner && banner.text);
+      if (!banner || !bannerText || t < banner.start || t > banner.end) return;
+      const pop = easeOutBack(clamp01((t - banner.start) / 0.35));
+
+      ctx.save();
+      ctx.translate(W / 2, H * 0.32);
+      ctx.scale(pop, pop);
+      ctx.font = '900 84px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,0.75)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillText(bannerText, 0, 0);
+      ctx.restore();
+    }
+
+    function drawVintageOverlay(strength) {
+      if (strength <= 0) return;
+      ctx.save();
+      ctx.fillStyle = `rgba(180, 130, 70, ${0.32 * strength})`;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = `rgba(92, 58, 22, ${0.22 * strength})`;
+      ctx.lineWidth = 1;
+      for (let x = 60; x < W; x += 90) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 80; y < H; y += 90) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      const grad = ctx.createRadialGradient(W / 2, H / 2, W * 0.3, W / 2, H / 2, H * 0.65);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, `rgba(45, 25, 8, ${0.55 * strength})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    function drawKineticCaption(scene, t) {
+      const caps = scene.captions || [];
+      const active = caps.find((c) => t >= c.start && t <= c.end);
+      if (!active) return;
+
+      const capText = safeText(active.text);
+      if (!capText) return;
+
+      speakCaption(capText);
+
+      const pop = easeOutBack(clamp01((t - active.start) / 0.15));
+      const words = capText.split(' ');
+      const hlLower = safeText(active.highlight || '').toLowerCase();
+
+      ctx.save();
+      ctx.font = '900 32px Inter, sans-serif';
+      const maxWidth = W - 80;
+      const lines = [];
+      let currentLine = [];
+
+      for (const word of words) {
+        const test = [...currentLine, word].join(' ');
+        if (ctx.measureText(test).width > maxWidth && currentLine.length > 0) {
+          lines.push(currentLine);
+          currentLine = [word];
+        } else {
+          currentLine.push(word);
+        }
+      }
+      if (currentLine.length) lines.push(currentLine);
+
+      const baseY = H - 182;
+      ctx.translate(W / 2, baseY);
+      ctx.scale(pop, pop);
+
+      lines.forEach((lineWords, li) => {
+        const fullLine = lineWords.join(' ');
+        const totalW = ctx.measureText(fullLine).width;
+        let cursorX = -totalW / 2;
+        const y = (li - (lines.length - 1) / 2) * 40;
+
+        lineWords.forEach((w) => {
+          const wWithSpace = w + ' ';
+          const isHighlighted = hlLower && hlLower.includes(w.toLowerCase().replace(/[^a-z0-9]/g, '')) && w.length > 2;
+
+          ctx.lineWidth = 7;
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'rgba(2, 6, 23, 0.92)';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.strokeText(w, cursorX, y);
+
+          ctx.fillStyle = isHighlighted ? '#fde047' : '#ffffff';
+          ctx.fillText(w, cursorX, y);
+
+          cursorX += ctx.measureText(wWithSpace).width;
+        });
+      });
+      ctx.restore();
+    }
+
+    /*************************************************************************
+     * 7. MAIN FRAME COMPOSITOR & TIMELINE LOOP
+     *************************************************************************/
+    let currentTime = 0;
+    let isPlaying = false;
+    let lastTimestamp = null;
+    let rafId = null;
+    const firedSfxKeys = new Set();
+
+    function getActiveScene(t) {
+      const scenes = project.scenes || [];
+      if (!scenes.length) return null;
+      for (let i = 0; i < scenes.length; i++) {
+        if (t >= scenes[i].start && t < scenes[i].end) {
+          return { scene: scenes[i], index: i };
+        }
+      }
+      return { scene: scenes[scenes.length - 1], index: scenes.length - 1 };
+    }
+
+    function renderFrame(t) {
+      const info = getActiveScene(t);
+      if (!info) return;
+      const { scene, index } = info;
+
+      const sceneDur = Math.max(0.001, scene.end - scene.start);
+      const frac = clamp01((t - scene.start) / sceneDur);
+      const eased = 0.65 * frac + 0.35 * easeInOutCubic(frac);
+
+      camera.center = [
+        lerp(scene.cameraStart.center[0], scene.cameraEnd.center[0], eased),
+        lerp(scene.cameraStart.center[1], scene.cameraEnd.center[1], eased)
+      ];
+      let z = lerp(scene.cameraStart.zoom, scene.cameraEnd.zoom, eased);
+      if (scene.parabolicDip) {
+        z -= Math.sin(Math.PI * eased) * scene.parabolicDip;
+      }
+      camera.zoom = Math.max(1.2, z);
+      camera.bearing = lerp(scene.cameraStart.bearing || 0, scene.cameraEnd.bearing || 0, eased);
+
+      let shakeX = 0, shakeY = 0;
+      if (scene.stamp && t >= scene.stamp.at && t <= scene.stamp.at + 0.35) {
+        const decay = 1 - (t - scene.stamp.at) / 0.35;
+        shakeX = Math.sin(t * 95) * 9 * decay;
+        shakeY = Math.cos(t * 110) * 9 * decay;
+      }
+
+      ctx.save();
+      ctx.fillStyle = activeBasemap === 'dark' ? '#0b1120' : '#0f2942';
+      ctx.fillRect(0, 0, W, H);
+      ctx.translate(shakeX, shakeY);
+
+      drawTileLayer(activeBasemap, 2);
+      if (camera.zoom > 2.4) {
+        drawTileLayer(activeBasemap, Math.round(camera.zoom));
+      }
+
+      if (scene.vintage) {
+        let strength = 1.0;
+        if (scene.vintageBlendStart !== undefined) {
+          strength = clamp01((t - scene.vintageBlendStart) / 0.9);
+        }
+        drawVintageOverlay(strength);
+      }
+
+      for (const hl of scene.highlights || []) drawCountryHighlight(hl, t);
+      for (const pt of scene.paths || []) drawAnimatedPath(pt, t);
+      for (const arc of scene.arcs || []) drawArc(arc, t);
+      for (const sp of scene.sprites || []) drawSprite(sp, t);
+      for (const ic of scene.icons || []) drawMapIcon(ic, t);
+      for (const co of scene.callouts || []) drawPointerCallout(co, t);
+
+      const topGrad = ctx.createLinearGradient(0, 0, 0, 150);
+      topGrad.addColorStop(0, 'rgba(2,6,23,0.55)');
+      topGrad.addColorStop(1, 'rgba(2,6,23,0)');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, W, 150);
+
+      const botGrad = ctx.createLinearGradient(0, H - 260, 0, H);
+      botGrad.addColorStop(0, 'rgba(2,6,23,0)');
+      botGrad.addColorStop(1, 'rgba(2,6,23,0.82)');
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, H - 260, W, 260);
+
+      drawStatPill(scene.pill, t);
+      for (const cnt of scene.counters || []) drawNumericCounter(cnt, t);
+      drawStamp(scene.stamp, t);
+      drawYearBanner(scene.yearBanner, t);
+      drawTitleWipe(scene, t);
+      drawKineticCaption(scene, t);
+      if (scene.transitionIn === 'whip_pan' && (t - scene.start) < 0.28) {
+        const wFrac = 1.0 - (t - scene.start) / 0.28;
+        ctx.fillStyle = `rgba(15, 23, 42, ${0.42 * wFrac})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+
+      if (isPlaying && (!IS_HEADLESS || isRecording)) {
+        for (const s of scene.sfx || []) {
+          const key = `${scene.id}:${s.at}:${s.type}`;
+          if (t >= s.at && !firedSfxKeys.has(key)) {
+            firedSfxKeys.add(key);
+            playSFX(s.type);
+          }
+        }
+      }
+
+      if (!IS_HEADLESS) {
+        document.getElementById('scene-hud-label').textContent = `Scene ${index + 1}/${project.scenes.length}`;
+        document.getElementById('time-readout').textContent = `${t.toFixed(1)}s / ${project.duration.toFixed(1)}s`;
+        document.getElementById('progress-fill').style.width = `${clamp01(t / project.duration) * 100}%`;
+        highlightActiveSceneButton(index);
+      }
+    }
+
+    function tick(timestamp) {
+      if (!isPlaying) return;
+      if (lastTimestamp === null) lastTimestamp = timestamp;
+      const dt = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      currentTime += dt;
+      if (currentTime >= project.duration) {
+        currentTime = project.duration;
+        renderFrame(currentTime);
+        pausePlayback();
+        if (isRecording) stopVideoExport();
+        return;
+      }
+
+      renderFrame(currentTime);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startPlayback(fromZero = false) {
+      if (fromZero) {
+        currentTime = 0;
+        firedSfxKeys.clear();
+        stopSpeech();
+      }
+      if (currentTime >= project.duration) {
+        currentTime = 0;
+        firedSfxKeys.clear();
+      }
+      ensureAudioContext();
+      isPlaying = true;
+      lastTimestamp = null;
+      document.getElementById('icon-play').classList.add('hidden');
+      document.getElementById('icon-pause').classList.remove('hidden');
+      document.getElementById('btn-play-label').textContent = 'Pause';
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      stopSpeech();
+      document.getElementById('icon-play').classList.remove('hidden');
+      document.getElementById('icon-pause').classList.add('hidden');
+      document.getElementById('btn-play-label').textContent = 'Play';
+    }
+
+    /*************************************************************************
+     * 8. UI CONTROLS, TOPIC/BATCH API BRIDGE & WEBM EXPORTER
+     *************************************************************************/
+    function populateEditor() {
+      document.getElementById('json-editor').value = JSON.stringify(project, null, 2);
+      document.getElementById('total-dur-badge').textContent = `${project.duration.toFixed(1)}s Total`;
+    }
+
+    function buildSceneJumpDeck() {
+      const grid = document.getElementById('scene-jump-grid');
+      grid.innerHTML = '';
+      (project.scenes || []).forEach((sc, idx) => {
+        const btn = document.createElement('button');
+        btn.dataset.sceneIndex = idx;
+        btn.className = 'scene-jump-btn text-left px-2.5 py-2 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-blue-500/60 hover:bg-slate-800/80 transition text-[11px] font-semibold text-slate-300 truncate';
+        btn.textContent = sc.label || `Scene ${idx + 1}`;
+        btn.addEventListener('click', () => {
+          currentTime = sc.start + 0.05;
+          firedSfxKeys.clear();
+          stopSpeech();
+          renderFrame(currentTime);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function highlightActiveSceneButton(activeIdx) {
+      document.querySelectorAll('.scene-jump-btn').forEach((btn) => {
+        const isCurrent = Number(btn.dataset.sceneIndex) === activeIdx;
+        btn.classList.toggle('border-amber-400', isCurrent);
+        btn.classList.toggle('bg-amber-400/15', isCurrent);
+        btn.classList.toggle('text-amber-200', isCurrent);
+      });
+    }
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let autoExportResolver = null;
+
+    function slugifyTitle(str) {
+      return (str || 'geoshort')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 48) || 'geoshort';
+    }
+
+    function startVideoExport(options = {}) {
+      const statusBox = document.getElementById('export-status');
+      const btnLabel = document.getElementById('btn-export-label');
+      const dot = document.getElementById('export-dot');
+      const autoDownload = options.download !== false;
+
+      try {
+        ensureAudioContext();
+        const canvasStream = canvas.captureStream(30);
+        const tracks = [...canvasStream.getVideoTracks()];
+        if (recordDest && recordDest.stream) {
+          tracks.push(...recordDest.stream.getAudioTracks());
+        }
+        const combined = new MediaStream(tracks);
+        const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+          ? 'video/webm;codecs=vp9,opus'
+          : 'video/webm';
+
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(combined, { mimeType, videoBitsPerSecond: 6000000 });
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: mimeType });
+          const filename = `${slugifyTitle(project.title)}_${Date.now()}.webm`;
+          if (autoDownload) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+          }
+          if (!IS_HEADLESS) {
+            statusBox.textContent = `✅ Export complete! Saved ${filename}.`;
+            btnLabel.textContent = 'Export Video (.webm)';
+            dot.classList.remove('animate-ping');
+          }
+          if (autoExportResolver) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              const b64 = (reader.result || '').toString().split(',')[1] || '';
+              autoExportResolver({ filename, mimeType, bytes: blob.size, base64: b64 });
+              autoExportResolver = null;
+            };
+            reader.readAsDataURL(blob);
+          }
+        };
+
+        isRecording = true;
+        mediaRecorder.start();
+        if (!IS_HEADLESS) {
+          statusBox.classList.remove('hidden');
+          statusBox.textContent = `🔴 Recording ${project.duration.toFixed(0)}s Short in real-time... Keep this tab open.`;
+          btnLabel.textContent = 'Stop & Save';
+          dot.classList.add('animate-ping');
+        }
+        startPlayback(true);
+      } catch (err) {
+        if (!IS_HEADLESS) {
+          statusBox.classList.remove('hidden');
+          statusBox.textContent = `⚠️ Export failed: ${err.message}`;
+        }
+        if (autoExportResolver) {
+          autoExportResolver({ error: err.message });
+          autoExportResolver = null;
+        }
+      }
+    }
+
+    function stopVideoExport() {
+      isRecording = false;
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }
+
+    // Topic Demo Switchers
+    document.getElementById('btn-demo-france').addEventListener('click', () => {
+      project = JSON.parse(JSON.stringify(DEFAULT_PROJECT));
+      populateEditor();
+      buildSceneJumpDeck();
+      startPlayback(true);
+    });
+
+    document.getElementById('btn-demo-lesotho').addEventListener('click', () => {
+      project = JSON.parse(JSON.stringify(DEMO_LESOTHO_PROJECT));
+      populateEditor();
+      buildSceneJumpDeck();
+      startPlayback(true);
+    });
+
+    document.getElementById('btn-toggle-batch').addEventListener('click', () => {
+      document.getElementById('batch-drawer').classList.toggle('hidden');
+    });
+
+    // Local Python Production API Bridge
+    async function pollJobStatus(baseUrl, jobId, statusEl) {
+      for (let i = 0; i < 300; i++) {
+        await new Promise((r) => setTimeout(r, 2000));
+        try {
+          const res = await fetch(`${baseUrl}/api/jobs/${jobId}`);
+          const job = await res.json();
+          statusEl.textContent = `[${job.status.toUpperCase()}] ${job.message || ''}`;
+          if (job.status === 'completed' || job.status === 'failed') {
+            if (job.storyboard && job.storyboard.scenes) {
+              window.GeoShortsAutomation.loadProject(job.storyboard, job.extra_shapes || {});
+            }
+            return;
+          }
+        } catch (e) {
+          statusEl.textContent = `API connection lost: ${e.message}`;
+          return;
+        }
+      }
+    }
+
+    document.getElementById('btn-produce-api').addEventListener('click', async () => {
+      const topic = document.getElementById('topic-input').value.trim();
+      const format = document.getElementById('format-select').value;
+      const baseUrl = document.getElementById('api-endpoint').value.replace(/\/+$/, '');
+      const statusEl = document.getElementById('api-status-text');
+      if (!topic) {
+        statusEl.textContent = 'Enter a documentary topic first.';
+        return;
+      }
+      statusEl.textContent = 'Sending topic to local Production API...';
+      try {
+        const res = await fetch(`${baseUrl}/api/episodes`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic, format, skip_upload: true })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        statusEl.textContent = `Job ${data.job_id} queued...`;
+        pollJobStatus(baseUrl, data.job_id, statusEl);
+      } catch (err) {
+        statusEl.textContent = `API unreachable (${err.message}). Start with: py geoshorts_autopilot.py serve`;
+      }
+    });
+
+    document.getElementById('btn-run-batch-api').addEventListener('click', async () => {
+      const raw = document.getElementById('batch-topics-input').value;
+      const topics = raw.split('\n').map((s) => s.trim()).filter(Boolean);
+      const format = document.getElementById('format-select').value;
+      const baseUrl = document.getElementById('api-endpoint').value.replace(/\/+$/, '');
+      const statusEl = document.getElementById('api-status-text');
+      if (!topics.length) {
+        statusEl.textContent = 'Enter at least one topic in Batch Mode.';
+        return;
+      }
+      statusEl.textContent = `Queuing ${topics.length} topics sequentially...`;
+      try {
+        const res = await fetch(`${baseUrl}/api/batch`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topics, format, skip_upload: true })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        statusEl.textContent = `Batch job ${data.job_id} started (${topics.length} topics)...`;
+        pollJobStatus(baseUrl, data.job_id, statusEl);
+      } catch (err) {
+        statusEl.textContent = `API unreachable (${err.message}). Start with: py geoshorts_autopilot.py serve`;
+      }
+    });
+
+    // Bind Existing UI Event Listeners
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (isPlaying) pausePlayback();
+      else startPlayback(false);
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => startPlayback(true));
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound-label').textContent = soundEnabled ? 'SFX: On' : 'SFX: Off';
+      document.getElementById('btn-sound').classList.toggle('text-amber-400', soundEnabled);
+      document.getElementById('btn-sound').classList.toggle('text-slate-400', !soundEnabled);
+    });
+
+    document.getElementById('btn-voice').addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      if (!voiceEnabled) stopSpeech();
+      document.getElementById('btn-voice-label').textContent = voiceEnabled ? 'Voice: On' : 'Voice: Off';
+      document.getElementById('btn-voice').classList.toggle('text-emerald-400', voiceEnabled);
+      document.getElementById('btn-voice').classList.toggle('text-slate-400', !voiceEnabled);
+    });
+
+    document.getElementById('btn-style-satellite').addEventListener('click', () => {
+      activeBasemap = 'satellite';
+      document.getElementById('btn-style-satellite').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow';
+      document.getElementById('btn-style-dark').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      renderFrame(currentTime);
+    });
+
+    document.getElementById('btn-style-dark').addEventListener('click', () => {
+      activeBasemap = 'dark';
+      document.getElementById('btn-style-dark').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow';
+      document.getElementById('btn-style-satellite').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+      renderFrame(currentTime);
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      if (isRecording) {
+        pausePlayback();
+        stopVideoExport();
+      } else {
+        startVideoExport();
+      }
+    });
+
+    document.getElementById('progress-track').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const frac = clamp01((e.clientX - rect.left) / rect.width);
+      currentTime = frac * project.duration;
+      firedSfxKeys.clear();
+      stopSpeech();
+      renderFrame(currentTime);
+    });
+
+    document.getElementById('btn-apply').addEventListener('click', () => {
+      const status = document.getElementById('json-status');
+      try {
+        const parsed = JSON.parse(document.getElementById('json-editor').value);
+        if (!parsed.scenes || !Array.isArray(parsed.scenes)) throw new Error('JSON must contain a "scenes" array.');
+        project = parsed;
+        buildSceneJumpDeck();
+        document.getElementById('total-dur-badge').textContent = `${project.duration.toFixed(1)}s Total`;
+        status.className = 'mt-3 px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        status.textContent = '✅ JSON applied successfully! Replaying from 0.0s.';
+        startPlayback(true);
+      } catch (err) {
+        status.className = 'mt-3 px-3 py-2 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30';
+        status.textContent = `❌ Invalid JSON: ${err.message}`;
+      }
+    });
+
+    document.getElementById('btn-reset-json').addEventListener('click', () => {
+      project = JSON.parse(JSON.stringify(DEFAULT_PROJECT));
+      populateEditor();
+      buildSceneJumpDeck();
+      startPlayback(true);
+    });
+
+    /*************************************************************************
+     * 9. INITIALIZATION & HEADLESS AUTOMATION API (Playwright / FFmpeg / WebM)
+     *************************************************************************/
+    window.GeoShortsAutomation = {
+      loadProject(newProject, extraShapes = {}) {
+        pausePlayback();
+        Object.assign(COUNTRY_SHAPES, extraShapes);
+        project = newProject;
+        populateEditor();
+        buildSceneJumpDeck();
+        currentTime = 0;
+        firedSfxKeys.clear();
+        renderFrame(0);
+        return { title: project.title, scenes: project.scenes.length, duration: project.duration };
+      },
+
+      renderAtTime(t) {
+        currentTime = t;
+        renderFrame(t);
+        return pendingTiles;
+      },
+
+      getPendingTiles() {
+        return pendingTiles;
+      },
+
+      async waitForTiles(timeoutMs = 8000) {
+        const start = performance.now();
+        while (pendingTiles > 0 && performance.now() - start < timeoutMs) {
+          await new Promise((r) => setTimeout(r, 120));
+        }
+        return pendingTiles;
+      },
+
+      exportWebMAuto(options = { download: false }) {
+        return new Promise((resolve) => {
+          autoExportResolver = resolve;
+          startVideoExport(options);
+        });
+      },
+
+      getEngineStatus() {
+        return {
+          mapReady,
+          pendingTiles,
+          activeBasemap,
+          isPlaying,
+          isRecording,
+          duration: project.duration,
+          scenes: (project.scenes || []).length,
+          resolution: { width: canvas.width, height: canvas.height }
+        };
+      }
+    };
+
+    function initEngine() {
+      if (IS_HEADLESS) {
+        document.documentElement.classList.add('headless-mode');
+      }
+      if (urlParams.get('basemap') === 'dark') {
+        activeBasemap = 'dark';
+      }
+      setupCanvasResolution();
+      populateEditor();
+      buildSceneJumpDeck();
+
+      // Warm up zoom 2 base world tiles
+      for (let x = 0; x < 4; x++) {
+        for (let y = 0; y < 4; y++) {
+          requestTile('satellite', 2, x, y);
+        }
+      }
+
+      mapReady = true;
+      const loader = document.getElementById('map-loader');
+      loader.classList.add('opacity-0', 'pointer-events-none');
+
+      renderFrame(0);
+      if (!IS_HEADLESS) {
+        startPlayback(true);
+      }
+    }
+
+    window.addEventListener('load', initEngine);
+  </script>
+</body>
+</html>

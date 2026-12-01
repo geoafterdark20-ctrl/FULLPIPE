@@ -1,0 +1,921 @@
+{
+  "title": "Why Lesotho Is Trapped Inside South Africa",
+  "preset": "hybrid",
+  "duration": 55.47,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. The Geographic Paradox",
+      "start": 0.0,
+      "end": 6.82,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          24.0,
+          -29.0
+        ],
+        "zoom": 3.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          28.2,
+          -29.5
+        ],
+        "zoom": 4.5,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 0.1,
+          "badge": "SOUTH AFRICA",
+          "badgeAt": 0.22
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "at": 0.3,
+          "badge": "LESOTHO",
+          "badgeAt": 0.42
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udd0d",
+          "lngLat": [
+            28.2,
+            -29.5
+          ],
+          "label": "Enclaved",
+          "start": 0.5,
+          "end": 6.82
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.4,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 0.96,
+          "text": "Look at a",
+          "highlight": "geographical paradox"
+        },
+        {
+          "start": 0.96,
+          "end": 1.92,
+          "text": "map of southern",
+          "highlight": "geographical paradox"
+        },
+        {
+          "start": 1.92,
+          "end": 2.88,
+          "text": "Africa and you",
+          "highlight": "geographical paradox"
+        },
+        {
+          "start": 2.88,
+          "end": 3.84,
+          "text": "will find a",
+          "highlight": "geographical paradox"
+        },
+        {
+          "start": 3.84,
+          "end": 4.8,
+          "text": "rare geographical paradox",
+          "highlight": "geographical paradox"
+        },
+        {
+          "start": 4.8,
+          "end": 5.76,
+          "text": "entirely swallowed by",
+          "highlight": "geographical paradox"
+        },
+        {
+          "start": 5.76,
+          "end": 6.72,
+          "text": "a single nation.",
+          "highlight": "geographical paradox"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Meet Lesotho",
+      "start": 6.82,
+      "end": 13.54,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          28.2,
+          -29.5
+        ],
+        "zoom": 4.5,
+        "bearing": -5
+      },
+      "cameraEnd": {
+        "center": [
+          28.4,
+          -29.6
+        ],
+        "zoom": 5.8,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#4ade80",
+          "at": 6.92,
+          "badge": "THE ENCLAVE",
+          "badgeAt": 7.04
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Total Enclaves in World",
+          "from": 0.0,
+          "to": 3.0,
+          "prefix": "",
+          "suffix": "",
+          "start": 7.42,
+          "end": 13.54
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\ud83d\udc51",
+          "lngLat": [
+            28.2,
+            -29.5
+          ],
+          "label": "Kingdom",
+          "start": 7.22,
+          "end": 13.54
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 7.02,
+          "type": "whip"
+        },
+        {
+          "at": 7.32,
+          "type": "chime"
+        }
+      ],
+      "captions": [
+        {
+          "start": 6.82,
+          "end": 7.77,
+          "text": "This is Lesotho,",
+          "highlight": "sovereign enclaves"
+        },
+        {
+          "start": 7.77,
+          "end": 8.71,
+          "text": "one of only",
+          "highlight": "sovereign enclaves"
+        },
+        {
+          "start": 8.71,
+          "end": 9.66,
+          "text": "three sovereign enclaves",
+          "highlight": "sovereign enclaves"
+        },
+        {
+          "start": 9.66,
+          "end": 10.6,
+          "text": "left on the",
+          "highlight": "sovereign enclaves"
+        },
+        {
+          "start": 10.6,
+          "end": 11.55,
+          "text": "entire planet completely",
+          "highlight": "sovereign enclaves"
+        },
+        {
+          "start": 11.55,
+          "end": 12.49,
+          "text": "enclosed by foreign",
+          "highlight": "sovereign enclaves"
+        },
+        {
+          "start": 12.49,
+          "end": 13.44,
+          "text": "land.",
+          "highlight": "sovereign enclaves"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. Mountain Fortress",
+      "start": 13.54,
+      "end": 19.55,
+      "transitionIn": "title_wipe",
+      "titleWipe": "THE HIGHLANDS",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          28.4,
+          -29.6
+        ],
+        "zoom": 5.8,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          28.5,
+          -29.4
+        ],
+        "zoom": 5.0,
+        "bearing": 10
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 13.74,
+          "badge": "DRAFTED BY PEAKS",
+          "badgeAt": 13.86
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            28.5,
+            -29.5
+          ],
+          "text": "Drakensberg Escarpment",
+          "color": "#facc15",
+          "start": 14.04,
+          "end": 19.55
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u26f0\ufe0f",
+          "lngLat": [
+            28.5,
+            -29.4
+          ],
+          "label": "High Altitude",
+          "start": 13.84,
+          "end": 19.55
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 13.64,
+          "type": "boom"
+        }
+      ],
+      "captions": [
+        {
+          "start": 13.54,
+          "end": 14.52,
+          "text": "How did this",
+          "highlight": "mountain nation"
+        },
+        {
+          "start": 14.52,
+          "end": 15.51,
+          "text": "tiny mountain nation",
+          "highlight": "mountain nation"
+        },
+        {
+          "start": 15.51,
+          "end": 16.49,
+          "text": "avoid being swallowed",
+          "highlight": "mountain nation"
+        },
+        {
+          "start": 16.49,
+          "end": 17.48,
+          "text": "by its much",
+          "highlight": "mountain nation"
+        },
+        {
+          "start": 17.48,
+          "end": 18.46,
+          "text": "larger neighbor during",
+          "highlight": "mountain nation"
+        },
+        {
+          "start": 18.46,
+          "end": 19.45,
+          "text": "colonial history?",
+          "highlight": "mountain nation"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. King Moshoeshoe I",
+      "start": 19.55,
+      "end": 26.54,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          28.5,
+          -29.4
+        ],
+        "zoom": 5.0,
+        "bearing": 10
+      },
+      "cameraEnd": {
+        "center": [
+          27.5,
+          -29.0
+        ],
+        "zoom": 4.2,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#d97706",
+          "glow": "#fef08a",
+          "at": 19.75,
+          "badge": "BASUTOLAND",
+          "badgeAt": 19.87
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udee1\ufe0f",
+          "lngLat": [
+            27.5,
+            -29.0
+          ],
+          "label": "Defense",
+          "start": 19.95,
+          "end": 26.54
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": {
+        "start": 19.8,
+        "end": 22.15,
+        "text": "{'year': '1800s', 'label': 'Clans United'}"
+      },
+      "sfx": [
+        {
+          "at": 19.75,
+          "type": "paper"
+        },
+        {
+          "at": 20.05,
+          "type": "tick"
+        }
+      ],
+      "captions": [
+        {
+          "start": 19.55,
+          "end": 20.7,
+          "text": "In the nineteenth",
+          "highlight": "natural fortress"
+        },
+        {
+          "start": 20.7,
+          "end": 21.85,
+          "text": "century, leader Moshoeshoe",
+          "highlight": "natural fortress"
+        },
+        {
+          "start": 21.85,
+          "end": 23.0,
+          "text": "united fragmented clans",
+          "highlight": "natural fortress"
+        },
+        {
+          "start": 23.0,
+          "end": 24.14,
+          "text": "and used these",
+          "highlight": "natural fortress"
+        },
+        {
+          "start": 24.14,
+          "end": 25.29,
+          "text": "rugged highlands as",
+          "highlight": "natural fortress"
+        },
+        {
+          "start": 25.29,
+          "end": 26.44,
+          "text": "a natural fortress.",
+          "highlight": "natural fortress"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. Appealing to Britain",
+      "start": 26.54,
+      "end": 33.4,
+      "transitionIn": "hard_cut",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          27.5,
+          -29.0
+        ],
+        "zoom": 4.2,
+        "bearing": -5
+      },
+      "cameraEnd": {
+        "center": [
+          25.0,
+          -30.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "at": 26.74,
+          "badge": "BOER ADVANCE",
+          "badgeAt": 26.86
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            27.5,
+            -29.0
+          ],
+          "to": [
+            0.1,
+            51.5
+          ],
+          "start": 26.84,
+          "end": 28.64,
+          "color": "#fbbf24",
+          "curve": 4.0
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udc51",
+          "lngLat": [
+            0.1,
+            51.5
+          ],
+          "label": "London Appeal",
+          "start": 27.24,
+          "end": 33.4
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": {
+        "start": 26.79,
+        "end": 29.14,
+        "text": "{'year': '1868', 'label': 'British Protectorate'}"
+      },
+      "sfx": [
+        {
+          "at": 26.84,
+          "type": "chime"
+        }
+      ],
+      "captions": [
+        {
+          "start": 26.54,
+          "end": 27.67,
+          "text": "Facing relentless pressure",
+          "highlight": "Queen Victoria"
+        },
+        {
+          "start": 27.67,
+          "end": 28.79,
+          "text": "from Boer settlers,",
+          "highlight": "Queen Victoria"
+        },
+        {
+          "start": 28.79,
+          "end": 29.92,
+          "text": "the clever king",
+          "highlight": "Queen Victoria"
+        },
+        {
+          "start": 29.92,
+          "end": 31.05,
+          "text": "appealed directly to",
+          "highlight": "Queen Victoria"
+        },
+        {
+          "start": 31.05,
+          "end": 32.17,
+          "text": "Queen Victoria for",
+          "highlight": "Queen Victoria"
+        },
+        {
+          "start": 32.17,
+          "end": 33.3,
+          "text": "British protection.",
+          "highlight": "Queen Victoria"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. Separate Path to Independence",
+      "start": 33.4,
+      "end": 40.54,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          25.0,
+          -30.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          28.2,
+          -29.5
+        ],
+        "zoom": 5.2,
+        "bearing": -10
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#4ade80",
+          "at": 33.6,
+          "badge": "PROTECTED BORDER",
+          "badgeAt": 33.72
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udcdc",
+          "lngLat": [
+            28.2,
+            -29.5
+          ],
+          "label": "Colonial Split",
+          "start": 33.9,
+          "end": 40.54
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 33.5,
+          "type": "whoosh"
+        }
+      ],
+      "captions": [
+        {
+          "start": 33.4,
+          "end": 34.57,
+          "text": "Britain established Basutoland",
+          "highlight": "separate territory"
+        },
+        {
+          "start": 34.57,
+          "end": 35.75,
+          "text": "as a separate",
+          "highlight": "separate territory"
+        },
+        {
+          "start": 35.75,
+          "end": 36.92,
+          "text": "territory, keeping it",
+          "highlight": "separate territory"
+        },
+        {
+          "start": 36.92,
+          "end": 38.09,
+          "text": "distinct from the",
+          "highlight": "separate territory"
+        },
+        {
+          "start": 38.09,
+          "end": 39.27,
+          "text": "colonies that formed",
+          "highlight": "separate territory"
+        },
+        {
+          "start": 39.27,
+          "end": 40.44,
+          "text": "modern South Africa.",
+          "highlight": "separate territory"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. Modern Independence",
+      "start": 40.54,
+      "end": 48.41,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          28.2,
+          -29.5
+        ],
+        "zoom": 5.2,
+        "bearing": -10
+      },
+      "cameraEnd": {
+        "center": [
+          27.0,
+          -29.0
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 40.74,
+          "badge": "INDEPENDENT 1966",
+          "badgeAt": 40.86
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf89",
+          "lngLat": [
+            28.2,
+            -29.5
+          ],
+          "label": "Freedom",
+          "start": 41.14,
+          "end": 48.41
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": {
+        "start": 40.79,
+        "end": 43.14,
+        "text": "{'year': '1966', 'label': 'Independence'}"
+      },
+      "sfx": [
+        {
+          "at": 40.84,
+          "type": "fanfare"
+        }
+      ],
+      "captions": [
+        {
+          "start": 40.54,
+          "end": 41.65,
+          "text": "When full independence",
+          "highlight": "locked the kingdom"
+        },
+        {
+          "start": 41.65,
+          "end": 42.76,
+          "text": "arrived in 1966,",
+          "highlight": "locked the kingdom"
+        },
+        {
+          "start": 42.76,
+          "end": 43.87,
+          "text": "the borders drawn",
+          "highlight": "locked the kingdom"
+        },
+        {
+          "start": 43.87,
+          "end": 44.98,
+          "text": "by empire locked",
+          "highlight": "locked the kingdom"
+        },
+        {
+          "start": 44.98,
+          "end": 46.09,
+          "text": "the kingdom permanently",
+          "highlight": "locked the kingdom"
+        },
+        {
+          "start": 46.09,
+          "end": 47.2,
+          "text": "inside its powerful",
+          "highlight": "locked the kingdom"
+        },
+        {
+          "start": 47.2,
+          "end": 48.31,
+          "text": "neighbor.",
+          "highlight": "locked the kingdom"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Survival and Water",
+      "start": 48.41,
+      "end": 55.47,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          27.0,
+          -29.0
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          28.2,
+          -29.5
+        ],
+        "zoom": 5.5,
+        "bearing": 5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#4ade80",
+          "at": 48.61,
+          "badge": "THE MOUNTAIN KINGDOM",
+          "badgeAt": 48.73
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udca7",
+          "lngLat": [
+            28.2,
+            -29.5
+          ],
+          "label": "White Gold",
+          "start": 48.91,
+          "end": 55.47
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 48.81,
+          "type": "chime"
+        }
+      ],
+      "captions": [
+        {
+          "start": 48.41,
+          "end": 49.8,
+          "text": "Today, Lesotho survives",
+          "highlight": "water exports"
+        },
+        {
+          "start": 49.8,
+          "end": 51.19,
+          "text": "through water exports",
+          "highlight": "water exports"
+        },
+        {
+          "start": 51.19,
+          "end": 52.59,
+          "text": "and economic ties,",
+          "highlight": "water exports"
+        },
+        {
+          "start": 52.59,
+          "end": 53.98,
+          "text": "proving that geography",
+          "highlight": "water exports"
+        },
+        {
+          "start": 53.98,
+          "end": 55.37,
+          "text": "isn't always destiny.",
+          "highlight": "water exports"
+        }
+      ]
+    }
+  ]
+}

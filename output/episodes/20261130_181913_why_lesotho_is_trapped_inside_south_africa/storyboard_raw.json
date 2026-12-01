@@ -1,0 +1,492 @@
+{
+  "topic": "Why Lesotho Is Trapped Inside South Africa",
+  "preset": "hybrid",
+  "youtube_title": "Why An Entire Country Is 100% Trapped Inside South Africa \ud83e\udd2f #Shorts",
+  "youtube_description": "Lesotho is a high-altitude mountain kingdom completely surrounded by South Africa. Here is the 19th-century history behind one of the world's strangest borders! #geography #maps #history #lesotho #shorts",
+  "tags": [
+    "geography",
+    "lesotho",
+    "south africa",
+    "enclave",
+    "maps",
+    "history",
+    "shorts"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Paradox Hook",
+      "narration": "Look closely at South Africa. There is an entire sovereign country trapped right inside it.",
+      "highlight_phrase": "trapped right inside",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "camera_flight",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          24.2,
+          -28.6
+        ],
+        "zoom": 2.8,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          26.2,
+          -29.2
+        ],
+        "zoom": 4.2,
+        "bearing": -3
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "color": "#15803d",
+          "glow": "#4ade80",
+          "badge": "SOUTH AFRICA",
+          "atOffset": 0.2
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "LESOTHO",
+          "atOffset": 1.6
+        }
+      ],
+      "callouts": [
+        {
+          "lngLat": [
+            28.23,
+            -29.61
+          ],
+          "text": "100% Surrounded",
+          "color": "#facc15",
+          "atOffset": 2.1
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 0.25,
+          "type": "pop"
+        },
+        {
+          "atOffset": 1.65,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Rare Enclave",
+      "narration": "Unlike normal borders, every single kilometer of Lesotho's border touches South Africa. So how did it survive?",
+      "highlight_phrase": "how did it survive?",
+      "pauseAfterSec": 0.25,
+      "transitionIn": "camera_flight",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          26.2,
+          -29.2
+        ],
+        "zoom": 4.2,
+        "bearing": -3
+      },
+      "cameraEnd": {
+        "center": [
+          28.23,
+          -29.61
+        ],
+        "zoom": 5.3,
+        "bearing": 2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "hatched",
+          "color": "#166534",
+          "glow": "#4ade80",
+          "atOffset": 0.0
+        },
+        {
+          "country": "lesotho",
+          "style": "flag",
+          "flag": "LS",
+          "glow": "#38bdf8",
+          "badge": "KINGDOM OF LESOTHO",
+          "atOffset": 0.3
+        }
+      ],
+      "counters": [
+        {
+          "label": "Neighboring Countries",
+          "from": 5,
+          "to": 1,
+          "suffix": "",
+          "atOffset": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.3,
+          "type": "chime"
+        },
+        {
+          "atOffset": 0.9,
+          "type": "tick"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. 1822 Mountain Refuge",
+      "narration": "The answer begins in 1822, when King Moshoeshoe united scattered clans high in the Maloti Mountains.",
+      "highlight_phrase": "Maloti Mountains.",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "map_dissolve",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          28.23,
+          -29.61
+        ],
+        "zoom": 5.3,
+        "bearing": 2
+      },
+      "cameraEnd": {
+        "center": [
+          28.4,
+          -29.5
+        ],
+        "zoom": 5.6,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "color": "#1d4ed8",
+          "glow": "#60a5fa",
+          "atOffset": 0.1
+        }
+      ],
+      "yearBanner": "1822",
+      "icons": [
+        {
+          "emoji": "\u26f0\ufe0f",
+          "lngLat": [
+            28.3,
+            -29.4
+          ],
+          "label": "Natural Fortress",
+          "atOffset": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "paper"
+        },
+        {
+          "atOffset": 1.1,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. Highland Elevation",
+      "narration": "Lesotho is the only independent state on Earth with all its territory above one thousand meters.",
+      "highlight_phrase": "above one thousand meters.",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "camera_flight",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          28.4,
+          -29.5
+        ],
+        "zoom": 5.6,
+        "bearing": -2
+      },
+      "cameraEnd": {
+        "center": [
+          28.1,
+          -29.7
+        ],
+        "zoom": 5.1,
+        "bearing": 1
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "color": "#1e40af",
+          "glow": "#93c5fd",
+          "badge": "KINGDOM IN THE SKY",
+          "atOffset": 0.2
+        }
+      ],
+      "counters": [
+        {
+          "label": "Lowest Elevation",
+          "from": 0,
+          "to": 1400,
+          "suffix": " m",
+          "atOffset": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.25,
+          "type": "pop"
+        },
+        {
+          "atOffset": 0.75,
+          "type": "tick"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. Neighboring Wars",
+      "narration": "In the 1850s and 60s, expanding Boer settlers pushed into the fertile valleys and seized lowland farms.",
+      "highlight_phrase": "seized lowland farms.",
+      "pauseAfterSec": 0.2,
+      "transitionIn": "camera_flight",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          28.1,
+          -29.7
+        ],
+        "zoom": 5.1,
+        "bearing": 1
+      },
+      "cameraEnd": {
+        "center": [
+          26.8,
+          -29.2
+        ],
+        "zoom": 4.6,
+        "bearing": -3
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "hatched",
+          "color": "#b45309",
+          "glow": "#f59e0b",
+          "badge": "BOER REPUBLICS",
+          "atOffset": 0.3
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "color": "#2563eb",
+          "glow": "#60a5fa",
+          "atOffset": 0.1
+        }
+      ],
+      "arcs": [
+        {
+          "from": [
+            25.8,
+            -28.8
+          ],
+          "to": [
+            27.5,
+            -29.4
+          ],
+          "color": "#ef4444",
+          "curve": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.2,
+          "type": "wind"
+        },
+        {
+          "atOffset": 0.5,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. British Protection 1868",
+      "narration": "To prevent total conquest, King Moshoeshoe appealed to Britain, becoming the protectorate of Basutoland in 1868.",
+      "highlight_phrase": "protectorate of Basutoland",
+      "pauseAfterSec": 0.2,
+      "transitionIn": "title_wipe",
+      "titleWipe": "1868",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          26.8,
+          -29.2
+        ],
+        "zoom": 4.6,
+        "bearing": -3
+      },
+      "cameraEnd": {
+        "center": [
+          26.2,
+          -29.1
+        ],
+        "zoom": 4.4,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "color": "#2563eb",
+          "glow": "#fbbf24",
+          "badge": "BASUTOLAND (UK)",
+          "atOffset": 0.3
+        }
+      ],
+      "stamp": "PROTECTED",
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 0.9,
+          "type": "slam"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. 1910 Union Split",
+      "narration": "When neighboring colonies merged into the Union of South Africa in 1910, Britain kept Basutoland separate.",
+      "highlight_phrase": "kept Basutoland separate.",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "camera_flight",
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          26.2,
+          -29.1
+        ],
+        "zoom": 4.4,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          24.8,
+          -28.8
+        ],
+        "zoom": 3.8,
+        "bearing": 2
+      },
+      "parabolicDip": 0.5,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "color": "#15803d",
+          "glow": "#4ade80",
+          "badge": "UNION OF SOUTH AFRICA",
+          "atOffset": 0.3
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "color": "#2563eb",
+          "glow": "#facc15",
+          "badge": "SEPARATE",
+          "atOffset": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.3,
+          "type": "pop"
+        },
+        {
+          "atOffset": 1.1,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Modern Enclave Payoff",
+      "narration": "Lesotho gained full independence in 1966\u2014leaving one of only three enclaved countries on the entire planet.",
+      "highlight_phrase": "three enclaved countries",
+      "pauseAfterSec": 0.25,
+      "transitionIn": "camera_flight",
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          24.8,
+          -28.8
+        ],
+        "zoom": 3.8,
+        "bearing": 2
+      },
+      "cameraEnd": {
+        "center": [
+          28.23,
+          -29.61
+        ],
+        "zoom": 5.1,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "color": "#15803d",
+          "glow": "#4ade80",
+          "badge": "SOUTH AFRICA",
+          "atOffset": 0.1
+        },
+        {
+          "country": "lesotho",
+          "style": "flag",
+          "flag": "LS",
+          "glow": "#38bdf8",
+          "badge": "LESOTHO (1966)",
+          "atOffset": 0.4
+        }
+      ],
+      "pill": "1 of Only 3 Enclaves on Earth",
+      "sfx": [
+        {
+          "atOffset": 0.4,
+          "type": "fanfare"
+        },
+        {
+          "atOffset": 1.2,
+          "type": "pop"
+        }
+      ]
+    }
+  ]
+}

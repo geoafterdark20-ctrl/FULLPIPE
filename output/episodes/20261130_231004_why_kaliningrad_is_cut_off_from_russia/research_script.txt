@@ -1,0 +1,14 @@
+TOPIC: Why Kaliningrad Is Cut Off From Russia
+PRESET: hybrid
+TITLE: Why Russia Is Missing This Piece 🇷🇺 #Shorts
+
+SCENE-BY-SCENE SCRIPT:
+- [Cold Open Paradox] (camera_flight) Look at a map of Europe and you will find a mysterious Russian ghost ship stranded on the Baltic Sea.
+- [The Disconnect] (whip_pan) This is Kaliningrad, a heavily militarized Russian territory entirely cut off from the rest of the country.
+- [Surrounded by EU] (title_wipe) Wedged strictly between Poland and Lithuania, it shares zero direct land borders with mainland Russia.
+- [Historical Roots] (map_dissolve) For centuries, this land was German and known as East Prussia, with its capital called Königsberg.
+- [World War II Shift] (hard_cut) Everything changed at the end of World War II when Allied leaders redrew the map of Europe.
+- [Soviet Annexation] (camera_flight) The Soviet Union annexed the territory, expelled the German population, and repopulated it with Soviet citizens.
+- [The USSR Fall] (whip_pan) Back then, being cut off did not matter because Lithuania and other neighbors were part of the Soviet Union.
+- [The Collapse] (title_wipe) Then came nineteen ninety-one. The Soviet Union collapsed, and Kaliningrad suddenly became an island on dry land.
+- [Geopolitical Chessboard] (camera_flight) Today, it is a high stakes geopolitical chessboard, serving as Russia's most strategic military outpost in Europe.

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checked_at": "2026-11-30T23:13:14.873480",
+  "issues": [],
+  "metrics": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_duration_sec": 49.367,
+    "audio_duration_sec": 49.391,
+    "av_sync_drift_sec": 0.025,
+    "storyboard_drift_sec": 0.023,
+    "max_black_frame_sec": 0.0,
+    "mean_volume_db": -17.4,
+    "max_volume_db": -1.0,
+    "max_silence_sec": 0.0,
+    "missing_geojson_shapes": [],
+    "long_caption_count": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "stages": {
+    "research": {
+      "status": "done",
+      "updated_at": "2026-11-30T23:18:57.467702",
+      "detail": {
+        "sources": 0
+      }
+    },
+    "storyboard": {
+      "status": "done",
+      "updated_at": "2026-11-30T23:19:26.870119",
+      "detail": {
+        "scenes": 9
+      }
+    },
+    "geo_assets": {
+      "status": "done",
+      "updated_at": "2026-11-30T23:19:26.882312",
+      "detail": {
+        "shapes": 4
+      }
+    },
+    "audio": {
+      "status": "failed",
+      "updated_at": "2026-11-30T23:19:29.608068",
+      "detail": {
+        "error": "No audio was received. Please verify that your parameters are correct."
+      }
+    }
+  },
+  "topic_spec": {
+    "topic": "Why Kaliningrad Is Cut Off From Russia",
+    "angle": "",
+    "target_duration": 0
+  }
+}

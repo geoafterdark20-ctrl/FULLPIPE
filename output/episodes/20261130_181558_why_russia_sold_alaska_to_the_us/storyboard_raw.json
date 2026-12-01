@@ -1,0 +1,518 @@
+{
+  "topic": "Why Russia Sold Alaska To The US",
+  "preset": "hybrid",
+  "youtube_title": "Why Russia Sold Alaska For Just 2 Cents An Acre \ud83e\udd2f #Shorts",
+  "youtube_description": "In 1867, the Russian Empire sold 1.5 million square kilometers of Alaska to the United States for $7.2 million. Here is the geopolitical story behind history's biggest real-estate deal! #geography #alaska #russia #history #shorts",
+  "tags": [
+    "geography",
+    "alaska",
+    "russia",
+    "usa",
+    "history",
+    "maps",
+    "shorts"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Russian America Hook",
+      "narration": "For over a century, the largest state in America actually belonged to the Russian Empire.",
+      "highlight_phrase": "Russian Empire.",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "camera_flight",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -156.0,
+          62.5
+        ],
+        "zoom": 2.3,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -152.2,
+          64.2
+        ],
+        "zoom": 3.2,
+        "bearing": -3
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "solid",
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "RUSSIAN AMERICA",
+          "atOffset": 0.4
+        }
+      ],
+      "callouts": [
+        {
+          "lngLat": [
+            -152.2,
+            64.2
+          ],
+          "text": "1.5 Million km\u00b2",
+          "color": "#facc15",
+          "atOffset": 1.3
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 0.45,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Across the Bering Strait",
+      "narration": "Separated from Moscow by thousands of miles, Russian fur traders crossed the Bering Strait into North America.",
+      "highlight_phrase": "Bering Strait",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "camera_flight",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -152.2,
+          64.2
+        ],
+        "zoom": 3.2,
+        "bearing": -3
+      },
+      "cameraEnd": {
+        "center": [
+          -172.0,
+          64.5
+        ],
+        "zoom": 2.7,
+        "bearing": 0
+      },
+      "parabolicDip": 0.5,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "color": "#b91c1c",
+          "glow": "#f87171",
+          "badge": "RUSSIAN EMPIRE",
+          "atOffset": 0.2
+        },
+        {
+          "country": "alaska",
+          "style": "solid",
+          "color": "#dc2626",
+          "glow": "#fbbf24",
+          "badge": "ALASKA",
+          "atOffset": 0.7
+        }
+      ],
+      "arcs": [
+        {
+          "from": [
+            162.0,
+            61.5
+          ],
+          "to": [
+            -152.2,
+            64.2
+          ],
+          "color": "#fbbf24",
+          "curve": 5.5
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "paper"
+        },
+        {
+          "atOffset": 0.7,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. Crimean War Debt",
+      "narration": "Then in 1856, Russia lost the Crimean War, leaving the Tsar's treasury deep in debt.",
+      "highlight_phrase": "deep in debt.",
+      "pauseAfterSec": 0.2,
+      "transitionIn": "title_wipe",
+      "titleWipe": "1856",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          35.0,
+          48.0
+        ],
+        "zoom": 2.9,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          42.0,
+          54.0
+        ],
+        "zoom": 2.6,
+        "bearing": 2
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "hatched",
+          "color": "#991b1b",
+          "glow": "#ef4444",
+          "badge": "WAR DEBT",
+          "atOffset": 0.4
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\ud83d\udcb8",
+          "lngLat": [
+            37.6,
+            55.7
+          ],
+          "label": "Treasury Crushed",
+          "atOffset": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "whip"
+        },
+        {
+          "atOffset": 1.1,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. British Threat Next Door",
+      "narration": "Worse, Britain controlled neighboring Canada\u2014and Russia knew it could never defend Alaska in another war.",
+      "highlight_phrase": "never defend Alaska",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "whip_pan",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          -135.0,
+          61.0
+        ],
+        "zoom": 2.6,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -122.0,
+          59.0
+        ],
+        "zoom": 2.9,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "canada",
+          "style": "solid",
+          "color": "#b45309",
+          "glow": "#f59e0b",
+          "badge": "BRITISH CANADA",
+          "atOffset": 0.2
+        },
+        {
+          "country": "alaska",
+          "style": "hatched",
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "UNDEFENDED",
+          "atOffset": 0.8
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\u26a0\ufe0f",
+          "lngLat": [
+            -140.0,
+            61.5
+          ],
+          "label": "Exposed Border",
+          "atOffset": 1.3
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "whip"
+        },
+        {
+          "atOffset": 1.3,
+          "type": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. The 1867 Purchase",
+      "narration": "So in 1867, Russia sold Alaska to the United States for seven point two million dollars.",
+      "highlight_phrase": "seven point two million",
+      "pauseAfterSec": 0.2,
+      "transitionIn": "camera_flight",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -122.0,
+          59.0
+        ],
+        "zoom": 2.9,
+        "bearing": -2
+      },
+      "cameraEnd": {
+        "center": [
+          -106.0,
+          46.0
+        ],
+        "zoom": 2.4,
+        "bearing": 0
+      },
+      "parabolicDip": 0.4,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "contiguous_usa",
+          "style": "solid",
+          "color": "#1d4ed8",
+          "glow": "#38bdf8",
+          "badge": "UNITED STATES",
+          "atOffset": 0.3
+        },
+        {
+          "country": "alaska",
+          "style": "solid",
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "PURCHASED 1867",
+          "atOffset": 0.8
+        }
+      ],
+      "arcs": [
+        {
+          "from": [
+            -150.0,
+            64.0
+          ],
+          "to": [
+            -77.0,
+            38.9
+          ],
+          "color": "#22c55e",
+          "curve": 6.5
+        }
+      ],
+      "stamp": "SOLD!",
+      "sfx": [
+        {
+          "atOffset": 0.4,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 1.3,
+          "type": "slam"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. Two Cents Per Acre",
+      "narration": "That worked out to roughly two cents an acre\u2014and American newspapers mocked it as Seward's Icebox.",
+      "highlight_phrase": "two cents an acre",
+      "pauseAfterSec": 0.2,
+      "transitionIn": "camera_flight",
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -106.0,
+          46.0
+        ],
+        "zoom": 2.4,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -151.5,
+          64.0
+        ],
+        "zoom": 3.3,
+        "bearing": 2
+      },
+      "parabolicDip": 0.5,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "solid",
+          "color": "#2563eb",
+          "glow": "#60a5fa",
+          "badge": "SEWARD'S ICEBOX",
+          "atOffset": 0.3
+        }
+      ],
+      "counters": [
+        {
+          "label": "Price Per Acre",
+          "from": 100,
+          "to": 2,
+          "suffix": "\u00a2 / acre",
+          "atOffset": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.5,
+          "type": "tick"
+        },
+        {
+          "atOffset": 1.4,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. Klondike Gold & Oil",
+      "narration": "Until massive gold strikes in the 1890s and giant Arctic oil fields proved the critics completely wrong.",
+      "highlight_phrase": "completely wrong.",
+      "pauseAfterSec": 0.15,
+      "transitionIn": "camera_flight",
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          -151.5,
+          64.0
+        ],
+        "zoom": 3.3,
+        "bearing": 2
+      },
+      "cameraEnd": {
+        "center": [
+          -149.5,
+          65.5
+        ],
+        "zoom": 3.5,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "solid",
+          "color": "#2563eb",
+          "glow": "#fbbf24",
+          "badge": "ALASKA (USA)",
+          "atOffset": 0.1
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\ud83e\ude99",
+          "lngLat": [
+            -141.0,
+            64.2
+          ],
+          "label": "Klondike Gold",
+          "atOffset": 0.4
+        },
+        {
+          "emoji": "\ud83d\udee2\ufe0f",
+          "lngLat": [
+            -148.5,
+            70.2
+          ],
+          "label": "Prudhoe Bay Oil",
+          "atOffset": 1.1
+        }
+      ],
+      "sfx": [
+        {
+          "atOffset": 0.4,
+          "type": "chime"
+        },
+        {
+          "atOffset": 1.1,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Greatest Bargain Payoff",
+      "narration": "Today, Alaska makes up nearly one-fifth of the entire United States\u2014turning a frozen gamble into history's greatest bargain.",
+      "highlight_phrase": "history's greatest bargain.",
+      "pauseAfterSec": 0.25,
+      "transitionIn": "camera_flight",
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          -149.5,
+          65.5
+        ],
+        "zoom": 3.5,
+        "bearing": -2
+      },
+      "cameraEnd": {
+        "center": [
+          -126.0,
+          52.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "flag",
+          "flag": "US",
+          "glow": "#fbbf24",
+          "badge": "ALASKA",
+          "atOffset": 0.1
+        },
+        {
+          "country": "contiguous_usa",
+          "style": "solid",
+          "color": "#1d4ed8",
+          "glow": "#38bdf8",
+          "badge": "USA",
+          "atOffset": 0.4
+        }
+      ],
+      "pill": "$7.2M -> Trillions in Resources",
+      "sfx": [
+        {
+          "atOffset": 0.4,
+          "type": "fanfare"
+        },
+        {
+          "atOffset": 1.1,
+          "type": "pop"
+        }
+      ]
+    }
+  ]
+}

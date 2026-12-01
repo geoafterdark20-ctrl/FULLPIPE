@@ -1,0 +1,591 @@
+{
+  "topic": "Why Kaliningrad Is Cut Off From Russia",
+  "preset": "hybrid",
+  "youtube_title": "Why This Russian City Is Totally Trapped In Europe \ud83c\uddea\ud83c\uddfa #Shorts",
+  "youtube_description": "Discover how Kaliningrad became an isolated Russian exclave surrounded by the European Union and NATO members. #geography #maps #history #shorts",
+  "tags": [
+    "geography",
+    "maps",
+    "history",
+    "shorts",
+    "worldfacts"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "Cold open map view",
+      "narration": "Tucked away inside Europe is a heavily armed Russian territory completely cut off from the mainland.",
+      "highlight_phrase": "completely cut off",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 4.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 5.8,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "RUSSIA EXCLAVE",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            20.5,
+            54.7
+          ],
+          "text": "Kaliningrad",
+          "color": "#facc15",
+          "atOffset": 0.8
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udccd",
+          "lngLat": [
+            20.5,
+            54.7
+          ],
+          "text": "Isolated",
+          "atOffset": 0.9
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "Geographic Anomaly",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.06,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 0.25,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "The border surrounds",
+      "narration": "Surrounded entirely by Poland and Lithuania, this Baltic outpost sits hundreds of miles from Moscow.",
+      "highlight_phrase": "Poland and Lithuania",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          21.0,
+          54.0
+        ],
+        "zoom": 4.0,
+        "bearing": -5
+      },
+      "cameraEnd": {
+        "center": [
+          22.0,
+          55.0
+        ],
+        "zoom": 5.2,
+        "bearing": 10
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "poland",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "NATO MEMBER",
+          "atOffset": 0.2
+        },
+        {
+          "country": "lithuania",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "NATO MEMBER",
+          "atOffset": 0.4
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udee1\ufe0f",
+          "lngLat": [
+            21.0,
+            53.5
+          ],
+          "text": "EU & NATO",
+          "atOffset": 0.6
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": "SURROUNDED",
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "Historical roots",
+      "narration": "It was not always Russian. For centuries, this historic city was known as German K\u00f6nigsberg.",
+      "highlight_phrase": "German K\u00f6nigsberg",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "title_wipe",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 5.2,
+        "bearing": 10
+      },
+      "cameraEnd": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 6.0,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "EAST PRUSSIA",
+          "atOffset": 0.2
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udff0",
+          "lngLat": [
+            20.5,
+            54.7
+          ],
+          "text": "K\u00f6nigsberg",
+          "atOffset": 0.5
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": "1945",
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "World War II shift",
+      "narration": "Following World War Two in nineteen forty five, the victorious Soviet Union annexed the entire region.",
+      "highlight_phrase": "annexed the entire region",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          25.0,
+          55.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          37.6,
+          55.7
+        ],
+        "zoom": 4.0,
+        "bearing": -10
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "USSR",
+          "atOffset": 0.3
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            37.6,
+            55.7
+          ],
+          "to": [
+            20.5,
+            54.7
+          ],
+          "color": "#facc15",
+          "curve": 4.0
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u2b50",
+          "lngLat": [
+            37.6,
+            55.7
+          ],
+          "text": "Moscow",
+          "atOffset": 0.2
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": "1945",
+      "sfx": [
+        {
+          "atOffset": 0.15,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "Soviet Union dissolution",
+      "narration": "Back then, it connected smoothly through other Soviet republics. Then nineteen ninety one arrived.",
+      "highlight_phrase": "nineteen ninety one",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "hard_cut",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          30.0,
+          55.0
+        ],
+        "zoom": 3.8,
+        "bearing": -10
+      },
+      "cameraEnd": {
+        "center": [
+          25.0,
+          56.0
+        ],
+        "zoom": 4.5,
+        "bearing": 5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lithuania",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#4ade80",
+          "badge": "INDEPENDENT",
+          "atOffset": 0.4
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udcc9",
+          "lngLat": [
+            25.0,
+            56.0
+          ],
+          "text": "Border Cut",
+          "atOffset": 0.7
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": "COLLAPSE",
+      "yearBanner": "1991",
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "slam"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "Independence of neighbors",
+      "narration": "When the USSR collapsed, Lithuania gained independence, instantly turning Kaliningrad into a geographic orphan.",
+      "highlight_phrase": "geographic orphan",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          23.0,
+          55.0
+        ],
+        "zoom": 4.8,
+        "bearing": 5
+      },
+      "cameraEnd": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 5.5,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "EXCLAVE",
+          "atOffset": 0.3
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            20.5,
+            54.7
+          ],
+          "text": "Stranded",
+          "color": "#facc15",
+          "atOffset": 0.8
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udfdd\ufe0f",
+          "lngLat": [
+            20.5,
+            54.7
+          ],
+          "text": "Land Island",
+          "atOffset": 0.9
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "Strategic military hub",
+      "narration": "Today, this tiny patch of land serves as Russia's most heavily militarized bastion facing Europe.",
+      "highlight_phrase": "militarized bastion",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 5.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 6.2,
+        "bearing": -15
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "BALTIC FLEET",
+          "atOffset": 0.2
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u2693",
+          "lngLat": [
+            20.0,
+            54.7
+          ],
+          "text": "Naval Base",
+          "atOffset": 0.7
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": "FORTRESS",
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "Conclusion payoff",
+      "narration": "Cut off by land and surrounded by rivals, Kaliningrad remains Russia's fascinating window on the Baltic Sea.",
+      "highlight_phrase": "window on the Baltic",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 6.2,
+        "bearing": -15
+      },
+      "cameraEnd": {
+        "center": [
+          20.5,
+          54.7
+        ],
+        "zoom": 5.0,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "KALININGRAD",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            20.5,
+            54.7
+          ],
+          "text": "Unique Exclave",
+          "color": "#facc15",
+          "atOffset": 0.7
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf0a",
+          "lngLat": [
+            20.0,
+            55.0
+          ],
+          "text": "Baltic Sea",
+          "atOffset": 0.85
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "Geography Mystery Solved",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "fanfare"
+        }
+      ]
+    }
+  ]
+}
