@@ -106,8 +106,8 @@ discovery:
   dedup_similarity_threshold: 0.68
   verify_with_wikipedia: true
 youtube:
-  auto_upload: false
-  default_privacy: private
+  auto_upload: true
+  default_privacy: public
   category_id: '27'
   client_secret_file: client_secret.json
   token_file: youtube_token.json
