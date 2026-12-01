@@ -1,13 +1,11 @@
-"""Step 7: Word-Timed Narration (Adam Voice), 12-Cue SFX Synthesizer, Music Ducking & -14 LUFS Mastering."""
+"""Step 7: Word-Timed Narration (Inworld AI + Edge-TTS), 12-Cue SFX Synthesizer, Music Ducking & -14 LUFS Mastering."""
 
 import asyncio
 import base64
-import json
 import math
 import os
 import random
 import re
-import shutil
 import struct
 import subprocess
 import wave
@@ -21,7 +19,7 @@ try:
 except ImportError:
     edge_tts = None
 
-DEFAULT_ELEVENLABS_VOICE_ID = "pNInz6obpgDQGcFmaJgB"  # Adam
+DEFAULT_INWORLD_VOICE_ID = "Nate"
 
 SFX_TYPES = (
     "pop", "whoosh", "whip", "slam", "tick", "chime",
@@ -179,12 +177,12 @@ def synthesize_music_bed_wav(mood: str, duration_sec: float, out_path: Path, sam
     n = int(sample_rate * dur)
     bpm = 114.0 if mood == "curious" else (104.0 if mood == "tense" else 120.0)
     beat_dur = 60.0 / bpm
-    step_dur = beat_dur / 2.0  # eighth-note pulse
+    step_dur = beat_dur / 2.0
 
     scales = {
-        "curious": [261.63, 311.13, 392.00, 466.16, 392.00, 311.13, 349.23, 392.00],  # C minor pentatonic pulse
-        "tense": [130.81, 138.59, 130.81, 155.56, 130.81, 138.59, 123.47, 130.81],    # Low suspense ostinato
-        "triumph": [261.63, 329.63, 392.00, 523.25, 392.00, 440.00, 523.25, 659.25],  # Uplifting major arpeggio
+        "curious": [261.63, 311.13, 392.00, 466.16, 392.00, 311.13, 349.23, 392.00],
+        "tense": [130.81, 138.59, 130.81, 155.56, 130.81, 138.59, 123.47, 130.81],
+        "triumph": [261.63, 329.63, 392.00, 523.25, 392.00, 440.00, 523.25, 659.25],
     }
     notes = scales.get(mood, scales["curious"])
     samples: List[int] = []
@@ -197,7 +195,6 @@ def synthesize_music_bed_wav(mood: str, duration_sec: float, out_path: Path, sam
         pluck_env = math.exp(-local_t * 14.0)
         pluck = (math.sin(2 * math.pi * note_f * local_t) * 0.7 + math.sin(4 * math.pi * note_f * local_t) * 0.2) * pluck_env
 
-        # Warm sub-bass pulse on beat 1 and 3
         bar_pos = t % (beat_dur * 4.0)
         bass_env = math.exp(-(bar_pos % (beat_dur * 2.0)) * 4.5)
         bass_f = notes[0] * 0.5
@@ -229,7 +226,12 @@ def probe_duration(media_path: Path) -> float:
     return max(0.5, float(out))
 
 
-async def _edge_tts_with_boundaries(text: str, voice: str, rate: str, out_mp3: Path) -> List[Dict[str, Any]]:
+async def _edge_tts_with_boundaries(
+    text: str,
+    voice: str,
+    rate: str,
+    out_mp3: Path,
+) -> List[Dict[str, Any]]:
     if edge_tts is None:
         raise RuntimeError("edge-tts package is not installed. Run: py -m pip install edge-tts")
 
@@ -257,7 +259,7 @@ async def _edge_tts_with_boundaries(text: str, voice: str, rate: str, out_mp3: P
                             "end": start_s + max(0.05, dur_s),
                         })
                 if not audio_bytes:
-                    raise edge_tts.exceptions.NoAudioReceived("Empty audio stream returned")
+                    raise RuntimeError("Empty audio stream returned by Edge-TTS")
                 out_mp3.write_bytes(bytes(audio_bytes))
                 return word_events
             except Exception as exc:
@@ -267,6 +269,42 @@ async def _edge_tts_with_boundaries(text: str, voice: str, rate: str, out_mp3: P
     raise RuntimeError(f"Edge-TTS failed for voices {candidates}: {last_exc}")
 
 
+def _synthesize_inworld_tts(
+    text: str,
+    out_mp3: Path,
+    api_key: str,
+    voice_id: str,
+    model_id: str = "inworld-tts-2",
+    speaking_rate: float = 1.05,
+) -> None:
+    """Synthesizes narration audio via Inworld AI TTS REST API."""
+    auth_header = api_key if api_key.lower().startswith("basic ") else f"Basic {api_key}"
+    resp = requests.post(
+        "[https://api.inworld.ai/tts/v1/voice](https://api.inworld.ai/tts/v1/voice)",
+        headers={
+            "Authorization": auth_header,
+            "Content-Type": "application/json",
+        },
+        json={
+            "text": text[:2000],
+            "voiceId": voice_id,
+            "modelId": model_id,
+            "audioConfig": {
+                "audioEncoding": "MP3",
+                "speakingRate": max(0.5, min(1.5, float(speaking_rate))),
+            },
+        },
+        timeout=35,
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"Inworld HTTP {resp.status_code}: {resp.text[:220]}")
+    body = resp.json()
+    audio_b64 = body.get("audioContent") or (body.get("result") or {}).get("audioContent")
+    if not audio_b64:
+        raise RuntimeError("Inworld TTS returned no audioContent")
+    out_mp3.write_bytes(base64.b64decode(audio_b64))
+
+
 def _generate_scene_narration(
     text: str,
     out_mp3: Path,
@@ -274,59 +312,33 @@ def _generate_scene_narration(
     log_fn: Optional[Any] = None,
 ) -> Tuple[str, List[Dict[str, Any]]]:
     nar_cfg = cfg.get("narration") or {}
-    el_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
-    el_vid = os.environ.get("ELEVENLABS_VOICE_ID", "").strip() or DEFAULT_ELEVENLABS_VOICE_ID
-    prefer_el = bool(nar_cfg.get("prefer_elevenlabs", True))
+    inworld_key = os.environ.get("INWORLD_API_KEY", "").strip()
+    inworld_vid = (
+        os.environ.get("INWORLD_VOICE_ID", "").strip()
+        or str(nar_cfg.get("inworld_voice_id", "")).strip()
+        or DEFAULT_INWORLD_VOICE_ID
+    )
+    prefer_inworld = bool(nar_cfg.get("prefer_inworld", True))
 
-    if prefer_el and el_key and el_vid:
-        model_id = nar_cfg.get("elevenlabs_model", "eleven_flash_v2_5")
-        payload = {
-            "text": text,
-            "model_id": model_id,
-            "voice_settings": {
-                "stability": float(nar_cfg.get("elevenlabs_stability", 0.45)),
-                "similarity_boost": float(nar_cfg.get("elevenlabs_similarity", 0.78)),
-            },
-        }
+    if prefer_inworld and inworld_key and inworld_vid:
+        inworld_model = str(nar_cfg.get("inworld_model", "inworld-tts-2")).strip()
+        inworld_rate = float(nar_cfg.get("inworld_speaking_rate", 1.05))
         try:
-            r = requests.post(
-                f"[https://api.elevenlabs.io/v1/text-to-speech/](https://api.elevenlabs.io/v1/text-to-speech/){el_vid}/with-timestamps",
-                headers={"xi-api-key": el_key, "Content-Type": "application/json"},
-                json=payload,
-                timeout=35,
+            _synthesize_inworld_tts(
+                text=text,
+                out_mp3=out_mp3,
+                api_key=inworld_key,
+                voice_id=inworld_vid,
+                model_id=inworld_model,
+                speaking_rate=inworld_rate,
             )
-            if r.status_code == 200:
-                body = r.json()
-                out_mp3.write_bytes(base64.b64decode(body["audio_base64"]))
-                al = body.get("alignment") or {}
-                chars = al.get("characters") or []
-                starts = al.get("character_start_times_seconds") or []
-                ends = al.get("character_end_times_seconds") or []
-                words: List[Dict[str, Any]] = []
-                cur_w = ""
-                ws = 0.0
-                we = 0.0
-                for ch, st, en in zip(chars, starts, ends):
-                    if ch.isspace():
-                        if cur_w:
-                            words.append({"word": cur_w, "start": ws, "end": we})
-                            cur_w = ""
-                    else:
-                        if not cur_w:
-                            ws = float(st)
-                        cur_w += ch
-                        we = float(en)
-                if cur_w:
-                    words.append({"word": cur_w, "start": ws, "end": we})
-                return f"ElevenLabs Adam ({el_vid})", words
-            if log_fn:
-                log_fn(f"  ElevenLabs HTTP {r.status_code}; falling back to Edge-TTS...")
+            return f"Inworld AI ({inworld_vid})", []
         except Exception as exc:
             if log_fn:
-                log_fn(f"  ElevenLabs error ({exc}); falling back to Edge-TTS...")
+                log_fn(f"  Inworld TTS error ({exc}); falling back to Edge-TTS...")
 
-    voice = nar_cfg.get("edge_tts_voice", "en-US-AndrewNeural")
-    rate = nar_cfg.get("edge_tts_rate", "+8%")
+    voice = str(nar_cfg.get("edge_tts_voice", "en-US-AndrewMultilingualNeural")).strip()
+    rate = str(nar_cfg.get("edge_tts_rate", "+8%")).strip()
     words = asyncio.run(_edge_tts_with_boundaries(text, voice=voice, rate=rate, out_mp3=out_mp3))
     return f"Edge-TTS ({voice})", words
 
@@ -395,7 +407,6 @@ def build_word_synced_captions(
         if chunks:
             return chunks
 
-    # Fallback proportional grouping weighted by word length
     words = [w for w in _clean_text(narration).split() if w.strip()]
     if not words:
         return []
@@ -461,7 +472,6 @@ def build_master_audio_and_timeline(
 
         spoken_dur = probe_duration(raw_mp3)
         pad_wav = work_dir / f"pad_{idx:02d}.wav"
-        # Trim trailing TTS silence only so word timings stay locked at t=0 with zero pause between scenes
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(raw_mp3),
@@ -489,7 +499,6 @@ def build_master_audio_and_timeline(
             ev_t = round(min(t_end - 0.1, t_start + max(0.0, off)), 2)
             scene_sfx.append({"at": ev_t, "type": s.get("type", "pop")})
 
-        # Map relative offsets to absolute timeline timestamps for every visual layer
         highlights = []
         for h_idx, hl in enumerate(sc.get("highlights") or []):
             off = float(hl.get("atOffset", min(total_scene_dur * 0.45, 0.15 + h_idx * 0.55)))
@@ -610,7 +619,6 @@ def build_master_audio_and_timeline(
             "captions": captions,
         })
 
-    # 1. Concatenate scene voice tracks
     concat_txt = work_dir / "voice_concat.txt"
     concat_txt.write_text("\n".join(f"file '{w.as_posix()}'" for w in scene_wavs), encoding="utf-8")
     voice_full = work_dir / "voice_full.wav"
@@ -622,7 +630,6 @@ def build_master_audio_and_timeline(
     )
     total_duration = round(cursor, 2)
 
-    # 2. Mix ALL SFX events in batches of 20 (no 24-event cap!)
     sfx_dir = base_dir / aud_cfg.get("sfx_dir", "assets/sfx")
     sfx_dir.mkdir(parents=True, exist_ok=True)
     sfx_cache: Dict[str, Path] = {}
@@ -657,7 +664,6 @@ def build_master_audio_and_timeline(
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         sfx_bus = next_bus
 
-    # 3. Background music bed + sidechain ducking under voice
     pre_master = work_dir / "pre_master.wav"
     if aud_cfg.get("enable_background_music", True):
         music_dir = base_dir / aud_cfg.get("music_dir", "assets/music")
@@ -712,7 +718,6 @@ def build_master_audio_and_timeline(
             stderr=subprocess.DEVNULL,
         )
 
-    # 4. EBU R128 loudness mastering (-14 LUFS, -1.0 dBTP true peak)
     target_i = float(aud_cfg.get("target_lufs", -14.0))
     target_tp = float(aud_cfg.get("target_true_peak_db", -1.0))
     target_lra = float(aud_cfg.get("target_lra", 11.0))
