@@ -115,7 +115,7 @@
       <div id="viewport-frame" class="relative w-full max-w-[360px] aspect-[9/16] rounded-[28px] overflow-hidden bg-slate-900 border-2 border-slate-800 shadow-[0_24px_80px_-15px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
 
         <!-- Full-Composited 9:16 Render Canvas (Everything drawn here exports to Video!) -->
-        <canvas id="map-canvas" class="w-full h-full block"></canvas>
+        <canvas id="map-canvas" width="1080" height="1920" class="w-full h-full block"></canvas>
 
         <!-- Non-exported UI HUD: Live Status & Clock -->
         <div class="non-exported-hud pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between z-10">
@@ -890,14 +890,14 @@ Why Russia Sold Alaska To The US</textarea>
     const W = 540;
     const H = 960;
     const urlParams = new URLSearchParams(window.location.search);
-    const IS_HD_EXPORT = urlParams.get('hd') === '1';
+    const IS_HD_EXPORT = urlParams.get('hd') !== '0'; // defaults to 2x = 1080x1920 unless hd=0
     const IS_HEADLESS = urlParams.get('headless') === '1';
     let pendingTiles = 0;
 
     const camera = { center: [2.5, 48.5], zoom: 2.8, bearing: 0 };
 
     function setupCanvasResolution() {
-      const scale = IS_HD_EXPORT ? 2 : 1; // 1080x1920 when ?hd=1
+      const scale = IS_HD_EXPORT ? 2 : 1; // 1080x1920 by default (scale = 2)
       canvas.width = W * scale;
       canvas.height = H * scale;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -2050,6 +2050,7 @@ Why Russia Sold Alaska To The US</textarea>
         buildSceneJumpDeck();
         currentTime = 0;
         firedSfxKeys.clear();
+        setupCanvasResolution();
         renderFrame(0);
         return { title: project.title, scenes: project.scenes.length, duration: project.duration };
       },
