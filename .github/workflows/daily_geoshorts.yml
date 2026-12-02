@@ -2,8 +2,8 @@ name: Daily GeoShorts Autopilot
 
 on:
   schedule:
-    - cron: "30 5 * * *"
-    - cron: "30 13 * * *"
+    - cron: "30 5 * * *"   # 05:30 UTC = 11:00 AM GMT+5:30
+    - cron: "30 13 * * *"  # 13:30 UTC = 07:00 PM GMT+5:30
   workflow_dispatch:
 
 jobs:
@@ -43,3 +43,25 @@ jobs:
           name: geoshorts-daily-video
           path: "**/*.mp4"
           if-no-files-found: warn
+
+      - name: Notify Telegram on success
+        if: success() && secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MSG="GeoShorts Autopilot SUCCEEDED on ${{ github.repository }} (Run #${{ github.run_number }}). Check Actions: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
+
+      - name: Notify Telegram on failure
+        if: failure() && secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MSG="GeoShorts Autopilot FAILED on ${{ github.repository }} (Run #${{ github.run_number }}). Check Actions: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
