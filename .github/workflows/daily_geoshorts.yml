@@ -2,7 +2,8 @@ name: Daily GeoShorts Autopilot
 
 on:
   schedule:
-    - cron: "30 3 * * *" # 03:30 UTC = 09:00 AM IST daily
+    - cron: "30 5 * * *"
+    - cron: "30 13 * * *"
   workflow_dispatch:
 
 jobs:
