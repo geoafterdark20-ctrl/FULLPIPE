@@ -97,12 +97,15 @@ quality_control:
   max_caption_chars: 36
 discovery:
   categories:
-  - borders_and_enclaves
-  - geopolitical_divisions
-  - megaprojects_and_nature
-  - etymology_and_maps
-  - economic_history
-  - unusual_territories
+    - borders_and_enclaves
+    - geopolitical_divisions
+    - megaprojects_and_nature
+    - etymology_and_maps
+    - economic_history
+    - unusual_territories
+    - funny_geopolitics_and_bans
+    - weird_culture_and_corporate_empires
+    - absurd_historical_blunders
   dedup_similarity_threshold: 0.68
   verify_with_wikipedia: true
 youtube:
