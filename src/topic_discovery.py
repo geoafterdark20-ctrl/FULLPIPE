@@ -1,7 +1,7 @@
 """Step 1: Daily Topic Discovery, Scoring & SQLite History Database."""
 
 import json
-import os
+import random
 import re
 import sqlite3
 from datetime import datetime
@@ -132,6 +132,17 @@ CURATED_TOPIC_BANK: List[Dict[str, Any]] = [
     },
 ]
 
+STOPWORDS = {
+    "why", "the", "a", "an", "is", "are", "was", "were", "to", "of", "in",
+    "on", "for", "from", "with", "and", "or", "how", "what", "where", "who",
+    "belongs", "between", "behind", "inside", "out", "into", "two",
+}
+
+
+def _tokens(text: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", (text or "").lower())
+    return {w for w in words if len(w) > 2 and w not in STOPWORDS}
+
 
 class TopicDatabase:
     def __init__(self, db_path: Path, legacy_used_json: Optional[Path] = None):
@@ -140,6 +151,9 @@ class TopicDatabase:
         self._init_schema()
         if legacy_used_json and legacy_used_json.exists():
             self._import_legacy_used(legacy_used_json)
+        legacy_txt = self.db_path.parent.parent / "used_topics.txt"
+        if legacy_txt.exists():
+            self._import_legacy_txt(legacy_txt)
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(str(self.db_path))
@@ -195,6 +209,15 @@ class TopicDatabase:
         except Exception:
             pass
 
+    def _import_legacy_txt(self, txt_path: Path) -> None:
+        try:
+            for line in txt_path.read_text(encoding="utf-8").splitlines():
+                t = line.strip()
+                if t:
+                    self.mark_topic_produced(t, category="legacy_import")
+        except Exception:
+            pass
+
     def get_all_topics(self) -> List[Dict[str, Any]]:
         with self._connect() as conn:
             rows = conn.execute("SELECT * FROM topics ORDER BY id DESC").fetchall()
@@ -207,14 +230,22 @@ class TopicDatabase:
             ).fetchall()
             return [dict(r) for r in rows]
 
-    def is_duplicate(self, candidate_topic: str, threshold: float = 0.68) -> bool:
-        cand = re.sub(r"[^a-z0-9 ]+", "", candidate_topic.lower()).strip()
+    def is_duplicate(self, candidate_topic: str, threshold: float = 0.58) -> bool:
+        cand = re.sub(r"[^a-z0-9 ]+", "", (candidate_topic or "").lower()).strip()
+        cand_toks = _tokens(cand)
         for row in self.get_all_topics():
             if row.get("status") not in ("produced", "running"):
                 continue
             existing = re.sub(r"[^a-z0-9 ]+", "", row["topic"].lower()).strip()
+            if not existing:
+                continue
             if cand == existing or SequenceMatcher(None, cand, existing).ratio() >= threshold:
                 return True
+            ex_toks = _tokens(existing)
+            if cand_toks and ex_toks:
+                overlap = len(cand_toks & ex_toks) / min(len(cand_toks), len(ex_toks))
+                if overlap >= 0.75:
+                    return True
         return False
 
     def upsert_candidate(self, item: Dict[str, Any]) -> None:
@@ -314,30 +345,28 @@ def discover_daily_topic(
     cfg: Dict[str, Any],
     llm_call_fn: Optional[Callable[[str], str]] = None,
 ) -> Dict[str, Any]:
-    """Selects the highest-scoring non-duplicate geography topic for today."""
-    threshold = float(cfg.get("discovery", {}).get("dedup_similarity_threshold", 0.68))
+    """Selects a fresh non-duplicate geography topic for today."""
+    threshold = min(float(cfg.get("discovery", {}).get("dedup_similarity_threshold", 0.58)), 0.62)
     categories = cfg.get("discovery", {}).get("categories") or [
         "borders_and_enclaves",
         "geopolitical_divisions",
         "megaprojects_and_nature",
-        "etymology_and_maps",
+        "unusual_territories",
         "economic_history",
     ]
     used_rows = [r for r in db.get_all_topics() if r.get("status") == "produced"]
-    used_cats = [r.get("category") for r in used_rows]
-    # Rotate toward least-used category
+    used_cats = [r.get("category") for r in used_rows if r.get("category") in categories]
     target_cat = min(categories, key=lambda c: used_cats.count(c))
 
-    # Seed curated bank into DB
     for item in CURATED_TOPIC_BANK:
-        db.upsert_candidate(item)
+        if not db.is_duplicate(item["topic"], threshold):
+            db.upsert_candidate(item)
 
-    # Optionally ask AI to propose 5 fresh candidates in target_cat
     if llm_call_fn is not None:
-        used_titles = [r["topic"] for r in used_rows[-40:]]
+        used_titles = [r["topic"] for r in used_rows[-50:]]
         prompt = f"""
 Propose 5 viral YouTube Shorts geography/history documentary topics in category '{target_cat}'.
-Avoid repeating any of: {json.dumps(used_titles)}.
+Avoid repeating or closely resembling any of: {json.dumps(used_titles)}.
 Return ONLY valid JSON:
 {{
   "candidates": [
@@ -359,23 +388,33 @@ Return ONLY valid JSON:
             cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
             parsed = json.loads(cleaned)
             for cand in parsed.get("candidates", []):
-                if cand.get("topic") and not db.is_duplicate(cand["topic"], threshold):
+                t_val = (cand.get("topic") or "").strip()
+                if t_val and not db.is_duplicate(t_val, threshold):
+                    cand["category"] = cand.get("category") or target_cat
                     db.upsert_candidate(cand)
         except Exception:
             pass
 
-    # Pick top-scoring unproduced topic, prioritizing target_cat first
     queued = [
         r
         for r in db.get_all_topics()
         if r.get("status") == "queued" and not db.is_duplicate(r["topic"], threshold)
     ]
+
     if not queued:
-        # Reset bank if every curated topic was already produced
+        # Generate a guaranteed-unique fallback topic from unused curated items or a fresh angle
         for item in CURATED_TOPIC_BANK:
-            queued.append(item)
+            alt_topic = f"{item['topic']} (Hidden Border & History Facts)"
+            if not db.is_duplicate(alt_topic, threshold):
+                queued.append({**item, "topic": alt_topic, "score": 8.8})
+                break
 
     cat_matches = [q for q in queued if q.get("category") == target_cat]
     pool = cat_matches if cat_matches else queued
-    best = sorted(pool, key=lambda x: float(x.get("score", 8.0)), reverse=True)[0]
-    return dict(best)
+    rng = random.Random(datetime.now().strftime("%Y%m%d%H%M"))
+    ranked = sorted(
+        pool,
+        key=lambda x: (float(x.get("score", 8.0)) + rng.uniform(-0.25, 0.25)),
+        reverse=True,
+    )
+    return dict(ranked[0])
