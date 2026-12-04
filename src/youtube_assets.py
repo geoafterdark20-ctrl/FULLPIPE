@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import textwrap
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -24,6 +25,22 @@ YOUTUBE_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
 ]
+
+
+def _clean_yt_title(raw_title: str) -> str:
+    """Strips #Shorts and any #hashtags from the title so CTR is not penalized."""
+    cleaned = re.sub(r"(?:^|\s)#\w+", "", raw_title or "")
+    return " ".join(cleaned.split()).strip()[:75]
+
+
+def _ensure_desc_hashtags(desc: str, tags: list[str]) -> str:
+    base = (desc or "").strip()
+    if "#shorts" not in base.lower():
+        tag_str = " ".join(f"#{t.replace(' ', '')}" for t in (tags or ["shorts", "geography", "maps", "history"])[:5])
+        if "#shorts" not in tag_str.lower():
+            tag_str = f"#shorts {tag_str}"
+        base = f"{base}\n\n{tag_str}".strip()
+    return base
 
 
 def _load_bold_font(size: int) -> Any:
@@ -67,7 +84,6 @@ def generate_thumbnail(
     overlay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    # Top and bottom dark dramatic gradients for legibility
     for y in range(520):
         alpha = int(215 * (1.0 - y / 520.0))
         draw.rectangle([(0, y), (1080, y + 1)], fill=(4, 10, 24, alpha))
@@ -75,13 +91,11 @@ def generate_thumbnail(
         alpha = int(225 * ((y - 1380) / 540.0))
         draw.rectangle([(0, y), (1080, y + 1)], fill=(4, 10, 24, alpha))
 
-    # Top yellow pill badge
     badge_font = _load_bold_font(36)
     draw.rounded_rectangle([(280, 130), (800, 198)], radius=34, fill=(250, 204, 21, 245))
     draw.text((540, 164), badge_text.upper(), fill=(15, 23, 42, 255), font=badge_font, anchor="mm")
 
-    # Bold wrapped headline
-    clean_title = topic_title.replace("#Shorts", "").strip().upper()
+    clean_title = _clean_yt_title(topic_title).upper()
     wrapped = textwrap.wrap(clean_title, width=18)[:3]
     title_font = _load_bold_font(86)
     y_cursor = 270
@@ -113,9 +127,10 @@ def write_publishing_assets(
     youtube_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Saves structured metadata JSON and a human-ready publish_kit.md in the episode folder."""
-    title = storyboard.get("youtube_title") or f"{storyboard.get('topic', 'GeoShort')} #Shorts"
-    desc = storyboard.get("youtube_description") or ""
+    raw_title = storyboard.get("youtube_title") or storyboard.get("topic", "GeoShort")
+    title = _clean_yt_title(raw_title)
     tags = storyboard.get("tags") or ["geography", "maps", "history", "shorts"]
+    desc = _ensure_desc_hashtags(storyboard.get("youtube_description") or "", tags)
     hashtags = [f"#{t.replace(' ', '')}" for t in tags[:6]]
     summary = " ".join(research.get("verified_facts", [])[:3])
 
@@ -123,7 +138,7 @@ def write_publishing_assets(
         "episode_id": ep_dir.name,
         "topic": storyboard.get("topic", ""),
         "preset": storyboard.get("preset", "hybrid"),
-        "youtube_title": title[:95],
+        "youtube_title": title,
         "youtube_description": desc,
         "tags": tags,
         "hashtags": hashtags,
@@ -197,11 +212,15 @@ def upload_episode_to_youtube(
 ) -> str:
     yt = get_youtube_service(base_dir, cfg)
     yt_cfg = cfg.get("youtube") or {}
+    tags = storyboard.get("tags", ["geography", "maps", "shorts"])
+    clean_title = _clean_yt_title(storyboard.get("youtube_title") or storyboard["topic"])
+    clean_desc = _ensure_desc_hashtags(storyboard.get("youtube_description", ""), tags)
+
     body = {
         "snippet": {
-            "title": (storyboard.get("youtube_title") or storyboard["topic"])[:95],
-            "description": storyboard.get("youtube_description", ""),
-            "tags": storyboard.get("tags", ["geography", "maps", "shorts"]),
+            "title": clean_title,
+            "description": clean_desc,
+            "tags": tags,
             "categoryId": str(yt_cfg.get("category_id", "27")),
         },
         "status": {
