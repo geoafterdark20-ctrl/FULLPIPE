@@ -11,64 +11,44 @@ from typing import Any, Callable, Dict, List, Optional
 
 CURATED_TOPIC_BANK: List[Dict[str, Any]] = [
     {
-        "topic": "Why Kaliningrad Belongs To Russia",
-        "angle": "Isolated Baltic exclave separated from mainland Russia after World War II and the USSR collapse",
-        "category": "borders_and_enclaves",
-        "wikipedia_query": "Kaliningrad Oblast",
-        "curiosity": 9.3,
-        "visual": 9.5,
-        "factual": 9.4,
-        "appeal": 9.2,
-    },
-    {
-        "topic": "Why Chile Is So Ridiculously Long and Narrow",
-        "angle": "4,270 km Pacific coastline pinched between the Andes mountains and Atacama desert",
-        "category": "unusual_territories",
-        "wikipedia_query": "Geography of Chile",
-        "curiosity": 9.2,
+        "topic": "Why Is the Strait of Malacca So Important?",
+        "angle": "Narrow 2.7 km shipping bottleneck carrying a quarter of global trade and most of East Asia's oil",
+        "category": "geopolitical_chokepoints",
+        "wikipedia_query": "Strait of Malacca",
+        "curiosity": 9.4,
         "visual": 9.6,
-        "factual": 9.1,
+        "factual": 9.5,
         "appeal": 9.4,
     },
     {
-        "topic": "Why Spain Has Two Cities Inside Africa",
-        "angle": "Ceuta and Melilla on Morocco's coast—the EU's only land borders with mainland Africa",
-        "category": "borders_and_enclaves",
-        "wikipedia_query": "Ceuta",
-        "curiosity": 9.4,
-        "visual": 9.5,
-        "factual": 9.3,
-        "appeal": 9.1,
-    },
-    {
-        "topic": "Why Alaska Is Separated From The Rest Of The US",
-        "angle": "1867 purchase from Russia across British Columbia and the Bering Strait",
-        "category": "geopolitical_divisions",
-        "wikipedia_query": "Alaska Purchase",
-        "curiosity": 8.9,
-        "visual": 9.4,
+        "topic": "How Many Countries Fit Inside Africa?",
+        "angle": "Mercator map distortion hides how China, the USA, India, and Europe all fit inside Africa simultaneously",
+        "category": "scale_comparisons",
+        "wikipedia_query": "Africa",
+        "curiosity": 9.6,
+        "visual": 9.8,
         "factual": 9.5,
-        "appeal": 9.2,
+        "appeal": 9.7,
     },
     {
-        "topic": "Why Iceland Has No Mosquitoes",
-        "angle": "Sub-Arctic freeze-thaw ocean cycles prevent mosquito pupae from completing metamorphosis",
-        "category": "megaprojects_and_nature",
-        "wikipedia_query": "Wildlife of Iceland",
-        "curiosity": 9.1,
-        "visual": 8.9,
-        "factual": 9.2,
+        "topic": "Why The Sahara Desert Was NEVER Always Sand",
+        "angle": "Every 20,000 years Earth's axial wobble turns the Sahara from hyper-arid dunes into lush lakes and rivers",
+        "category": "historical_border_myths",
+        "wikipedia_query": "African humid period",
+        "curiosity": 9.5,
+        "visual": 9.6,
+        "factual": 9.4,
         "appeal": 9.5,
     },
     {
-        "topic": "Why Greenland Belongs To Denmark",
-        "angle": "Norse settlements, 1814 Treaty of Kiel, and modern autonomous Arctic geopolitics",
-        "category": "geopolitical_divisions",
-        "wikipedia_query": "History of Greenland",
-        "curiosity": 9.0,
-        "visual": 9.3,
-        "factual": 9.2,
-        "appeal": 9.1,
+        "topic": "Why Does China Have Only ONE Time Zone?",
+        "angle": "Five geographic time zones compressed into Beijing Time, making western Xinjiang sunrises happen at 10 AM",
+        "category": "south_asia_and_eurasia",
+        "wikipedia_query": "Time in China",
+        "curiosity": 9.5,
+        "visual": 9.5,
+        "factual": 9.6,
+        "appeal": 9.6,
     },
     {
         "topic": "Why The Netherlands Built A New Province Out Of The Sea",
@@ -81,61 +61,62 @@ CURATED_TOPIC_BANK: List[Dict[str, Any]] = [
         "appeal": 9.3,
     },
     {
-        "topic": "Why Portugal and Spain Divided The Entire World In 1494",
+        "topic": "Why Portugal and Spain Divided The ENTIRE World In 1494",
         "angle": "The Treaty of Tordesillas meridian line that explains why Brazil speaks Portuguese",
-        "category": "economic_history",
+        "category": "historical_border_myths",
         "wikipedia_query": "Treaty of Tordesillas",
-        "curiosity": 9.2,
+        "curiosity": 9.3,
         "visual": 9.6,
         "factual": 9.5,
-        "appeal": 9.3,
-    },
-    {
-        "topic": "Why Brunei Is Split Into Two Pieces",
-        "angle": "How the Limbang River valley in Malaysian Sarawak divided Brunei into two disconnected parts",
-        "category": "borders_and_enclaves",
-        "wikipedia_query": "Brunei",
-        "curiosity": 9.1,
-        "visual": 9.3,
-        "factual": 9.0,
-        "appeal": 8.9,
-    },
-    {
-        "topic": "Why Istanbul Sits On Two Continents",
-        "angle": "The Bosphorus Strait dividing Europe and Asia across a single megacity",
-        "category": "unusual_territories",
-        "wikipedia_query": "Istanbul",
-        "curiosity": 8.8,
-        "visual": 9.5,
-        "factual": 9.4,
-        "appeal": 9.2,
-    },
-    {
-        "topic": "Why Switzerland Has Never Been Invaded In Over 200 Years",
-        "angle": "Alpine fortress geography, armed neutrality, and rigged mountain infrastructure",
-        "category": "geopolitical_divisions",
-        "wikipedia_query": "Swiss neutrality",
-        "curiosity": 9.1,
-        "visual": 9.4,
-        "factual": 9.2,
         "appeal": 9.4,
     },
     {
-        "topic": "Why Point Nemo Is The Loneliest Place On Earth",
-        "angle": "The oceanic pole of inaccessibility—2,688 km from the nearest land, closer to astronauts",
-        "category": "unusual_territories",
-        "wikipedia_query": "Pole of inaccessibility",
+        "topic": "Why Istanbul Sits On TWO Continents",
+        "angle": "The Bosphorus Strait dividing Europe and Asia while controlling Black Sea naval access",
+        "category": "geopolitical_chokepoints",
+        "wikipedia_query": "Istanbul",
+        "curiosity": 9.1,
+        "visual": 9.5,
+        "factual": 9.4,
+        "appeal": 9.3,
+    },
+    {
+        "topic": "Why Chile Is So Ridiculously Long and Narrow",
+        "angle": "4,270 km Pacific coastline pinched between the Andes mountains and Atacama desert",
+        "category": "scale_comparisons",
+        "wikipedia_query": "Geography of Chile",
+        "curiosity": 9.2,
+        "visual": 9.6,
+        "factual": 9.1,
+        "appeal": 9.4,
+    },
+    {
+        "topic": "Why Switzerland Has NEVER Been Invaded In Over 200 Years",
+        "angle": "Alpine fortress geography, armed neutrality, and rigged mountain tunnels",
+        "category": "historical_border_myths",
+        "wikipedia_query": "Swiss neutrality",
         "curiosity": 9.3,
         "visual": 9.4,
-        "factual": 9.5,
+        "factual": 9.3,
         "appeal": 9.5,
+    },
+    {
+        "topic": "Why ZERO Bridges Cross The Entire Amazon River",
+        "angle": "Soft shifting floodplains, massive seasonal width swings, and sparse road networks across 6,400 km",
+        "category": "megaprojects_and_nature",
+        "wikipedia_query": "Amazon River",
+        "curiosity": 9.5,
+        "visual": 9.5,
+        "factual": 9.4,
+        "appeal": 9.6,
     },
 ]
 
 STOPWORDS = {
     "why", "the", "a", "an", "is", "are", "was", "were", "to", "of", "in",
     "on", "for", "from", "with", "and", "or", "how", "what", "where", "who",
-    "belongs", "between", "behind", "inside", "out", "into", "two",
+    "belongs", "between", "behind", "inside", "out", "into", "two", "one",
+    "never", "zero", "entire",
 }
 
 
@@ -232,6 +213,8 @@ class TopicDatabase:
 
     def is_duplicate(self, candidate_topic: str, threshold: float = 0.58) -> bool:
         cand = re.sub(r"[^a-z0-9 ]+", "", (candidate_topic or "").lower()).strip()
+        if any(bad in cand for bad in ("enclave", "exclave", "baarle", "border inside")):
+            return True
         cand_toks = _tokens(cand)
         for row in self.get_all_topics():
             if row.get("status") not in ("produced", "running"):
@@ -345,14 +328,14 @@ def discover_daily_topic(
     cfg: Dict[str, Any],
     llm_call_fn: Optional[Callable[[str], str]] = None,
 ) -> Dict[str, Any]:
-    """Selects a fresh non-duplicate geography topic for today."""
+    """Selects a fresh non-duplicate geography topic optimized for Shorts retention & CTR."""
     threshold = min(float(cfg.get("discovery", {}).get("dedup_similarity_threshold", 0.58)), 0.62)
     categories = cfg.get("discovery", {}).get("categories") or [
-        "borders_and_enclaves",
-        "geopolitical_divisions",
+        "scale_comparisons",
+        "historical_border_myths",
+        "geopolitical_chokepoints",
+        "south_asia_and_eurasia",
         "megaprojects_and_nature",
-        "unusual_territories",
-        "economic_history",
     ]
     used_rows = [r for r in db.get_all_topics() if r.get("status") == "produced"]
     used_cats = [r.get("category") for r in used_rows if r.get("category") in categories]
@@ -365,20 +348,26 @@ def discover_daily_topic(
     if llm_call_fn is not None:
         used_titles = [r["topic"] for r in used_rows[-50:]]
         prompt = f"""
-Propose 5 viral YouTube Shorts geography/history documentary topics in category '{target_cat}'.
-Avoid repeating or closely resembling any of: {json.dumps(used_titles)}.
+Propose 5 viral YouTube Shorts geography/history topics in category '{target_cat}'.
+
+HIGH-PERFORMING CHANNEL RULES:
+- Favor visual scale comparisons ("How Many Times Does X Fit Inside Y?"), myth-busting geography ("X Was NEVER Y"), strategic chokepoints (Hormuz, Malacca, Suez, Bosphorus), and high-engagement regions (South Asia, Russia, China, Europe, Africa).
+- STRICTLY AVOID enclaves, exclaves, or "border inside a border" topics.
+- Phrase each 'topic' as a sharp curiosity question or bold contrast hook with ONE capitalized power word (e.g., TWO, ONE, NEVER, ZERO, ENTIRE).
+- Avoid repeating or closely resembling any of: {json.dumps(used_titles)}.
+
 Return ONLY valid JSON:
 {{
   "candidates": [
     {{
       "topic": "Why ...",
-      "angle": "1-sentence visual & historical angle",
+      "angle": "1-sentence visual & historical hook",
       "category": "{target_cat}",
       "wikipedia_query": "Exact Wikipedia article title",
-      "curiosity": 9.2,
-      "visual": 9.4,
-      "factual": 9.3,
-      "appeal": 9.1
+      "curiosity": 9.4,
+      "visual": 9.5,
+      "factual": 9.4,
+      "appeal": 9.4
     }}
   ]
 }}
@@ -402,9 +391,8 @@ Return ONLY valid JSON:
     ]
 
     if not queued:
-        # Generate a guaranteed-unique fallback topic from unused curated items or a fresh angle
         for item in CURATED_TOPIC_BANK:
-            alt_topic = f"{item['topic']} (Hidden Border & History Facts)"
+            alt_topic = f"{item['topic']} (Hidden Map & History Facts)"
             if not db.is_duplicate(alt_topic, threshold):
                 queued.append({**item, "topic": alt_topic, "score": 8.8})
                 break
