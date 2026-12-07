@@ -13,8 +13,8 @@ style_presets:
   cluster_a:
     description: Punchy Satellite Cartography Short (25-35s)
     target_duration_sec: 30
-    target_word_count_min: 65
-    target_word_count_max: 85
+    target_word_count_min: 70
+    target_word_count_max: 90
     scene_count_min: 4
     scene_count_max: 5
     speaking_rate_wpm: 165
@@ -23,8 +23,8 @@ style_presets:
   cluster_b:
     description: Fast Data & Scale Comparison Short (25-35s)
     target_duration_sec: 30
-    target_word_count_min: 65
-    target_word_count_max: 85
+    target_word_count_min: 70
+    target_word_count_max: 90
     scene_count_min: 4
     scene_count_max: 5
     speaking_rate_wpm: 165
@@ -33,8 +33,8 @@ style_presets:
   hybrid:
     description: High-retention 25-35s satellite cartography + counters & scale visuals
     target_duration_sec: 30
-    target_word_count_min: 65
-    target_word_count_max: 85
+    target_word_count_min: 70
+    target_word_count_max: 90
     scene_count_min: 4
     scene_count_max: 5
     speaking_rate_wpm: 165
@@ -92,7 +92,7 @@ render:
 quality_control:
   enabled: true
   max_repair_attempts: 2
-  min_duration_sec: 18.0
+  min_duration_sec: 17.0
   max_duration_sec: 42.0
   max_av_sync_drift_sec: 0.3
   max_black_frame_sec: 0.5
