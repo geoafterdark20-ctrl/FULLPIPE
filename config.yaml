@@ -108,6 +108,12 @@ discovery:
     - geopolitical_chokepoints
     - south_asia_and_eurasia
     - megaprojects_and_nature
+    - absurd_geography_and_blunders
+    - mind_bending_map_paradoxes
+    - viral_comment_debates
+    - undersea_cables_and_tech_chokepoints
+    - famous_tech_incidents_and_glitches
+    - space_and_satellite_anomalies
   dedup_similarity_threshold: 0.58
   verify_with_wikipedia: true
 
