@@ -48,14 +48,23 @@ jobs:
           if-no-files-found: warn
 
       - name: Persist topic history to repo
-        if: always()
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/topic_backup
+          for f in data/topics.db used_topics.json used_topics.txt; do
+            [ -f "$f" ] && cp "$f" /tmp/topic_backup/
+          done
+          git fetch origin main
+          git reset --hard origin/main
+          mkdir -p data
+          [ -f /tmp/topic_backup/topics.db ] && cp /tmp/topic_backup/topics.db data/topics.db
+          [ -f /tmp/topic_backup/used_topics.json ] && cp /tmp/topic_backup/used_topics.json used_topics.json
+          [ -f /tmp/topic_backup/used_topics.txt ] && cp /tmp/topic_backup/used_topics.txt used_topics.txt
           git add -f data/topics.db used_topics.json used_topics.txt 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update topic history [skip ci]"
-            git pull --rebase origin main
             git push origin main
           fi
 
