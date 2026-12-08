@@ -38,6 +38,8 @@ jobs:
             echo "$YOUTUBE_TOKEN_B64" | base64 -d > youtube_token.json
             cp youtube_token.json token.json
           fi
+          sed -i 's/min_duration_sec: 18.0/min_duration_sec: 14.0/' config.yaml
+          sed -i 's/target_word_count_min: 65/target_word_count_min: 75/' config.yaml
           python geoshorts_autopilot.py daily --format mp4
 
       - name: Upload rendered video artifact
