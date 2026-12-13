@@ -7,7 +7,7 @@ project:
   topics_db: data/topics.db
   world_geojson: data/world_countries.geojson
   subregions_json: data/subregions.json
-  html_engine: geoshorts-prototype.html
+  html_engine: src/engine.html
 
 style_presets:
   cluster_a:
@@ -15,8 +15,8 @@ style_presets:
     target_duration_sec: 30
     target_word_count_min: 70
     target_word_count_max: 90
-    scene_count_min: 4
-    scene_count_max: 5
+    scene_count_min: 7
+    scene_count_max: 9
     speaking_rate_wpm: 165
     enable_characters: false
     enable_charts: false
@@ -25,8 +25,8 @@ style_presets:
     target_duration_sec: 30
     target_word_count_min: 70
     target_word_count_max: 90
-    scene_count_min: 4
-    scene_count_max: 5
+    scene_count_min: 7
+    scene_count_max: 9
     speaking_rate_wpm: 165
     enable_characters: false
     enable_charts: true
@@ -35,8 +35,8 @@ style_presets:
     target_duration_sec: 30
     target_word_count_min: 70
     target_word_count_max: 90
-    scene_count_min: 4
-    scene_count_max: 5
+    scene_count_min: 7
+    scene_count_max: 9
     speaking_rate_wpm: 165
     enable_characters: false
     enable_charts: true

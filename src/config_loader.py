@@ -26,7 +26,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "topics_db": "data/topics.db",
         "world_geojson": "data/world_countries.geojson",
         "subregions_json": "data/subregions.json",
-        "html_engine": "geoshorts-prototype.html",
+        "html_engine": "src/engine.html",
     },
     "style_presets": {
         "cluster_a": {

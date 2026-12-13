@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "units": {
+    "ship_galleon": {
+      "file": "ship_galleon.png",
+      "orientation": "side",
+      "defaultSize": "medium"
+    },
+    "ship_cargo": {
+      "file": "ship_cargo.png",
+      "orientation": "side",
+      "defaultSize": "medium"
+    },
+    "ship": {
+      "file": "ship_galleon.png",
+      "orientation": "side",
+      "defaultSize": "medium"
+    },
+    "plane": {
+      "file": "plane.png",
+      "orientation": "topdown",
+      "defaultSize": "medium"
+    },
+    "rocket": {
+      "file": "rocket.png",
+      "orientation": "topdown",
+      "defaultSize": "medium"
+    },
+    "truck": {
+      "file": "truck.png",
+      "orientation": "side",
+      "defaultSize": "medium"
+    },
+    "oil_rig": {
+      "file": "oil_rig.png",
+      "orientation": "upright",
+      "defaultSize": "medium"
+    },
+    "gold_bars": {
+      "file": "gold_bars.png",
+      "orientation": "upright",
+      "defaultSize": "medium"
+    }
+  }
+}
