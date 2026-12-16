@@ -1,0 +1,669 @@
+{
+  "topic": "difference between USA and England",
+  "preset": "hybrid",
+  "youtube_title": "USA vs England: What Most People Get Wrong! \ud83c\uddec\ud83c\udde7\ud83c\uddfa\ud83c\uddf8 #Shorts",
+  "youtube_description": "Discover the shocking geographic and cultural truths that separate the United States from England! #geography #maps #history #shorts",
+  "tags": [
+    "geography",
+    "maps",
+    "history",
+    "shorts",
+    "worldfacts"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Cold Open Paradox",
+      "narration": "They share a language, but America and England are completely different worlds separated by a massive ocean.",
+      "highlight_phrase": "completely different worlds",
+      "pauseAfterSec": 0.05,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -75.0,
+          38.0
+        ],
+        "zoom": 3.8,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "USA",
+          "atOffset": 0.1
+        },
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "ENGLAND",
+          "atOffset": 0.3
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            -77.0369,
+            38.8951
+          ],
+          "to": [
+            -0.1278,
+            51.5074
+          ],
+          "color": "#fbbf24",
+          "curve": 5.0
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf0a",
+          "lngLat": [
+            -40.0,
+            40.0
+          ],
+          "label": "Atlantic Ocean",
+          "atOffset": 0.6
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "'text': 'The Ultimate Divide', 'color': '#2563eb', 'atOffset': 0.2",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 0.4,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Landmass Scale",
+      "narration": "First, the scale is mind blowing. The United States is massive, covering nearly ten million square kilometers.",
+      "highlight_phrase": "covering nearly ten million",
+      "pauseAfterSec": 0.06,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -98.5795,
+          39.8283
+        ],
+        "zoom": 3.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -95.0,
+          37.0
+        ],
+        "zoom": 4.5,
+        "bearing": 4
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#4ade80",
+          "badge": "VAST TERRITORY",
+          "atOffset": 0.2
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -98.5795,
+            39.8283
+          ],
+          "text": "Massive Scale",
+          "color": "#facc15",
+          "atOffset": 0.5
+        }
+      ],
+      "counters": [
+        {
+          "label": "USA Area (M km\u00b2)",
+          "from": 1,
+          "to": 10,
+          "suffix": "M",
+          "atOffset": 0.7
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\ud83c\uddfa\ud83c\uddf8",
+          "lngLat": [
+            -95.0,
+            40.0
+          ],
+          "label": "USA",
+          "atOffset": 0.3
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.06,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. England Compact Size",
+      "narration": "Meanwhile, England is just one country inside the United Kingdom, fitting comfortably inside states like Michigan.",
+      "highlight_phrase": "just one country",
+      "pauseAfterSec": 0.07,
+      "transitionIn": "title_wipe",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -1.5,
+          52.5
+        ],
+        "zoom": 5.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -2.0,
+          53.0
+        ],
+        "zoom": 6.0,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "ENGLAND",
+          "atOffset": 0.2
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -1.5,
+            52.5
+          ],
+          "text": "Compact & Historic",
+          "color": "#facc15",
+          "atOffset": 0.5
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\uddec\ud83c\udde7",
+          "lngLat": [
+            -1.0,
+            52.0
+          ],
+          "label": "England",
+          "atOffset": 0.4
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "'text': 'UK Sub-Region', 'color': '#dc2626', 'atOffset': 0.1",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. Political Structure",
+      "narration": "Governance is another huge flashpoint. The US operates as a federal presidential republic with distinct states.",
+      "highlight_phrase": "federal presidential republic",
+      "pauseAfterSec": 0.06,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -77.0369,
+          38.8951
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -85.0,
+          40.0
+        ],
+        "zoom": 4.8,
+        "bearing": 3
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "REPUBLIC",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -77.0369,
+            38.8951
+          ],
+          "text": "Washington D.C.",
+          "color": "#facc15",
+          "atOffset": 0.6
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udfdb\ufe0f",
+          "lngLat": [
+            -77.0,
+            38.9
+          ],
+          "label": "Capitol",
+          "atOffset": 0.8
+        }
+      ],
+      "characters": [
+        {
+          "role": "US",
+          "expression": "proud",
+          "speech": "Checks & Balances!",
+          "atOffset": 0.4
+        }
+      ],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.06,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. Parliamentary System",
+      "narration": "England features a constitutional monarchy and a parliamentary system rooted in centuries of tradition.",
+      "highlight_phrase": "constitutional monarchy",
+      "pauseAfterSec": 0.08,
+      "transitionIn": "hard_cut",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -0.1278,
+          51.5074
+        ],
+        "zoom": 5.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -0.15,
+          51.5
+        ],
+        "zoom": 5.8,
+        "bearing": -4
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "PARLIAMENT",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -0.1278,
+            51.5074
+          ],
+          "text": "London Westminster",
+          "color": "#facc15",
+          "atOffset": 0.5
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udc51",
+          "lngLat": [
+            -0.1,
+            51.5
+          ],
+          "label": "Monarchy",
+          "atOffset": 0.8
+        }
+      ],
+      "characters": [
+        {
+          "role": "UK",
+          "expression": "smug",
+          "speech": "Keep Calm!",
+          "atOffset": 0.3
+        }
+      ],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. Linguistic Nuances",
+      "narration": "Even the shared language divides them, with completely different vocabulary for everyday objects like cars and streets.",
+      "highlight_phrase": "completely different vocabulary",
+      "pauseAfterSec": 0.06,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 2.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 3.2,
+        "bearing": 2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -95.0,
+            38.0
+          ],
+          "text": "Truck / Apartment / Elevator",
+          "color": "#38bdf8",
+          "atOffset": 0.3
+        },
+        {
+          "lngLat": [
+            -2.0,
+            52.0
+          ],
+          "text": "Lorry / Flat / Lift",
+          "color": "#f87171",
+          "atOffset": 0.7
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udde3\ufe0f",
+          "lngLat": [
+            -40.0,
+            48.0
+          ],
+          "label": "Language Split",
+          "atOffset": 0.5
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "'text': 'English vs English', 'color': '#facc15', 'atOffset': 0.2",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.06,
+          "type": "tick"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. Cultural Identity",
+      "narration": "American culture champions individualism and vast open frontiers, while England leans into rich local history and community.",
+      "highlight_phrase": "individualism and vast open",
+      "pauseAfterSec": 0.05,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -95.0,
+          38.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -1.5,
+          52.5
+        ],
+        "zoom": 4.5,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "FRONTIER",
+          "atOffset": 0.1
+        },
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "TRADITION",
+          "atOffset": 0.6
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83e\udd20",
+          "lngLat": [
+            -100.0,
+            35.0
+          ],
+          "label": "US Spirit",
+          "atOffset": 0.3
+        },
+        {
+          "emoji": "\ud83c\udf7b",
+          "lngLat": [
+            -1.0,
+            51.0
+          ],
+          "label": "Pub Culture",
+          "atOffset": 0.8
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Final Climax",
+      "narration": "Two societies forged from the same roots, yet drifting into entirely unique modern civilizations!",
+      "highlight_phrase": "entirely unique modern",
+      "pauseAfterSec": 0.06,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "USA",
+          "atOffset": 0.2
+        },
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "badge": "ENGLAND",
+          "atOffset": 0.5
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -40.0,
+            45.0
+          ],
+          "text": "Distinct Worlds",
+          "color": "#facc15",
+          "atOffset": 0.7
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf1f",
+          "lngLat": [
+            -40.0,
+            50.0
+          ],
+          "label": "Two Paths",
+          "atOffset": 0.9
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "'text': 'Two Worlds Apart', 'color': '#16a34a', 'atOffset': 0.1",
+      "stamp": "'text': 'VERIFIED', 'color': '#16a34a', 'atOffset': 0.8",
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.06,
+          "type": "fanfare"
+        }
+      ]
+    }
+  ]
+}

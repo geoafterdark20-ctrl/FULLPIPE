@@ -1,0 +1,1003 @@
+{
+  "title": "difference between USA and England",
+  "preset": "hybrid",
+  "duration": 54.23,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Cold Open Paradox",
+      "start": 0.0,
+      "end": 6.12,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -75.0,
+          38.0
+        ],
+        "zoom": 3.8,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states_of_america",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 0.1,
+          "badge": "USA",
+          "badgeAt": 0.2
+        },
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "at": 0.3,
+          "badge": "ENGLAND",
+          "badgeAt": 0.4
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            -77.0369,
+            38.8951
+          ],
+          "to": [
+            -0.1278,
+            51.5074
+          ],
+          "start": 0.25,
+          "end": 2.05,
+          "color": "#fbbf24",
+          "curve": 5.0
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf0a",
+          "lngLat": [
+            -40.0,
+            40.0
+          ],
+          "label": "Atlantic Ocean",
+          "start": 0.6,
+          "end": 6.12
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 0.3,
+        "end": 6.12,
+        "text": "'text': 'The Ultimate Divide', 'color': '#2563eb', 'atOffset': 0.2"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 0.05,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.4,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 0.67,
+          "text": "They share a",
+          "highlight": "completely different worlds"
+        },
+        {
+          "start": 0.67,
+          "end": 1.89,
+          "text": "language, but America",
+          "highlight": "completely different worlds"
+        },
+        {
+          "start": 1.89,
+          "end": 2.77,
+          "text": "and England are",
+          "highlight": "completely different worlds"
+        },
+        {
+          "start": 2.77,
+          "end": 4.45,
+          "text": "completely different worlds",
+          "highlight": "completely different worlds"
+        },
+        {
+          "start": 4.45,
+          "end": 5.26,
+          "text": "separated by a",
+          "highlight": "completely different worlds"
+        },
+        {
+          "start": 5.26,
+          "end": 6.07,
+          "text": "massive ocean.",
+          "highlight": "completely different worlds"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Landmass Scale",
+      "start": 6.12,
+      "end": 13.65,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -98.5795,
+          39.8283
+        ],
+        "zoom": 3.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -95.0,
+          37.0
+        ],
+        "zoom": 4.5,
+        "bearing": 4
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states_of_america",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#4ade80",
+          "at": 6.32,
+          "badge": "VAST TERRITORY",
+          "badgeAt": 6.42
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -98.5795,
+            39.8283
+          ],
+          "text": "Massive Scale",
+          "color": "#facc15",
+          "start": 6.62,
+          "end": 13.65
+        }
+      ],
+      "counters": [
+        {
+          "label": "USA Area (M km\u00b2)",
+          "from": 1.0,
+          "to": 10.0,
+          "prefix": "",
+          "suffix": "M",
+          "start": 6.82,
+          "end": 13.65
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\ud83c\uddfa\ud83c\uddf8",
+          "lngLat": [
+            -95.0,
+            40.0
+          ],
+          "label": "USA",
+          "start": 6.42,
+          "end": 13.65
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 6.18,
+          "type": "boom"
+        }
+      ],
+      "captions": [
+        {
+          "start": 6.12,
+          "end": 7.2,
+          "text": "First, the scale",
+          "highlight": "covering nearly ten million"
+        },
+        {
+          "start": 7.2,
+          "end": 8.28,
+          "text": "is mind blowing.",
+          "highlight": "covering nearly ten million"
+        },
+        {
+          "start": 8.28,
+          "end": 9.52,
+          "text": "The United States",
+          "highlight": "covering nearly ten million"
+        },
+        {
+          "start": 9.52,
+          "end": 10.93,
+          "text": "is massive, covering",
+          "highlight": "covering nearly ten million"
+        },
+        {
+          "start": 10.93,
+          "end": 12.26,
+          "text": "nearly ten million",
+          "highlight": "covering nearly ten million"
+        },
+        {
+          "start": 12.26,
+          "end": 13.59,
+          "text": "square kilometers.",
+          "highlight": "covering nearly ten million"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. England Compact Size",
+      "start": 13.65,
+      "end": 20.2,
+      "transitionIn": "title_wipe",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -1.5,
+          52.5
+        ],
+        "zoom": 5.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -2.0,
+          53.0
+        ],
+        "zoom": 6.0,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "at": 13.85,
+          "badge": "ENGLAND",
+          "badgeAt": 13.95
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -1.5,
+            52.5
+          ],
+          "text": "Compact & Historic",
+          "color": "#facc15",
+          "start": 14.15,
+          "end": 20.2
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\uddec\ud83c\udde7",
+          "lngLat": [
+            -1.0,
+            52.0
+          ],
+          "label": "England",
+          "start": 14.05,
+          "end": 20.2
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 13.95,
+        "end": 20.2,
+        "text": "'text': 'UK Sub-Region', 'color': '#dc2626', 'atOffset': 0.1"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 13.7,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 13.65,
+          "end": 14.87,
+          "text": "Meanwhile, England is",
+          "highlight": "just one country"
+        },
+        {
+          "start": 14.87,
+          "end": 15.81,
+          "text": "just one country",
+          "highlight": "just one country"
+        },
+        {
+          "start": 15.81,
+          "end": 16.82,
+          "text": "inside the United",
+          "highlight": "just one country"
+        },
+        {
+          "start": 16.82,
+          "end": 18.51,
+          "text": "Kingdom, fitting comfortably",
+          "highlight": "just one country"
+        },
+        {
+          "start": 18.51,
+          "end": 19.59,
+          "text": "inside states like",
+          "highlight": "just one country"
+        },
+        {
+          "start": 19.59,
+          "end": 20.13,
+          "text": "Michigan.",
+          "highlight": "just one country"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. Political Structure",
+      "start": 20.2,
+      "end": 27.77,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -77.0369,
+          38.8951
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -85.0,
+          40.0
+        ],
+        "zoom": 4.8,
+        "bearing": 3
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states_of_america",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 20.35,
+          "badge": "REPUBLIC",
+          "badgeAt": 20.45
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -77.0369,
+            38.8951
+          ],
+          "text": "Washington D.C.",
+          "color": "#facc15",
+          "start": 20.8,
+          "end": 27.77
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udfdb\ufe0f",
+          "lngLat": [
+            -77.0,
+            38.9
+          ],
+          "label": "Capitol",
+          "start": 21.0,
+          "end": 27.77
+        }
+      ],
+      "characters": [
+        {
+          "lngLat": [
+            -85.0,
+            40.0
+          ],
+          "expression": "proud",
+          "bubble": "",
+          "start": 20.6,
+          "end": 27.77
+        }
+      ],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 20.26,
+          "type": "whoosh"
+        }
+      ],
+      "captions": [
+        {
+          "start": 20.2,
+          "end": 21.72,
+          "text": "Governance is another",
+          "highlight": "federal presidential republic"
+        },
+        {
+          "start": 21.72,
+          "end": 23.08,
+          "text": "huge flashpoint. The",
+          "highlight": "federal presidential republic"
+        },
+        {
+          "start": 23.08,
+          "end": 24.03,
+          "text": "US operates as",
+          "highlight": "federal presidential republic"
+        },
+        {
+          "start": 24.03,
+          "end": 25.63,
+          "text": "a federal presidential",
+          "highlight": "federal presidential republic"
+        },
+        {
+          "start": 25.63,
+          "end": 27.23,
+          "text": "republic with distinct",
+          "highlight": "federal presidential republic"
+        },
+        {
+          "start": 27.23,
+          "end": 27.71,
+          "text": "states.",
+          "highlight": "federal presidential republic"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. Parliamentary System",
+      "start": 27.77,
+      "end": 33.87,
+      "transitionIn": "hard_cut",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -0.1278,
+          51.5074
+        ],
+        "zoom": 5.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -0.15,
+          51.5
+        ],
+        "zoom": 5.8,
+        "bearing": -4
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "at": 27.92,
+          "badge": "PARLIAMENT",
+          "badgeAt": 28.02
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -0.1278,
+            51.5074
+          ],
+          "text": "London Westminster",
+          "color": "#facc15",
+          "start": 28.27,
+          "end": 33.87
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udc51",
+          "lngLat": [
+            -0.1,
+            51.5
+          ],
+          "label": "Monarchy",
+          "start": 28.57,
+          "end": 33.87
+        }
+      ],
+      "characters": [
+        {
+          "lngLat": [
+            -0.15,
+            51.5
+          ],
+          "expression": "smug",
+          "bubble": "",
+          "start": 28.07,
+          "end": 33.87
+        }
+      ],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 27.82,
+          "type": "chime"
+        }
+      ],
+      "captions": [
+        {
+          "start": 27.77,
+          "end": 28.85,
+          "text": "England features a",
+          "highlight": "constitutional monarchy"
+        },
+        {
+          "start": 28.85,
+          "end": 30.54,
+          "text": "constitutional monarchy and",
+          "highlight": "constitutional monarchy"
+        },
+        {
+          "start": 30.54,
+          "end": 31.9,
+          "text": "a parliamentary system",
+          "highlight": "constitutional monarchy"
+        },
+        {
+          "start": 31.9,
+          "end": 33.05,
+          "text": "rooted in centuries",
+          "highlight": "constitutional monarchy"
+        },
+        {
+          "start": 33.05,
+          "end": 33.79,
+          "text": "of tradition.",
+          "highlight": "constitutional monarchy"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. Linguistic Nuances",
+      "start": 33.87,
+      "end": 40.65,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 2.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 3.2,
+        "bearing": 2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -95.0,
+            38.0
+          ],
+          "text": "Truck / Apartment / Elevator",
+          "color": "#38bdf8",
+          "start": 34.17,
+          "end": 40.65
+        },
+        {
+          "lngLat": [
+            -2.0,
+            52.0
+          ],
+          "text": "Lorry / Flat / Lift",
+          "color": "#f87171",
+          "start": 34.57,
+          "end": 40.65
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udde3\ufe0f",
+          "lngLat": [
+            -40.0,
+            48.0
+          ],
+          "label": "Language Split",
+          "start": 34.37,
+          "end": 40.65
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 34.17,
+        "end": 40.65,
+        "text": "'text': 'English vs English', 'color': '#facc15', 'atOffset': 0.2"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 33.93,
+          "type": "tick"
+        }
+      ],
+      "captions": [
+        {
+          "start": 33.87,
+          "end": 34.73,
+          "text": "Even the shared",
+          "highlight": "completely different vocabulary"
+        },
+        {
+          "start": 34.73,
+          "end": 36.0,
+          "text": "language divides them,",
+          "highlight": "completely different vocabulary"
+        },
+        {
+          "start": 36.0,
+          "end": 37.53,
+          "text": "with completely different",
+          "highlight": "completely different vocabulary"
+        },
+        {
+          "start": 37.53,
+          "end": 38.93,
+          "text": "vocabulary for everyday",
+          "highlight": "completely different vocabulary"
+        },
+        {
+          "start": 38.93,
+          "end": 39.92,
+          "text": "objects like cars",
+          "highlight": "completely different vocabulary"
+        },
+        {
+          "start": 39.92,
+          "end": 40.59,
+          "text": "and streets.",
+          "highlight": "completely different vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. Cultural Identity",
+      "start": 40.65,
+      "end": 48.24,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -95.0,
+          38.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -1.5,
+          52.5
+        ],
+        "zoom": 4.5,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states_of_america",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 40.75,
+          "badge": "FRONTIER",
+          "badgeAt": 40.85
+        },
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "at": 41.25,
+          "badge": "TRADITION",
+          "badgeAt": 41.35
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83e\udd20",
+          "lngLat": [
+            -100.0,
+            35.0
+          ],
+          "label": "US Spirit",
+          "start": 40.95,
+          "end": 48.24
+        },
+        {
+          "emoji": "\ud83c\udf7b",
+          "lngLat": [
+            -1.0,
+            51.0
+          ],
+          "label": "Pub Culture",
+          "start": 41.45,
+          "end": 48.24
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 40.7,
+          "type": "whoosh"
+        }
+      ],
+      "captions": [
+        {
+          "start": 40.65,
+          "end": 42.36,
+          "text": "American culture champions",
+          "highlight": "individualism and vast open"
+        },
+        {
+          "start": 42.36,
+          "end": 43.78,
+          "text": "individualism and vast",
+          "highlight": "individualism and vast open"
+        },
+        {
+          "start": 43.78,
+          "end": 45.06,
+          "text": "open frontiers, while",
+          "highlight": "individualism and vast open"
+        },
+        {
+          "start": 45.06,
+          "end": 46.2,
+          "text": "England leans into",
+          "highlight": "individualism and vast open"
+        },
+        {
+          "start": 46.2,
+          "end": 47.34,
+          "text": "rich local history",
+          "highlight": "individualism and vast open"
+        },
+        {
+          "start": 47.34,
+          "end": 48.19,
+          "text": "and community.",
+          "highlight": "individualism and vast open"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Final Climax",
+      "start": 48.24,
+      "end": 54.23,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -40.0,
+          45.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "united_states_of_america",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 48.44,
+          "badge": "USA",
+          "badgeAt": 48.54
+        },
+        {
+          "country": "united_kingdom",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "at": 48.74,
+          "badge": "ENGLAND",
+          "badgeAt": 48.84
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -40.0,
+            45.0
+          ],
+          "text": "Distinct Worlds",
+          "color": "#facc15",
+          "start": 48.94,
+          "end": 54.23
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf1f",
+          "lngLat": [
+            -40.0,
+            50.0
+          ],
+          "label": "Two Paths",
+          "start": 49.14,
+          "end": 54.23
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 48.54,
+        "end": 54.23,
+        "text": "'text': 'Two Worlds Apart', 'color': '#16a34a', 'atOffset': 0.1"
+      },
+      "stamp": {
+        "at": 48.99,
+        "end": 54.23,
+        "text": "'text': 'VERIFIED', 'color': '#16a34a', 'atOffset': 0.8"
+      },
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 48.3,
+          "type": "fanfare"
+        }
+      ],
+      "captions": [
+        {
+          "start": 48.24,
+          "end": 49.54,
+          "text": "Two societies forged",
+          "highlight": "entirely unique modern"
+        },
+        {
+          "start": 49.54,
+          "end": 50.34,
+          "text": "from the same",
+          "highlight": "entirely unique modern"
+        },
+        {
+          "start": 50.34,
+          "end": 51.49,
+          "text": "roots, yet drifting",
+          "highlight": "entirely unique modern"
+        },
+        {
+          "start": 51.49,
+          "end": 52.8,
+          "text": "into entirely unique",
+          "highlight": "entirely unique modern"
+        },
+        {
+          "start": 52.8,
+          "end": 54.17,
+          "text": "modern civilizations!",
+          "highlight": "entirely unique modern"
+        }
+      ]
+    }
+  ]
+}

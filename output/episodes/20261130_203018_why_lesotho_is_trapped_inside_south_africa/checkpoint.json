@@ -1,0 +1,23 @@
+{
+  "stages": {
+    "research": {
+      "status": "done",
+      "updated_at": "2026-11-30T20:30:19.502921",
+      "detail": {
+        "sources": 0
+      }
+    },
+    "storyboard": {
+      "status": "failed",
+      "updated_at": "2026-11-30T20:31:13.518627",
+      "detail": {
+        "error": "All AI providers failed: No connection adapters were found for '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)gemini-flash-latest:generateContent?key=AQ.Ab8RN6JCe_Ee-7kjJEfZAPjwZZtGDn4xHdbW3c6K3wIXtpwPPg'"
+      }
+    }
+  },
+  "topic_spec": {
+    "topic": "Why Lesotho Is Trapped Inside South Africa",
+    "angle": "",
+    "target_duration": 0
+  }
+}

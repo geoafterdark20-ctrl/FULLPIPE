@@ -1,0 +1,93 @@
+name: Daily GeoShorts Autopilot
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: geoshorts-daily
+  cancel-in-progress: false
+
+jobs:
+  produce-short:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt json-repair edge-tts playwright
+          playwright install chromium
+
+      - name: Run daily GeoShorts episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY }}
+          INWORLD_VOICE_ID: ${{ secrets.INWORLD_VOICE_ID }}
+          YOUTUBE_TOKEN_B64: ${{ secrets.YOUTUBE_TOKEN_B64 }}
+        run: |
+          if [ -n "$YOUTUBE_TOKEN_B64" ]; then
+            echo "$YOUTUBE_TOKEN_B64" | base64 -d > youtube_token.json
+            cp youtube_token.json token.json
+          fi
+          sed -i 's/min_duration_sec: 18.0/min_duration_sec: 14.0/' config.yaml
+          sed -i 's/target_word_count_min: 65/target_word_count_min: 75/' config.yaml
+          python geoshorts_autopilot.py daily --format mp4
+
+      - name: Upload rendered video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: geoshorts-daily-video
+          path: "**/*.mp4"
+          if-no-files-found: warn
+
+      - name: Persist topic history to repo
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/topic_backup
+          for f in data/topics.db used_topics.json used_topics.txt; do
+            [ -f "$f" ] && cp "$f" /tmp/topic_backup/
+          done
+          git fetch origin main
+          git reset --hard origin/main
+          mkdir -p data
+          [ -f /tmp/topic_backup/topics.db ] && cp /tmp/topic_backup/topics.db data/topics.db
+          [ -f /tmp/topic_backup/used_topics.json ] && cp /tmp/topic_backup/used_topics.json used_topics.json
+          [ -f /tmp/topic_backup/used_topics.txt ] && cp /tmp/topic_backup/used_topics.txt used_topics.txt
+          git add -f data/topics.db used_topics.json used_topics.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update topic history [skip ci]"
+            git push origin main
+          fi
+
+      - name: Notify Telegram on success
+        if: success() && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MSG="GeoShorts Autopilot SUCCEEDED on ${{ github.repository }} (Run #${{ github.run_number }}). Check Actions: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl --fail-with-body -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}"
+
+      - name: Notify Telegram on failure
+        if: failure() && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MSG="GeoShorts Autopilot FAILED on ${{ github.repository }} (Run #${{ github.run_number }}). Check Actions: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl --fail-with-body -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MSG}"

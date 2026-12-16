@@ -1,0 +1,52 @@
+{
+  "stages": {
+    "research": {
+      "status": "done",
+      "updated_at": "2026-11-30T22:21:55.323709",
+      "detail": {
+        "sources": 0
+      }
+    },
+    "storyboard": {
+      "status": "done",
+      "updated_at": "2026-11-30T22:22:26.155688",
+      "detail": {
+        "scenes": 8
+      }
+    },
+    "geo_assets": {
+      "status": "done",
+      "updated_at": "2026-11-30T22:22:26.172214",
+      "detail": {
+        "shapes": 2
+      }
+    },
+    "audio": {
+      "status": "done",
+      "updated_at": "2026-11-30T22:22:44.903811",
+      "detail": {
+        "duration": 54.23,
+        "voice": "Edge-TTS (en-US-GuyNeural)"
+      }
+    },
+    "render_and_qc": {
+      "status": "done",
+      "updated_at": "2026-11-30T22:24:37.813410",
+      "detail": {
+        "render": {
+          "mode": "headless_native_buffer_mp4",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 1627
+        },
+        "qc_passed": true
+      }
+    }
+  },
+  "topic_spec": {
+    "topic": "difference between USA and England",
+    "angle": "",
+    "target_duration": 0
+  }
+}

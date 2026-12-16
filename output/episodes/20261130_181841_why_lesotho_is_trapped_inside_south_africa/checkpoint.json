@@ -1,0 +1,43 @@
+{
+  "stages": {
+    "research": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:18:41.344534",
+      "detail": {
+        "sources": 0
+      }
+    },
+    "storyboard": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:18:41.346756",
+      "detail": {
+        "scenes": 8
+      }
+    },
+    "geo_assets": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:18:41.353952",
+      "detail": {
+        "shapes": 2
+      }
+    },
+    "audio": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:18:54.692392",
+      "detail": {
+        "duration": 55.42,
+        "voice": "ElevenLabs (pNInz6obpgDQGcFmaJgB)"
+      }
+    },
+    "render_and_qc": {
+      "status": "failed",
+      "updated_at": "2026-11-30T18:18:54.693896",
+      "detail": {
+        "error": "Quality Control failed after 1 attempt(s): [{'code': 'MISSING_OR_EMPTY_FILE', 'detail': 'Video file missing or too small: E:\\\\fullpipe_v3\\\\output\\\\episodes\\\\20261130_181841_why_lesotho_is_trapped_inside_south_africa\\\\episode.mp4'}]"
+      }
+    }
+  },
+  "topic_spec": {
+    "topic": "Why Lesotho Is Trapped Inside South Africa"
+  }
+}

@@ -1,0 +1,853 @@
+{
+  "title": "Why Russia Sold Alaska To The US",
+  "preset": "hybrid",
+  "duration": 51.65,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Russian America Hook",
+      "start": 0.0,
+      "end": 5.12,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -156.0,
+          62.5
+        ],
+        "zoom": 2.3,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -152.2,
+          64.2
+        ],
+        "zoom": 3.2,
+        "bearing": -3
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "at": 0.4,
+          "badge": "RUSSIAN AMERICA",
+          "badgeAt": 0.52
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            -152.2,
+            64.2
+          ],
+          "text": "1.5 Million km\u00b2",
+          "color": "#facc15",
+          "start": 1.3,
+          "end": 5.12
+        }
+      ],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.45,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 1.07,
+          "text": "For over a century,",
+          "highlight": "Russian Empire."
+        },
+        {
+          "start": 1.07,
+          "end": 2.18,
+          "text": "the largest state in",
+          "highlight": "Russian Empire."
+        },
+        {
+          "start": 2.18,
+          "end": 3.72,
+          "text": "America actually belonged to",
+          "highlight": "Russian Empire."
+        },
+        {
+          "start": 3.72,
+          "end": 4.97,
+          "text": "the Russian Empire.",
+          "highlight": "Russian Empire."
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Across the Bering Strait",
+      "start": 5.12,
+      "end": 12.05,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -152.2,
+          64.2
+        ],
+        "zoom": 3.2,
+        "bearing": -3
+      },
+      "cameraEnd": {
+        "center": [
+          -172.0,
+          64.5
+        ],
+        "zoom": 2.7,
+        "bearing": 0
+      },
+      "parabolicDip": 0.5,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "solid",
+          "flag": null,
+          "color": "#b91c1c",
+          "glow": "#f87171",
+          "at": 5.32,
+          "badge": "RUSSIAN EMPIRE",
+          "badgeAt": 5.44
+        },
+        {
+          "country": "alaska",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fbbf24",
+          "at": 5.82,
+          "badge": "ALASKA",
+          "badgeAt": 5.94
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            162.0,
+            61.5
+          ],
+          "to": [
+            -152.2,
+            64.2
+          ],
+          "start": 5.42,
+          "end": 7.22,
+          "color": "#fbbf24",
+          "curve": 5.5
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 5.22,
+          "type": "paper"
+        },
+        {
+          "at": 5.82,
+          "type": "whoosh"
+        }
+      ],
+      "captions": [
+        {
+          "start": 5.12,
+          "end": 6.7,
+          "text": "Separated from Moscow by",
+          "highlight": "Bering Strait"
+        },
+        {
+          "start": 6.7,
+          "end": 8.14,
+          "text": "thousands of miles,",
+          "highlight": "Bering Strait"
+        },
+        {
+          "start": 8.14,
+          "end": 9.69,
+          "text": "Russian fur traders crossed",
+          "highlight": "Bering Strait"
+        },
+        {
+          "start": 9.69,
+          "end": 10.8,
+          "text": "the Bering Strait into",
+          "highlight": "Bering Strait"
+        },
+        {
+          "start": 10.8,
+          "end": 11.9,
+          "text": "North America.",
+          "highlight": "Bering Strait"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. Crimean War Debt",
+      "start": 12.05,
+      "end": 17.73,
+      "transitionIn": "title_wipe",
+      "titleWipe": "1856",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          35.0,
+          48.0
+        ],
+        "zoom": 2.9,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          42.0,
+          54.0
+        ],
+        "zoom": 2.6,
+        "bearing": 2
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "russia",
+          "style": "hatched",
+          "flag": null,
+          "color": "#991b1b",
+          "glow": "#ef4444",
+          "at": 12.45,
+          "badge": "WAR DEBT",
+          "badgeAt": 12.57
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udcb8",
+          "lngLat": [
+            37.6,
+            55.7
+          ],
+          "label": "Treasury Crushed",
+          "start": 13.15,
+          "end": 17.73
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 12.1,
+          "type": "whip"
+        },
+        {
+          "at": 13.15,
+          "type": "boom"
+        }
+      ],
+      "captions": [
+        {
+          "start": 12.05,
+          "end": 13.36,
+          "text": "Then in 1856,",
+          "highlight": "deep in debt."
+        },
+        {
+          "start": 13.36,
+          "end": 14.59,
+          "text": "Russia lost the Crimean",
+          "highlight": "deep in debt."
+        },
+        {
+          "start": 14.59,
+          "end": 16.07,
+          "text": "War, leaving the Tsar's",
+          "highlight": "deep in debt."
+        },
+        {
+          "start": 16.07,
+          "end": 17.53,
+          "text": "treasury deep in debt.",
+          "highlight": "deep in debt."
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. British Threat Next Door",
+      "start": 17.73,
+      "end": 24.98,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          -135.0,
+          61.0
+        ],
+        "zoom": 2.6,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -122.0,
+          59.0
+        ],
+        "zoom": 2.9,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "canada",
+          "style": "solid",
+          "flag": null,
+          "color": "#b45309",
+          "glow": "#f59e0b",
+          "at": 17.93,
+          "badge": "BRITISH CANADA",
+          "badgeAt": 18.05
+        },
+        {
+          "country": "alaska",
+          "style": "hatched",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#f87171",
+          "at": 18.53,
+          "badge": "UNDEFENDED",
+          "badgeAt": 18.65
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u26a0\ufe0f",
+          "lngLat": [
+            -140.0,
+            61.5
+          ],
+          "label": "Exposed Border",
+          "start": 19.03,
+          "end": 24.98
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 17.78,
+          "type": "whip"
+        },
+        {
+          "at": 19.03,
+          "type": "buzz"
+        }
+      ],
+      "captions": [
+        {
+          "start": 17.73,
+          "end": 19.71,
+          "text": "Worse, Britain controlled",
+          "highlight": "never defend Alaska"
+        },
+        {
+          "start": 19.71,
+          "end": 21.97,
+          "text": "neighboring Canada\u2014and Russia knew",
+          "highlight": "never defend Alaska"
+        },
+        {
+          "start": 21.97,
+          "end": 23.08,
+          "text": "it could never defend",
+          "highlight": "never defend Alaska"
+        },
+        {
+          "start": 23.08,
+          "end": 24.84,
+          "text": "Alaska in another war.",
+          "highlight": "never defend Alaska"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. The 1867 Purchase",
+      "start": 24.98,
+      "end": 31.22,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -122.0,
+          59.0
+        ],
+        "zoom": 2.9,
+        "bearing": -2
+      },
+      "cameraEnd": {
+        "center": [
+          -106.0,
+          46.0
+        ],
+        "zoom": 2.4,
+        "bearing": 0
+      },
+      "parabolicDip": 0.4,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "contiguous_usa",
+          "style": "solid",
+          "flag": null,
+          "color": "#1d4ed8",
+          "glow": "#38bdf8",
+          "at": 25.28,
+          "badge": "UNITED STATES",
+          "badgeAt": 25.4
+        },
+        {
+          "country": "alaska",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 25.78,
+          "badge": "PURCHASED 1867",
+          "badgeAt": 25.9
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            -150.0,
+            64.0
+          ],
+          "to": [
+            -77.0,
+            38.9
+          ],
+          "start": 25.28,
+          "end": 27.08,
+          "color": "#22c55e",
+          "curve": 6.5
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": {
+        "at": 25.78,
+        "end": 31.22,
+        "text": "SOLD!"
+      },
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 25.38,
+          "type": "whoosh"
+        },
+        {
+          "at": 26.28,
+          "type": "slam"
+        }
+      ],
+      "captions": [
+        {
+          "start": 24.98,
+          "end": 26.68,
+          "text": "So in 1867,",
+          "highlight": "seven point two million"
+        },
+        {
+          "start": 26.68,
+          "end": 28.13,
+          "text": "Russia sold Alaska to",
+          "highlight": "seven point two million"
+        },
+        {
+          "start": 28.13,
+          "end": 29.15,
+          "text": "the United States for",
+          "highlight": "seven point two million"
+        },
+        {
+          "start": 29.15,
+          "end": 30.38,
+          "text": "seven point two million",
+          "highlight": "seven point two million"
+        },
+        {
+          "start": 30.38,
+          "end": 31.02,
+          "text": "dollars.",
+          "highlight": "seven point two million"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. Two Cents Per Acre",
+      "start": 31.22,
+      "end": 36.81,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          -106.0,
+          46.0
+        ],
+        "zoom": 2.4,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -151.5,
+          64.0
+        ],
+        "zoom": 3.3,
+        "bearing": 2
+      },
+      "parabolicDip": 0.5,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#60a5fa",
+          "at": 31.52,
+          "badge": "SEWARD'S ICEBOX",
+          "badgeAt": 31.64
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Price Per Acre",
+          "from": 100.0,
+          "to": 2.0,
+          "prefix": "",
+          "suffix": "\u00a2 / acre",
+          "start": 31.72,
+          "end": 36.81
+        }
+      ],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 31.72,
+          "type": "tick"
+        },
+        {
+          "at": 32.62,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 31.22,
+          "end": 32.0,
+          "text": "That worked out to",
+          "highlight": "two cents an acre"
+        },
+        {
+          "start": 32.0,
+          "end": 33.02,
+          "text": "roughly two cents an",
+          "highlight": "two cents an acre"
+        },
+        {
+          "start": 33.02,
+          "end": 35.13,
+          "text": "acre\u2014and American newspapers mocked",
+          "highlight": "two cents an acre"
+        },
+        {
+          "start": 35.13,
+          "end": 36.61,
+          "text": "it as Seward's Icebox.",
+          "highlight": "two cents an acre"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. Klondike Gold & Oil",
+      "start": 36.81,
+      "end": 43.88,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          -151.5,
+          64.0
+        ],
+        "zoom": 3.3,
+        "bearing": 2
+      },
+      "cameraEnd": {
+        "center": [
+          -149.5,
+          65.5
+        ],
+        "zoom": 3.5,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#fbbf24",
+          "at": 36.91,
+          "badge": "ALASKA (USA)",
+          "badgeAt": 37.03
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83e\ude99",
+          "lngLat": [
+            -141.0,
+            64.2
+          ],
+          "label": "Klondike Gold",
+          "start": 37.21,
+          "end": 43.88
+        },
+        {
+          "emoji": "\ud83d\udee2\ufe0f",
+          "lngLat": [
+            -148.5,
+            70.2
+          ],
+          "label": "Prudhoe Bay Oil",
+          "start": 37.91,
+          "end": 43.88
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 37.21,
+          "type": "chime"
+        },
+        {
+          "at": 37.91,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 36.81,
+          "end": 38.57,
+          "text": "Until massive gold strikes",
+          "highlight": "completely wrong."
+        },
+        {
+          "start": 38.57,
+          "end": 39.97,
+          "text": "in the 1890s and",
+          "highlight": "completely wrong."
+        },
+        {
+          "start": 39.97,
+          "end": 41.57,
+          "text": "giant Arctic oil fields",
+          "highlight": "completely wrong."
+        },
+        {
+          "start": 41.57,
+          "end": 43.03,
+          "text": "proved the critics completely",
+          "highlight": "completely wrong."
+        },
+        {
+          "start": 43.03,
+          "end": 43.73,
+          "text": "wrong.",
+          "highlight": "completely wrong."
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Greatest Bargain Payoff",
+      "start": 43.88,
+      "end": 51.65,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          -149.5,
+          65.5
+        ],
+        "zoom": 3.5,
+        "bearing": -2
+      },
+      "cameraEnd": {
+        "center": [
+          -126.0,
+          52.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "alaska",
+          "style": "flag",
+          "flag": "US",
+          "color": "#2563eb",
+          "glow": "#fbbf24",
+          "at": 43.98,
+          "badge": "ALASKA",
+          "badgeAt": 44.1
+        },
+        {
+          "country": "contiguous_usa",
+          "style": "solid",
+          "flag": null,
+          "color": "#1d4ed8",
+          "glow": "#38bdf8",
+          "at": 44.28,
+          "badge": "USA",
+          "badgeAt": 44.4
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 44.23,
+        "end": 51.65,
+        "text": "$7.2M -> Trillions in Resources"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 44.28,
+          "type": "fanfare"
+        },
+        {
+          "at": 44.98,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 43.88,
+          "end": 45.61,
+          "text": "Today, Alaska makes up",
+          "highlight": "history's greatest bargain."
+        },
+        {
+          "start": 45.61,
+          "end": 46.79,
+          "text": "nearly one-fifth of the",
+          "highlight": "history's greatest bargain."
+        },
+        {
+          "start": 46.79,
+          "end": 48.76,
+          "text": "entire United States\u2014turning a",
+          "highlight": "history's greatest bargain."
+        },
+        {
+          "start": 48.76,
+          "end": 50.36,
+          "text": "frozen gamble into history's",
+          "highlight": "history's greatest bargain."
+        },
+        {
+          "start": 50.36,
+          "end": 51.4,
+          "text": "greatest bargain.",
+          "highlight": "history's greatest bargain."
+        }
+      ]
+    }
+  ]
+}

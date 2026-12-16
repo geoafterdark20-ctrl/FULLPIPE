@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "checked_at": "2026-11-30T19:42:23.613398",
+  "issues": [
+    {
+      "code": "RESOLUTION_MISMATCH",
+      "detail": "Expected 1080x1920, got 300x150."
+    }
+  ],
+  "metrics": {
+    "width": 300,
+    "height": 150,
+    "fps": 30.0,
+    "video_duration_sec": 40.233,
+    "audio_duration_sec": 40.213,
+    "av_sync_drift_sec": 0.02,
+    "storyboard_drift_sec": 0.007,
+    "max_black_frame_sec": 0.0,
+    "mean_volume_db": -18.1,
+    "max_volume_db": -1.3,
+    "max_silence_sec": 0.0,
+    "missing_geojson_shapes": [],
+    "long_caption_count": 0
+  }
+}

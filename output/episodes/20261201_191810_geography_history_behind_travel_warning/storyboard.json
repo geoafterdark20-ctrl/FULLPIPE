@@ -1,0 +1,689 @@
+{
+  "title": "Geography & History Behind travel warning",
+  "preset": "hybrid",
+  "duration": 42.06,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Cold Open Paradox",
+      "start": 0.0,
+      "end": 6.86,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          139.6917,
+          35.6895
+        ],
+        "zoom": 3.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          127.1028,
+          37.5665
+        ],
+        "zoom": 4.5,
+        "bearing": 5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_korea",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 0.15,
+          "badge": "TRAVEL ADVISORY",
+          "badgeAt": 0.27
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            127.1028,
+            37.5665
+          ],
+          "text": "Level 3 Warning",
+          "color": "#facc15",
+          "start": 0.8,
+          "end": 6.86
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u26a0\ufe0f",
+          "lngLat": [
+            127.1028,
+            37.5665
+          ],
+          "label": "Warning",
+          "start": 0.9,
+          "end": 6.86
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 0.35,
+        "end": 6.86,
+        "text": "BORDER ZONE"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 0.06,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.25,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 0.87,
+          "text": "Why do millions",
+          "highlight": "urgent travel warnings"
+        },
+        {
+          "start": 0.87,
+          "end": 2.0,
+          "text": "cross this peaceful",
+          "highlight": "urgent travel warnings"
+        },
+        {
+          "start": 2.0,
+          "end": 3.06,
+          "text": "bridge daily while",
+          "highlight": "urgent travel warnings"
+        },
+        {
+          "start": 3.06,
+          "end": 4.53,
+          "text": "governments issue urgent",
+          "highlight": "urgent travel warnings"
+        },
+        {
+          "start": 4.53,
+          "end": 5.66,
+          "text": "travel warnings for",
+          "highlight": "urgent travel warnings"
+        },
+        {
+          "start": 5.66,
+          "end": 6.46,
+          "text": "the exact same",
+          "highlight": "urgent travel warnings"
+        },
+        {
+          "start": 6.46,
+          "end": 6.86,
+          "text": "region?",
+          "highlight": "urgent travel warnings"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Historical Split",
+      "start": 6.86,
+      "end": 13.81,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          127.1028,
+          37.5665
+        ],
+        "zoom": 4.5,
+        "bearing": 5
+      },
+      "cameraEnd": {
+        "center": [
+          127.5,
+          38.2
+        ],
+        "zoom": 5.2,
+        "bearing": -10
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_korea",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "at": 6.96,
+          "badge": "DMZ ZONE",
+          "badgeAt": 7.08
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udee1\ufe0f",
+          "lngLat": [
+            127.5,
+            38.2
+          ],
+          "label": "Buffer Zone",
+          "start": 7.56,
+          "end": 13.81
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": {
+        "at": 7.66,
+        "end": 13.81,
+        "text": "RESTRICTED"
+      },
+      "yearBanner": {
+        "start": 7.11,
+        "end": 9.46,
+        "text": "1953"
+      },
+      "sfx": [
+        {
+          "at": 6.91,
+          "type": "whip"
+        },
+        {
+          "at": 7.36,
+          "type": "boom"
+        }
+      ],
+      "captions": [
+        {
+          "start": 6.86,
+          "end": 7.79,
+          "text": "Decades of complex",
+          "highlight": "geopolitical checkpoints"
+        },
+        {
+          "start": 7.79,
+          "end": 9.49,
+          "text": "diplomatic tensions transformed",
+          "highlight": "geopolitical checkpoints"
+        },
+        {
+          "start": 9.49,
+          "end": 10.77,
+          "text": "ordinary mountain ranges",
+          "highlight": "geopolitical checkpoints"
+        },
+        {
+          "start": 10.77,
+          "end": 11.94,
+          "text": "into heavily fortified",
+          "highlight": "geopolitical checkpoints"
+        },
+        {
+          "start": 11.94,
+          "end": 13.81,
+          "text": "geopolitical checkpoints overnight.",
+          "highlight": "geopolitical checkpoints"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. Geographic Trap",
+      "start": 13.81,
+      "end": 20.89,
+      "transitionIn": "title_wipe",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          127.5,
+          38.2
+        ],
+        "zoom": 5.2,
+        "bearing": -10
+      },
+      "cameraEnd": {
+        "center": [
+          44.0,
+          33.0
+        ],
+        "zoom": 3.2,
+        "bearing": 12
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "iraq",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "at": 13.96,
+          "badge": "HIGH RISK",
+          "badgeAt": 14.08
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\uddfa\ufe0f",
+          "lngLat": [
+            44.0,
+            33.0
+          ],
+          "label": "Flashpoint",
+          "start": 14.61,
+          "end": 20.89
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 14.16,
+        "end": 20.89,
+        "text": "TERRAIN HAZARD"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 13.91,
+          "type": "whoosh"
+        }
+      ],
+      "captions": [
+        {
+          "start": 13.81,
+          "end": 15.17,
+          "text": "Rugged terrain creates",
+          "highlight": "international crises"
+        },
+        {
+          "start": 15.17,
+          "end": 16.4,
+          "text": "narrow valleys where",
+          "highlight": "international crises"
+        },
+        {
+          "start": 16.4,
+          "end": 18.3,
+          "text": "diplomatic miscalculations can",
+          "highlight": "international crises"
+        },
+        {
+          "start": 18.3,
+          "end": 19.6,
+          "text": "quickly escalate into",
+          "highlight": "international crises"
+        },
+        {
+          "start": 19.6,
+          "end": 20.89,
+          "text": "international crises.",
+          "highlight": "international crises"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. Economic Impact",
+      "start": 20.89,
+      "end": 28.15,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          44.0,
+          33.0
+        ],
+        "zoom": 3.2,
+        "bearing": 12
+      },
+      "cameraEnd": {
+        "center": [
+          35.0,
+          32.0
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "israel",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 21.04,
+          "badge": "TOURISM SHOCK",
+          "badgeAt": 21.16
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Tourism Drop",
+          "from": 0.0,
+          "to": 80.0,
+          "prefix": "",
+          "suffix": "%",
+          "start": 21.39,
+          "end": 28.15
+        }
+      ],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 21.29,
+          "type": "tick"
+        },
+        {
+          "at": 21.49,
+          "type": "chime"
+        }
+      ],
+      "captions": [
+        {
+          "start": 20.89,
+          "end": 22.48,
+          "text": "Local tourism economies",
+          "highlight": "plummet by over eighty percent"
+        },
+        {
+          "start": 22.48,
+          "end": 23.46,
+          "text": "plummet by over",
+          "highlight": "plummet by over eighty percent"
+        },
+        {
+          "start": 23.46,
+          "end": 25.05,
+          "text": "eighty percent whenever",
+          "highlight": "plummet by over eighty percent"
+        },
+        {
+          "start": 25.05,
+          "end": 26.71,
+          "text": "foreign ministries issue",
+          "highlight": "plummet by over eighty percent"
+        },
+        {
+          "start": 26.71,
+          "end": 28.15,
+          "text": "severe red advisories.",
+          "highlight": "plummet by over eighty percent"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. Diplomatic Shield",
+      "start": 28.15,
+      "end": 35.03,
+      "transitionIn": "hard_cut",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          35.0,
+          32.0
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          2.3522,
+          48.8566
+        ],
+        "zoom": 3.8,
+        "bearing": -15
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "france",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#86efac",
+          "at": 28.35,
+          "badge": "EMBASSY HQ",
+          "badgeAt": 28.47
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            2.3522,
+            48.8566
+          ],
+          "to": [
+            35.0,
+            32.0
+          ],
+          "start": 28.45,
+          "end": 30.25,
+          "color": "#fbbf24",
+          "curve": 4.0
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u2708\ufe0f",
+          "lngLat": [
+            18.0,
+            40.0
+          ],
+          "label": "Evacuation Route",
+          "start": 28.85,
+          "end": 35.03
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 28.5,
+        "end": 35.03,
+        "text": "CONSULAR AID"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 28.25,
+          "type": "whoosh"
+        }
+      ],
+      "captions": [
+        {
+          "start": 28.15,
+          "end": 29.94,
+          "text": "Embassies deploy specialized",
+          "highlight": "protect stranded foreign nationals"
+        },
+        {
+          "start": 29.94,
+          "end": 30.97,
+          "text": "security teams to",
+          "highlight": "protect stranded foreign nationals"
+        },
+        {
+          "start": 30.97,
+          "end": 32.69,
+          "text": "monitor shifting boundaries",
+          "highlight": "protect stranded foreign nationals"
+        },
+        {
+          "start": 32.69,
+          "end": 33.93,
+          "text": "and protect stranded",
+          "highlight": "protect stranded foreign nationals"
+        },
+        {
+          "start": 33.93,
+          "end": 35.03,
+          "text": "foreign nationals.",
+          "highlight": "protect stranded foreign nationals"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. The Climax Twist",
+      "start": 35.03,
+      "end": 42.06,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          2.3522,
+          48.8566
+        ],
+        "zoom": 3.8,
+        "bearing": -15
+      },
+      "cameraEnd": {
+        "center": [
+          0.0,
+          20.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "ukraine",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "at": 35.18,
+          "badge": "GLOBAL WARNING",
+          "badgeAt": 35.3
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            31.1656,
+            48.3794
+          ],
+          "text": "Active Advisory",
+          "color": "#facc15",
+          "start": 35.78,
+          "end": 42.06
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf10",
+          "lngLat": [
+            0.0,
+            20.0
+          ],
+          "label": "World View",
+          "start": 35.93,
+          "end": 42.06
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 35.38,
+        "end": 42.06,
+        "text": "KNOW BEFORE YOU GO"
+      },
+      "stamp": {
+        "at": 35.83,
+        "end": 42.06,
+        "text": "VERIFIED"
+      },
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 35.08,
+          "type": "fanfare"
+        }
+      ],
+      "captions": [
+        {
+          "start": 35.03,
+          "end": 36.68,
+          "text": "Ultimately, travel warnings",
+          "highlight": "invisible fault lines"
+        },
+        {
+          "start": 36.68,
+          "end": 37.65,
+          "text": "are rarely about",
+          "highlight": "invisible fault lines"
+        },
+        {
+          "start": 37.65,
+          "end": 39.1,
+          "text": "stopping adventure; they",
+          "highlight": "invisible fault lines"
+        },
+        {
+          "start": 39.1,
+          "end": 40.13,
+          "text": "map the invisible",
+          "highlight": "invisible fault lines"
+        },
+        {
+          "start": 40.13,
+          "end": 40.96,
+          "text": "fault lines of",
+          "highlight": "invisible fault lines"
+        },
+        {
+          "start": 40.96,
+          "end": 42.06,
+          "text": "our shared history.",
+          "highlight": "invisible fault lines"
+        }
+      ]
+    }
+  ]
+}

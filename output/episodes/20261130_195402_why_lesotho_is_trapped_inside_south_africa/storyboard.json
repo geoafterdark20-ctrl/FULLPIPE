@@ -1,0 +1,842 @@
+{
+  "title": "Why Lesotho Is Trapped Inside South Africa",
+  "preset": "hybrid",
+  "duration": 43.24,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Paradox Hook",
+      "start": 0.0,
+      "end": 4.87,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          19.5,
+          -27.2
+        ],
+        "zoom": 2.3,
+        "bearing": -4
+      },
+      "cameraEnd": {
+        "center": [
+          26.6,
+          -29.3
+        ],
+        "zoom": 4.5,
+        "bearing": 3
+      },
+      "parabolicDip": 0.35,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#15803d",
+          "glow": "#4ade80",
+          "at": 0.2,
+          "badge": "SOUTH AFRICA",
+          "badgeAt": 0.32
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 1.35,
+          "badge": "LESOTHO",
+          "badgeAt": 1.47
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            29.2,
+            -28.3
+          ],
+          "text": "100% Inside",
+          "color": "#facc15",
+          "start": 1.85,
+          "end": 4.87
+        }
+      ],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 0.05,
+          "type": "whoosh"
+        },
+        {
+          "at": 0.2,
+          "type": "pop"
+        },
+        {
+          "at": 1.35,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.0,
+          "end": 0.95,
+          "text": "Look closely at",
+          "highlight": "trapped right inside"
+        },
+        {
+          "start": 0.95,
+          "end": 1.89,
+          "text": "South Africa. There",
+          "highlight": "trapped right inside"
+        },
+        {
+          "start": 1.89,
+          "end": 2.84,
+          "text": "is a whole",
+          "highlight": "trapped right inside"
+        },
+        {
+          "start": 2.84,
+          "end": 3.78,
+          "text": "country trapped right",
+          "highlight": "trapped right inside"
+        },
+        {
+          "start": 3.78,
+          "end": 4.73,
+          "text": "inside it.",
+          "highlight": "trapped right inside"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Rare Enclave",
+      "start": 4.87,
+      "end": 10.21,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          23.5,
+          -30.6
+        ],
+        "zoom": 3.4,
+        "bearing": 4
+      },
+      "cameraEnd": {
+        "center": [
+          28.23,
+          -29.61
+        ],
+        "zoom": 5.5,
+        "bearing": -2
+      },
+      "parabolicDip": 0.3,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "hatched",
+          "flag": null,
+          "color": "#166534",
+          "glow": "#4ade80",
+          "at": 4.97,
+          "badge": null,
+          "badgeAt": 5.09
+        },
+        {
+          "country": "lesotho",
+          "style": "flag",
+          "flag": "LS",
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 5.27,
+          "badge": "LESOTHO",
+          "badgeAt": 5.39
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Neighboring Countries",
+          "from": 5.0,
+          "to": 1.0,
+          "prefix": "",
+          "suffix": "",
+          "start": 5.67,
+          "end": 10.21
+        }
+      ],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 4.95,
+          "type": "whip"
+        },
+        {
+          "at": 5.27,
+          "type": "chime"
+        },
+        {
+          "at": 5.67,
+          "type": "tick"
+        }
+      ],
+      "captions": [
+        {
+          "start": 4.87,
+          "end": 5.85,
+          "text": "Every single kilometer",
+          "highlight": "How did it survive?"
+        },
+        {
+          "start": 5.85,
+          "end": 6.83,
+          "text": "of its border",
+          "highlight": "How did it survive?"
+        },
+        {
+          "start": 6.83,
+          "end": 7.8,
+          "text": "touches South Africa.",
+          "highlight": "How did it survive?"
+        },
+        {
+          "start": 7.8,
+          "end": 8.78,
+          "text": "How did it",
+          "highlight": "How did it survive?"
+        },
+        {
+          "start": 8.78,
+          "end": 9.76,
+          "text": "survive?",
+          "highlight": "How did it survive?"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. 1822 Mountain Refuge",
+      "start": 10.21,
+      "end": 15.59,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          27.0,
+          -29.0
+        ],
+        "zoom": 4.5,
+        "bearing": -3
+      },
+      "cameraEnd": {
+        "center": [
+          28.3,
+          -29.5
+        ],
+        "zoom": 5.6,
+        "bearing": 3
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#1d4ed8",
+          "glow": "#60a5fa",
+          "at": 10.41,
+          "badge": "MALOTI REFUGE",
+          "badgeAt": 10.53
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u26f0\ufe0f",
+          "lngLat": [
+            26.4,
+            -28.5
+          ],
+          "label": "Highland Shield",
+          "start": 11.21,
+          "end": 15.59
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": {
+        "start": 10.46,
+        "end": 12.81,
+        "text": "1822"
+      },
+      "sfx": [
+        {
+          "at": 10.26,
+          "type": "paper"
+        },
+        {
+          "at": 10.41,
+          "type": "pop"
+        },
+        {
+          "at": 11.21,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 10.21,
+          "end": 11.52,
+          "text": "In 1822, King",
+          "highlight": "Maloti Mountains."
+        },
+        {
+          "start": 11.52,
+          "end": 12.83,
+          "text": "Moshoeshoe united clans",
+          "highlight": "Maloti Mountains."
+        },
+        {
+          "start": 12.83,
+          "end": 14.14,
+          "text": "high in the",
+          "highlight": "Maloti Mountains."
+        },
+        {
+          "start": 14.14,
+          "end": 15.45,
+          "text": "Maloti Mountains.",
+          "highlight": "Maloti Mountains."
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. Highland Elevation",
+      "start": 15.59,
+      "end": 20.19,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          28.3,
+          -29.5
+        ],
+        "zoom": 5.6,
+        "bearing": 3
+      },
+      "cameraEnd": {
+        "center": [
+          27.5,
+          -29.7
+        ],
+        "zoom": 4.7,
+        "bearing": -3
+      },
+      "parabolicDip": 0.2,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#1e40af",
+          "glow": "#93c5fd",
+          "at": 15.79,
+          "badge": "ABOVE 1,000M",
+          "badgeAt": 15.91
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Lowest Elevation",
+          "from": 0.0,
+          "to": 1400.0,
+          "prefix": "",
+          "suffix": " m",
+          "start": 16.24,
+          "end": 20.19
+        }
+      ],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 15.79,
+          "type": "pop"
+        },
+        {
+          "at": 16.24,
+          "type": "tick"
+        }
+      ],
+      "captions": [
+        {
+          "start": 15.59,
+          "end": 16.48,
+          "text": "It is the",
+          "highlight": "above one thousand meters."
+        },
+        {
+          "start": 16.48,
+          "end": 17.37,
+          "text": "only independent state",
+          "highlight": "above one thousand meters."
+        },
+        {
+          "start": 17.37,
+          "end": 18.27,
+          "text": "on Earth completely",
+          "highlight": "above one thousand meters."
+        },
+        {
+          "start": 18.27,
+          "end": 19.16,
+          "text": "above one thousand",
+          "highlight": "above one thousand meters."
+        },
+        {
+          "start": 19.16,
+          "end": 20.05,
+          "text": "meters.",
+          "highlight": "above one thousand meters."
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. Neighboring Wars",
+      "start": 20.19,
+      "end": 25.91,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          27.5,
+          -29.7
+        ],
+        "zoom": 4.7,
+        "bearing": -3
+      },
+      "cameraEnd": {
+        "center": [
+          25.4,
+          -28.8
+        ],
+        "zoom": 3.7,
+        "bearing": 4
+      },
+      "parabolicDip": 0.3,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "hatched",
+          "flag": null,
+          "color": "#b45309",
+          "glow": "#f59e0b",
+          "at": 20.49,
+          "badge": "BOER PRESSURE",
+          "badgeAt": 20.61
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#60a5fa",
+          "at": 20.34,
+          "badge": null,
+          "badgeAt": 20.46
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            25.0,
+            -28.6
+          ],
+          "to": [
+            27.6,
+            -29.5
+          ],
+          "start": 20.49,
+          "end": 22.29,
+          "color": "#ef4444",
+          "curve": 1.5
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 20.27,
+          "type": "whip"
+        },
+        {
+          "at": 20.49,
+          "type": "wind"
+        }
+      ],
+      "captions": [
+        {
+          "start": 20.19,
+          "end": 21.25,
+          "text": "In the 1850s",
+          "highlight": "claimed valleys."
+        },
+        {
+          "start": 21.25,
+          "end": 22.31,
+          "text": "and 60s, Boer",
+          "highlight": "claimed valleys."
+        },
+        {
+          "start": 22.31,
+          "end": 23.37,
+          "text": "settlers pushed into",
+          "highlight": "claimed valleys."
+        },
+        {
+          "start": 23.37,
+          "end": 24.43,
+          "text": "the lowlands and",
+          "highlight": "claimed valleys."
+        },
+        {
+          "start": 24.43,
+          "end": 25.49,
+          "text": "claimed valleys.",
+          "highlight": "claimed valleys."
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. British Protection 1868",
+      "start": 25.91,
+      "end": 32.48,
+      "transitionIn": "title_wipe",
+      "titleWipe": "1868",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          25.4,
+          -28.8
+        ],
+        "zoom": 3.7,
+        "bearing": 4
+      },
+      "cameraEnd": {
+        "center": [
+          27.4,
+          -29.4
+        ],
+        "zoom": 4.8,
+        "bearing": -2
+      },
+      "parabolicDip": 0.0,
+      "vintage": true,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#fbbf24",
+          "at": 26.21,
+          "badge": "BASUTOLAND",
+          "badgeAt": 26.33
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": {
+        "at": 26.71,
+        "end": 32.48,
+        "text": "PROTECTED"
+      },
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 25.96,
+          "type": "whoosh"
+        },
+        {
+          "at": 26.76,
+          "type": "slam"
+        }
+      ],
+      "captions": [
+        {
+          "start": 25.91,
+          "end": 27.51,
+          "text": "Facing conquest, Moshoeshoe",
+          "highlight": "Basutoland in 1868."
+        },
+        {
+          "start": 27.51,
+          "end": 29.12,
+          "text": "sought British protection,",
+          "highlight": "Basutoland in 1868."
+        },
+        {
+          "start": 29.12,
+          "end": 30.72,
+          "text": "becoming Basutoland in",
+          "highlight": "Basutoland in 1868."
+        },
+        {
+          "start": 30.72,
+          "end": 32.32,
+          "text": "1868.",
+          "highlight": "Basutoland in 1868."
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. 1910 Union Split",
+      "start": 32.48,
+      "end": 38.17,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          27.4,
+          -29.4
+        ],
+        "zoom": 4.8,
+        "bearing": -2
+      },
+      "cameraEnd": {
+        "center": [
+          24.0,
+          -28.5
+        ],
+        "zoom": 3.2,
+        "bearing": 2
+      },
+      "parabolicDip": 0.45,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#15803d",
+          "glow": "#4ade80",
+          "at": 32.73,
+          "badge": "SOUTH AFRICA",
+          "badgeAt": 32.85
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#facc15",
+          "at": 33.23,
+          "badge": null,
+          "badgeAt": 33.35
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 32.73,
+          "type": "pop"
+        },
+        {
+          "at": 33.23,
+          "type": "chime"
+        }
+      ],
+      "captions": [
+        {
+          "start": 32.48,
+          "end": 33.87,
+          "text": "When neighbors united",
+          "highlight": "kept Basutoland separate."
+        },
+        {
+          "start": 33.87,
+          "end": 35.25,
+          "text": "into South Africa",
+          "highlight": "kept Basutoland separate."
+        },
+        {
+          "start": 35.25,
+          "end": 36.64,
+          "text": "in 1910, Britain",
+          "highlight": "kept Basutoland separate."
+        },
+        {
+          "start": 36.64,
+          "end": 38.03,
+          "text": "kept Basutoland separate.",
+          "highlight": "kept Basutoland separate."
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Modern Enclave Payoff",
+      "start": 38.17,
+      "end": 43.24,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          24.0,
+          -28.5
+        ],
+        "zoom": 3.2,
+        "bearing": 2
+      },
+      "cameraEnd": {
+        "center": [
+          28.23,
+          -29.61
+        ],
+        "zoom": 5.7,
+        "bearing": -2
+      },
+      "parabolicDip": 0.25,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#15803d",
+          "glow": "#4ade80",
+          "at": 38.32,
+          "badge": null,
+          "badgeAt": 38.44
+        },
+        {
+          "country": "lesotho",
+          "style": "flag",
+          "flag": "LS",
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "at": 38.62,
+          "badge": "LESOTHO (1966)",
+          "badgeAt": 38.74
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": {
+        "start": 38.52,
+        "end": 43.24,
+        "text": "1 of Only 3 Enclaves on Earth"
+      },
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "at": 38.62,
+          "type": "fanfare"
+        },
+        {
+          "at": 39.17,
+          "type": "pop"
+        }
+      ],
+      "captions": [
+        {
+          "start": 38.17,
+          "end": 39.39,
+          "text": "Independence in 1966",
+          "highlight": "three enclaved countries"
+        },
+        {
+          "start": 39.39,
+          "end": 40.61,
+          "text": "left one of",
+          "highlight": "three enclaved countries"
+        },
+        {
+          "start": 40.61,
+          "end": 41.82,
+          "text": "just three enclaved",
+          "highlight": "three enclaved countries"
+        },
+        {
+          "start": 41.82,
+          "end": 43.04,
+          "text": "countries on Earth.",
+          "highlight": "three enclaved countries"
+        }
+      ]
+    }
+  ]
+}

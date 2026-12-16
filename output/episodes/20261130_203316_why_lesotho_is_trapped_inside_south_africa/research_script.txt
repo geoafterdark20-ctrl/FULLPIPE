@@ -1,0 +1,13 @@
+TOPIC: Why Lesotho Is Trapped Inside South Africa
+PRESET: hybrid
+TITLE: Why Is This Country Trapped Inside Another? 🌍 #Shorts
+
+SCENE-BY-SCENE SCRIPT:
+- [1. Paradox Hook] (camera_flight) Look at the map of Africa and you will find an entire independent nation completely swallowed by South Africa.
+- [2. Mountain Fortress] (whip_pan) This is Lesotho, the Kingdom in the Sky, where every single inch sits more than one thousand meters high.
+- [3. The Basotho Origin] (title_wipe) In the nineteenth century, King Moshoeshoe the First united scattered clans to defend against encroaching European and rival African forces.
+- [4. Mountain Defense] (map_dissolve) He used these rugged Drakensberg mountains as a natural fortress, successfully withstanding sieges that defeated others.
+- [5. British Protection] (hard_cut) Facing overwhelming pressure from neighboring Boer settlers, the king appealed to Queen Victoria for British protection.
+- [6. Border Reductions] (camera_flight) Britain accepted the territory as Basutoland, but successive colonial border deals sliced away fertile lowlands, leaving mostly highlands.
+- [7. Independence] (title_wipe) In nineteen sixty-six, full independence arrived, transforming Basutoland into the modern sovereign state of Lesotho.
+- [8. Enclave Reality] (whip_pan) Today, it remains one of only three sovereign enclaves on Earth completely surrounded by a single host nation.

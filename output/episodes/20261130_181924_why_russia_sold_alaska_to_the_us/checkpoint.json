@@ -1,0 +1,43 @@
+{
+  "stages": {
+    "research": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:19:24.508020",
+      "detail": {
+        "sources": 0
+      }
+    },
+    "storyboard": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:19:24.509418",
+      "detail": {
+        "scenes": 8
+      }
+    },
+    "geo_assets": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:19:24.517890",
+      "detail": {
+        "shapes": 4
+      }
+    },
+    "audio": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:19:34.272291",
+      "detail": {
+        "duration": 52.67,
+        "voice": "ElevenLabs (pNInz6obpgDQGcFmaJgB)"
+      }
+    },
+    "render_and_qc": {
+      "status": "failed",
+      "updated_at": "2026-11-30T18:19:34.273790",
+      "detail": {
+        "error": "Quality Control failed after 1 attempt(s): [{'code': 'MISSING_OR_EMPTY_FILE', 'detail': 'Video file missing or too small: E:\\\\fullpipe_v3\\\\output\\\\episodes\\\\20261130_181924_why_russia_sold_alaska_to_the_us\\\\episode.mp4'}]"
+      }
+    }
+  },
+  "topic_spec": {
+    "topic": "Why Russia Sold Alaska To The US"
+  }
+}

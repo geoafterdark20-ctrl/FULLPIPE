@@ -1,0 +1,13 @@
+TOPIC: Why Kaliningrad Is Cut Off From Russia
+PRESET: hybrid
+TITLE: Why This Russian City Is Totally Trapped In Europe 🇪🇺 #Shorts
+
+SCENE-BY-SCENE SCRIPT:
+- [Cold open map view] (camera_flight) Tucked away inside Europe is a heavily armed Russian territory completely cut off from the mainland.
+- [The border surrounds] (whip_pan) Surrounded entirely by Poland and Lithuania, this Baltic outpost sits hundreds of miles from Moscow.
+- [Historical roots] (title_wipe) It was not always Russian. For centuries, this historic city was known as German Königsberg.
+- [World War II shift] (map_dissolve) Following World War Two in nineteen forty five, the victorious Soviet Union annexed the entire region.
+- [Soviet Union dissolution] (hard_cut) Back then, it connected smoothly through other Soviet republics. Then nineteen ninety one arrived.
+- [Independence of neighbors] (camera_flight) When the USSR collapsed, Lithuania gained independence, instantly turning Kaliningrad into a geographic orphan.
+- [Strategic military hub] (whip_pan) Today, this tiny patch of land serves as Russia's most heavily militarized bastion facing Europe.
+- [Conclusion payoff] (camera_flight) Cut off by land and surrounded by rivals, Kaliningrad remains Russia's fascinating window on the Baltic Sea.

@@ -1,0 +1,586 @@
+{
+  "topic": "Why Lesotho Is Trapped Inside South Africa",
+  "preset": "hybrid",
+  "youtube_title": "Why Is This Country Trapped Inside Another? \ud83c\udf0d #Shorts",
+  "youtube_description": "Discover how the mountain kingdom of Lesotho ended up completely surrounded by South Africa. #geography #maps #history #shorts",
+  "tags": [
+    "geography",
+    "maps",
+    "history",
+    "shorts",
+    "worldfacts"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Paradox Hook",
+      "narration": "Look at the map of Africa and you will find an entire independent nation completely swallowed by South Africa.",
+      "highlight_phrase": "completely swallowed",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          24.0,
+          -29.0
+        ],
+        "zoom": 3.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          27.5,
+          -29.5
+        ],
+        "zoom": 4.8,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "SOUTH AFRICA",
+          "atOffset": 0.1
+        },
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "badge": "LESOTHO",
+          "atOffset": 0.3
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udd0d",
+          "lngLat": [
+            27.5,
+            -29.5
+          ],
+          "label": "Enclave",
+          "atOffset": 0.5
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 0.4,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Mountain Fortress",
+      "narration": "This is Lesotho, the Kingdom in the Sky, where every single inch sits more than one thousand meters high.",
+      "highlight_phrase": "Kingdom in the Sky",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          27.5,
+          -29.5
+        ],
+        "zoom": 4.8,
+        "bearing": -5
+      },
+      "cameraEnd": {
+        "center": [
+          28.2,
+          -29.6
+        ],
+        "zoom": 5.8,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#86efac",
+          "badge": "HIGH ALTITUDE",
+          "atOffset": 0.1
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Min Elevation (m)",
+          "from": 0,
+          "to": 1400,
+          "suffix": "m",
+          "atOffset": 0.5
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\u26f0\ufe0f",
+          "lngLat": [
+            28.2,
+            -29.6
+          ],
+          "label": "Mountains",
+          "atOffset": 0.3
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.2,
+          "type": "wind"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. The Basotho Origin",
+      "narration": "In the nineteenth century, King Moshoeshoe the First united scattered clans to defend against encroaching European and rival African forces.",
+      "highlight_phrase": "King Moshoeshoe",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "title_wipe",
+      "titleWipe": "THE BASOTHO NATION",
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          28.2,
+          -29.6
+        ],
+        "zoom": 5.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          27.5,
+          -29.0
+        ],
+        "zoom": 4.2,
+        "bearing": 10
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "CLANS UNITED",
+          "atOffset": 0.1
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udc51",
+          "lngLat": [
+            28.2,
+            -29.6
+          ],
+          "label": "Moshoeshoe",
+          "atOffset": 0.2
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. Mountain Defense",
+      "narration": "He used these rugged Drakensberg mountains as a natural fortress, successfully withstanding sieges that defeated others.",
+      "highlight_phrase": "natural fortress",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          27.5,
+          -29.0
+        ],
+        "zoom": 4.2,
+        "bearing": 10
+      },
+      "cameraEnd": {
+        "center": [
+          28.5,
+          -29.3
+        ],
+        "zoom": 5.2,
+        "bearing": 5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#86efac",
+          "badge": "UNCONQUERED",
+          "atOffset": 0.1
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udee1\ufe0f",
+          "lngLat": [
+            28.5,
+            -29.3
+          ],
+          "label": "Defense",
+          "atOffset": 0.4
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.2,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. British Protection",
+      "narration": "Facing overwhelming pressure from neighboring Boer settlers, the king appealed to Queen Victoria for British protection.",
+      "highlight_phrase": "Queen Victoria",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "hard_cut",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          28.5,
+          -29.3
+        ],
+        "zoom": 5.2,
+        "bearing": 5
+      },
+      "cameraEnd": {
+        "center": [
+          26.0,
+          -30.0
+        ],
+        "zoom": 3.8,
+        "bearing": -5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#d97706",
+          "glow": "#fde68a",
+          "badge": "BOER TERRITORY",
+          "atOffset": 0.1
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            28.2,
+            -29.6
+          ],
+          "to": [
+            0.1,
+            51.5
+          ],
+          "color": "#fbbf24",
+          "curve": 4.0
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udcdc",
+          "lngLat": [
+            28.2,
+            -29.6
+          ],
+          "label": "Appeal",
+          "atOffset": 0.3
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "paper"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. Border Reductions",
+      "narration": "Britain accepted the territory as Basutoland, but successive colonial border deals sliced away fertile lowlands, leaving mostly highlands.",
+      "highlight_phrase": "sliced away",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          26.0,
+          -30.0
+        ],
+        "zoom": 3.8,
+        "bearing": -5
+      },
+      "cameraEnd": {
+        "center": [
+          28.0,
+          -29.5
+        ],
+        "zoom": 5.0,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "badge": "LAND LOST",
+          "atOffset": 0.2
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u2702\ufe0f",
+          "lngLat": [
+            28.0,
+            -29.5
+          ],
+          "label": "Borders",
+          "atOffset": 0.5
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.2,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "label": "7. Independence",
+      "narration": "In nineteen sixty-six, full independence arrived, transforming Basutoland into the modern sovereign state of Lesotho.",
+      "highlight_phrase": "modern sovereign state",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "title_wipe",
+      "titleWipe": "INDEPENDENCE 1966",
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          28.0,
+          -29.5
+        ],
+        "zoom": 5.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          28.2,
+          -29.6
+        ],
+        "zoom": 5.6,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "LESOTHO",
+          "atOffset": 0.1
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udde6\ud83c\uddf9",
+          "lngLat": [
+            28.2,
+            -29.6
+          ],
+          "label": "Free",
+          "atOffset": 0.4
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "fanfare"
+        }
+      ]
+    },
+    {
+      "id": "scene_8",
+      "label": "8. Enclave Reality",
+      "narration": "Today, it remains one of only three sovereign enclaves on Earth completely surrounded by a single host nation.",
+      "highlight_phrase": "sovereign enclaves",
+      "pauseAfterSec": 0.1,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          28.2,
+          -29.6
+        ],
+        "zoom": 5.6,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          24.0,
+          -29.0
+        ],
+        "zoom": 3.5,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "lesotho",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#86efac",
+          "badge": "ENCLAVE",
+          "atOffset": 0.2
+        },
+        {
+          "country": "south_africa",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "SOUTH AFRICA",
+          "atOffset": 0.4
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Enclaves on Earth",
+          "from": 0,
+          "to": 3,
+          "suffix": "",
+          "atOffset": 0.6
+        }
+      ],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf10",
+          "lngLat": [
+            24.0,
+            -29.0
+          ],
+          "label": "Global Fact",
+          "atOffset": 0.8
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "pop"
+        }
+      ]
+    }
+  ]
+}

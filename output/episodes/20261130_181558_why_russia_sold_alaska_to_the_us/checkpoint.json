@@ -1,0 +1,43 @@
+{
+  "stages": {
+    "research": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:15:58.892997",
+      "detail": {
+        "sources": 0
+      }
+    },
+    "storyboard": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:15:58.894974",
+      "detail": {
+        "scenes": 8
+      }
+    },
+    "geo_assets": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:15:58.904718",
+      "detail": {
+        "shapes": 4
+      }
+    },
+    "audio": {
+      "status": "done",
+      "updated_at": "2026-11-30T18:16:09.859140",
+      "detail": {
+        "duration": 52.39,
+        "voice": "ElevenLabs (pNInz6obpgDQGcFmaJgB)"
+      }
+    },
+    "render_and_qc": {
+      "status": "failed",
+      "updated_at": "2026-11-30T18:16:13.809771",
+      "detail": {
+        "error": "[Errno 22] Invalid argument"
+      }
+    }
+  },
+  "topic_spec": {
+    "topic": "Why Russia Sold Alaska To The US"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "checked_at": "2026-11-30T18:18:54.693218",
+  "issues": [
+    {
+      "code": "MISSING_OR_EMPTY_FILE",
+      "detail": "Video file missing or too small: E:\\fullpipe_v3\\output\\episodes\\20261130_181841_why_lesotho_is_trapped_inside_south_africa\\episode.mp4"
+    }
+  ],
+  "metrics": {}
+}

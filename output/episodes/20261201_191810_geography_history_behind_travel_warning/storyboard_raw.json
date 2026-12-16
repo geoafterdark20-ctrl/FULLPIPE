@@ -1,0 +1,448 @@
+{
+  "topic": "Geography & History Behind travel warning",
+  "preset": "hybrid",
+  "youtube_title": "Why This Border Has a Red Flag \ud83c\udf0d #Shorts",
+  "youtube_description": "Discover the hidden geography and intense historical flashpoints that trigger strict global travel warnings across volatile modern borders. #geography #maps #history #shorts",
+  "tags": [
+    "geography",
+    "maps",
+    "history",
+    "shorts",
+    "worldfacts"
+  ],
+  "scenes": [
+    {
+      "id": "scene_1",
+      "label": "1. Cold Open Paradox",
+      "narration": "Why do millions cross this peaceful bridge daily while governments issue urgent travel warnings for the exact same region?",
+      "highlight_phrase": "urgent travel warnings",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          139.6917,
+          35.6895
+        ],
+        "zoom": 3.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          127.1028,
+          37.5665
+        ],
+        "zoom": 4.5,
+        "bearing": 5
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_korea",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "TRAVEL ADVISORY",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            127.1028,
+            37.5665
+          ],
+          "text": "Level 3 Warning",
+          "color": "#facc15",
+          "atOffset": 0.8
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u26a0\ufe0f",
+          "lngLat": [
+            127.1028,
+            37.5665
+          ],
+          "label": "Warning",
+          "atOffset": 0.9
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "BORDER ZONE",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.06,
+          "type": "whoosh"
+        },
+        {
+          "atOffset": 0.25,
+          "type": "pop"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "label": "2. Historical Split",
+      "narration": "Decades of complex diplomatic tensions transformed ordinary mountain ranges into heavily fortified geopolitical checkpoints overnight.",
+      "highlight_phrase": "geopolitical checkpoints",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "whip_pan",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          127.1028,
+          37.5665
+        ],
+        "zoom": 4.5,
+        "bearing": 5
+      },
+      "cameraEnd": {
+        "center": [
+          127.5,
+          38.2
+        ],
+        "zoom": 5.2,
+        "bearing": -10
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "south_korea",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "badge": "DMZ ZONE",
+          "atOffset": 0.1
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\udee1\ufe0f",
+          "lngLat": [
+            127.5,
+            38.2
+          ],
+          "label": "Buffer Zone",
+          "atOffset": 0.7
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": "RESTRICTED",
+      "yearBanner": "1953",
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "whip"
+        },
+        {
+          "atOffset": 0.5,
+          "type": "boom"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "label": "3. Geographic Trap",
+      "narration": "Rugged terrain creates narrow valleys where diplomatic miscalculations can quickly escalate into international crises.",
+      "highlight_phrase": "international crises",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "title_wipe",
+      "titleWipe": null,
+      "musicMood": "tense",
+      "cameraStart": {
+        "center": [
+          127.5,
+          38.2
+        ],
+        "zoom": 5.2,
+        "bearing": -10
+      },
+      "cameraEnd": {
+        "center": [
+          44.0,
+          33.0
+        ],
+        "zoom": 3.2,
+        "bearing": 12
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "iraq",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "badge": "HIGH RISK",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83d\uddfa\ufe0f",
+          "lngLat": [
+            44.0,
+            33.0
+          ],
+          "label": "Flashpoint",
+          "atOffset": 0.8
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "TERRAIN HAZARD",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "label": "4. Economic Impact",
+      "narration": "Local tourism economies plummet by over eighty percent whenever foreign ministries issue severe red advisories.",
+      "highlight_phrase": "plummet by over eighty percent",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "map_dissolve",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          44.0,
+          33.0
+        ],
+        "zoom": 3.2,
+        "bearing": 12
+      },
+      "cameraEnd": {
+        "center": [
+          35.0,
+          32.0
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "israel",
+          "style": "solid",
+          "flag": null,
+          "color": "#2563eb",
+          "glow": "#38bdf8",
+          "badge": "TOURISM SHOCK",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [],
+      "counters": [
+        {
+          "label": "Tourism Drop",
+          "from": 0,
+          "to": 80,
+          "suffix": "%",
+          "atOffset": 0.5
+        }
+      ],
+      "icons": [],
+      "characters": [],
+      "chart": null,
+      "pill": null,
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.4,
+          "type": "tick"
+        },
+        {
+          "atOffset": 0.6,
+          "type": "chime"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "label": "5. Diplomatic Shield",
+      "narration": "Embassies deploy specialized security teams to monitor shifting boundaries and protect stranded foreign nationals.",
+      "highlight_phrase": "protect stranded foreign nationals",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "hard_cut",
+      "titleWipe": null,
+      "musicMood": "curious",
+      "cameraStart": {
+        "center": [
+          35.0,
+          32.0
+        ],
+        "zoom": 4.0,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          2.3522,
+          48.8566
+        ],
+        "zoom": 3.8,
+        "bearing": -15
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "france",
+          "style": "solid",
+          "flag": null,
+          "color": "#16a34a",
+          "glow": "#86efac",
+          "badge": "EMBASSY HQ",
+          "atOffset": 0.2
+        }
+      ],
+      "paths": [],
+      "arcs": [
+        {
+          "from": [
+            2.3522,
+            48.8566
+          ],
+          "to": [
+            35.0,
+            32.0
+          ],
+          "color": "#fbbf24",
+          "curve": 4.0
+        }
+      ],
+      "callouts": [],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\u2708\ufe0f",
+          "lngLat": [
+            18.0,
+            40.0
+          ],
+          "label": "Evacuation Route",
+          "atOffset": 0.7
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "CONSULAR AID",
+      "stamp": null,
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.1,
+          "type": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "label": "6. The Climax Twist",
+      "narration": "Ultimately, travel warnings are rarely about stopping adventure; they map the invisible fault lines of our shared history.",
+      "highlight_phrase": "invisible fault lines",
+      "pauseAfterSec": 0.0,
+      "transitionIn": "camera_flight",
+      "titleWipe": null,
+      "musicMood": "triumph",
+      "cameraStart": {
+        "center": [
+          2.3522,
+          48.8566
+        ],
+        "zoom": 3.8,
+        "bearing": -15
+      },
+      "cameraEnd": {
+        "center": [
+          0.0,
+          20.0
+        ],
+        "zoom": 2.2,
+        "bearing": 0
+      },
+      "parabolicDip": 0.0,
+      "vintage": false,
+      "highlights": [
+        {
+          "country": "ukraine",
+          "style": "solid",
+          "flag": null,
+          "color": "#dc2626",
+          "glow": "#fca5a5",
+          "badge": "GLOBAL WARNING",
+          "atOffset": 0.15
+        }
+      ],
+      "paths": [],
+      "arcs": [],
+      "callouts": [
+        {
+          "lngLat": [
+            31.1656,
+            48.3794
+          ],
+          "text": "Active Advisory",
+          "color": "#facc15",
+          "atOffset": 0.75
+        }
+      ],
+      "counters": [],
+      "icons": [
+        {
+          "emoji": "\ud83c\udf10",
+          "lngLat": [
+            0.0,
+            20.0
+          ],
+          "label": "World View",
+          "atOffset": 0.9
+        }
+      ],
+      "characters": [],
+      "chart": null,
+      "pill": "KNOW BEFORE YOU GO",
+      "stamp": "VERIFIED",
+      "yearBanner": null,
+      "sfx": [
+        {
+          "atOffset": 0.05,
+          "type": "fanfare"
+        }
+      ]
+    }
+  ]
+}

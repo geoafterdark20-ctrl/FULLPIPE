@@ -1,0 +1,52 @@
+{
+  "stages": {
+    "research": {
+      "status": "done",
+      "updated_at": "2026-12-01T19:18:11.883294",
+      "detail": {
+        "sources": 0
+      }
+    },
+    "storyboard": {
+      "status": "done",
+      "updated_at": "2026-12-01T19:18:47.317006",
+      "detail": {
+        "scenes": 6
+      }
+    },
+    "geo_assets": {
+      "status": "done",
+      "updated_at": "2026-12-01T19:18:47.378395",
+      "detail": {
+        "shapes": 5
+      }
+    },
+    "audio": {
+      "status": "done",
+      "updated_at": "2026-12-01T19:20:00.027604",
+      "detail": {
+        "duration": 42.06,
+        "voice": "Edge-TTS (en-US-AndrewMultilingualNeural)"
+      }
+    },
+    "render_and_qc": {
+      "status": "done",
+      "updated_at": "2026-12-01T19:22:38.451309",
+      "detail": {
+        "render": {
+          "mode": "headless_native_buffer_mp4",
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frames": 1262
+        },
+        "qc_passed": true
+      }
+    }
+  },
+  "topic_spec": {
+    "topic": "Geography & History Behind travel warning",
+    "angle": "",
+    "target_duration": 0
+  }
+}
